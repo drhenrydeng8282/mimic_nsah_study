@@ -60,5 +60,5 @@ An editable DOCX should be created from the same canonical Markdown and citeproc
 - Reference entries are de-duplicated and DOI links are complete.
 - Title page, author metadata, declarations, line spacing, page numbers, and line numbering satisfy the final journal instructions.
 - No table, figure, caption, or reference entry is clipped.
-- Vector figures are used where supported; raster fallbacks are 600 dpi.
+- Vector PDF and editable EPS figures are available; raster fallbacks are 600 dpi RGB PNG.
 - Title page, representative citations, widest tables, every main figure, the first/middle/final references, and the final page are visually inspected.

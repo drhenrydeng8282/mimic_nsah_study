@@ -195,5 +195,8 @@ def test_dist_is_not_ignored_and_has_no_dated_directories() -> None:
         "dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_en.html",
         "dist/pdf/resolved/strobe_checklist.html",
     }
+    allowed_generated_artifacts.update(
+        str(path.relative_to(ROOT)) for path in (ROOT / "dist" / "figures").glob("*.eps")
+    )
     unexpected = set(untracked.stdout.splitlines()) - allowed_generated_artifacts
     assert unexpected == set()

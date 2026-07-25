@@ -28,7 +28,7 @@
 
 - [x] Principal SQL, Python, manuscript and reference files have final hashes.
 - [x] Manuscript components map to DAG stages.
-- [x] Twelve figure pairs were regenerated from frozen aggregate tables as 600 dpi PNG/vector PDF and visually reviewed.
+- [x] Eight referenced figure triplets were regenerated from frozen aggregate tables as 600 dpi PNG/vector PDF/editable EPS and visually reviewed; four exploratory outputs remain excluded from submission.
 - [x] Artifact provenance records generating run IDs and hashes.
 - [x] Freeze commit/tag and clean-worktree assertion are recorded.
 

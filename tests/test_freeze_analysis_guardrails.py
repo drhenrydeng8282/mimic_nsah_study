@@ -201,4 +201,5 @@ def test_public_figures_suppress_small_nonzero_cells() -> None:
 
     assert 'return "<10" if 0 < value < 10' in figures
     assert "_redact_small_transition_rows" in figures
-    assert "_format_public_count(int(data[i, j]))" in figures
+    assert "_complementary_suppression_mask" in figures
+    assert "np.ma.masked_where" in figures

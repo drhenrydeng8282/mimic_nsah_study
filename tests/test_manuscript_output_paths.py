@@ -38,6 +38,14 @@ def test_pdf_converter_rebuilds_bilingual_manuscript_and_supporting_files() -> N
         assert expected in script
 
 
+def test_pdf_converter_keeps_table_rows_on_one_page() -> None:
+    script = read_text("scripts/convert_manuscript_to_pdf.py")
+
+    assert "tbody tr {" in script
+    assert "break-inside: avoid;" in script
+    assert "page-break-inside: avoid;" in script
+
+
 def test_active_instructions_use_canonical_manuscript_paths() -> None:
     agents = read_text("AGENTS.md")
     prompt = read_text("scripts/prompt_for_regenerating_manuscript.md")
@@ -121,7 +129,7 @@ def test_reviewed_english_abstract_and_frozen_results_are_consistent() -> None:
     assert "ESM Table 10. Cox" not in supplement
     assert "fig4_external_severity_validation" not in english
     assert "fig_s7_eicu_external_validation" not in supplement
-    assert "**ESM Fig. 6.** Cohort selection and analysis design" in supplement
+    assert "**ESM Fig. 6** Cohort selection and analysis design" in supplement
 
 
 def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> None:
@@ -191,6 +199,52 @@ def test_supplement_does_not_present_rank_deficient_process_model_as_inference()
     assert "0.000–inf" not in supplement
     assert "is not presented as an inferential result" in supplement
     assert "390 (46.3%) had missing INR" in supplement
+
+
+def test_icm_figure_captions_and_disclosure_language_are_complete() -> None:
+    english = read_text("dist/manuscript_non_traumatic_sah_phenotypes_cited.md")
+    chinese = read_text("dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md")
+    supplement = read_text("dist/electronic_supplementary_material.md")
+
+    assert "**Fig. 1**" in english
+    assert "**Fig. 2**" in english
+    assert "**Fig. 1.**" not in english
+    assert "**Fig. 2.**" not in english
+    assert "95% Wilson confidence intervals" in english
+    assert "Hb, hemoglobin" in english
+    assert "GCS, Glasgow Coma Scale" in english
+    assert "Raw medians and interquartile ranges are reported in ESM Table 8" in english
+
+    assert "**图 1**" in chinese
+    assert "**图 2**" in chinese
+    assert "**图 1.**" not in chinese
+    assert "**图 2.**" not in chinese
+    assert "95% Wilson 置信区间" in chinese
+    assert "原始中位数和四分位距见 ESM 表 8" in chinese
+
+    assert "**ESM Fig. 1**" in supplement
+    assert "**ESM Fig. 6**" in supplement
+    assert "**ESM Fig. 1.**" not in supplement
+    assert "assignment similarity" in supplement
+    assert "standardized cluster centers for sensitivity partitions" not in supplement.lower()
+    assert "ICU-stay counts" in supplement
+    assert "complementary suppression" in supplement
+    assert "not confirmatory external validation" in supplement
+
+
+def test_esm_tables_define_statistics_references_and_safe_disclosure() -> None:
+    supplement = read_text("dist/electronic_supplementary_material.md")
+
+    assert "Other admission types, n (%)" in supplement
+    assert "NSAH evidence levels 2-3, n (%)" in supplement
+    assert "| Aneurysm diagnosis, n (%) | 87 (7.3%) | Not shown | Not shown | Not shown |" in supplement
+    assert "| Aneurysm-securing procedure, n (%) | 234 (19.7%) | Not shown | Not shown | Not shown |" in supplement
+    assert "Continuous variables were compared with the Kruskal-Wallis test" in supplement
+    assert "Categorical variables were compared with the chi-square test" in supplement
+    assert "Reference categories were P1, female sex, elective or surgical admission" in supplement
+    assert "median [IQR]" in supplement.split("### ESM Table 10.", 1)[1].split(
+        "### ESM Table 10A.", 1
+    )[0]
 
 
 def test_preprocess_resolves_canonical_relative_figure_path(tmp_path: Path) -> None:

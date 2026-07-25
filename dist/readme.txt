@@ -25,7 +25,7 @@ Canonical artifacts
 Important production warning
 ----------------------------
 
-Files under dist/pdf/ were built on 2026-07-24 using Pandoc 3.10 citeproc and WeasyPrint 69.0, but the Markdown sources changed after the authorized eICU rerun and the PDFs must be regenerated before use. They remain non-submission artifacts while author metadata, declarations, institutional aggregate-disclosure approval, editable DOCX, and independent post-rerun review are open. See pdf/generation-manifest.yaml.
+Files under dist/pdf/ were rebuilt from the current Markdown sources on 2026-07-25 using Pandoc 3.10 citeproc and WeasyPrint 69.0. Figure and table pages passed targeted visual review, including row-level page-break checks. The PDFs remain non-submission artifacts while author metadata, declarations, institutional aggregate-disclosure approval, editable DOCX, and independent post-rerun review are open. See pdf/generation-manifest.yaml.
 
 Current manuscript preparation status
 -------------------------------------
@@ -34,7 +34,7 @@ Current manuscript preparation status
 - Eighteen cited keys in eighteen citation clusters resolve to verified bibliography entries; no unresolved cited identity, duplicate DOI/PMID, or known retraction was found.
 - The English structured abstract is 250 words, the take-home message is 60 words, and the main text remains under the 3,000-word Original Paper limit.
 - The main manuscript contains two figures; cohort flow is ESM Fig. 6. A previously referenced severity-score figure was removed because it displayed MIMIC SOFA/SAPS II/OASIS/LODS rather than the eICU APACHE variables described in the Results.
-- All referenced figures have 600 dpi PNG and vector PDF versions, and embedded figure numbers were removed to avoid conflicts with manuscript numbering.
+- All referenced figures have 600 dpi RGB PNG, vector PDF, and editable EPS versions; Arial fonts are embedded, physical widths do not exceed 174 mm, and titles/captions remain outside the illustrations.
 - Non-central prediction-model results were removed from the submission manuscript because the current cross-validation has unresolved leakage and patient-grouping risk.
 - Mortality findings are framed as descriptive same-hospital associations because the 0-48 h feature window may overlap the outcome; admission-origin Cox/Kaplan-Meier results are excluded from the submission manuscript.
 - The MIMIC analysis unit is 1,186 ICU stays from 1,173 patients; subject-grouped bootstrap mean ARI is 0.8554.

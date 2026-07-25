@@ -94,6 +94,8 @@ Among the 843 patients who passed eICU feature-completeness eligibility, 390 (46
 
 ## ESM 3. Extended Tables
 
+Cohort characteristics, physiological profiles, adjusted associations, external frozen-transport summaries, sensitivity analyses, and stability metrics are presented sequentially in ESM Tables 7-12.
+
 ### ESM Table 7. Baseline characteristics of the MIMIC-IV derivation cohort
 
 | Characteristic | Overall (N=1,186) | P1 (n=694) | P2 (n=384) | P3 (n=108) | Unadjusted p-value |
@@ -109,21 +111,19 @@ Among the 843 patients who passed eICU feature-completeness eligibility, 390 (46
 | Emergency admission, n (%) | 830 (70.0%) | 469 (67.6%) | 307 (79.9%) | 54 (50.0%) | <0.001 |
 | Observation admission, n (%) | 190 (16.0%) | 140 (20.2%) | 35 (9.1%) | 15 (13.9%) | |
 | Urgent admission, n (%) | 121 (10.2%) | 66 (9.5%) | 26 (6.8%) | 29 (26.9%) | |
-| Surgical same-day admission, n (%) | 32 (2.7%) | 15 (2.2%) | 12 (3.1%) | <10 | |
-| Direct emergency / other, n (%) | 13 (1.1%) | <10 | <10 | <10 | |
+| Other admission types, n (%) | 45 (3.8%) | 19 (2.7%) | 16 (4.2%) | 10 (9.3%) | |
 | **Etiology and evidence** | | | | | |
 | NSAH evidence level 1, n (%) | 423 (35.7%) | 252 (36.3%) | 99 (25.8%) | 72 (66.7%) | <0.001 |
-| NSAH evidence level 2, n (%) | 529 (44.6%) | 305 (43.9%) | 190 (49.5%) | 34 (31.5%) | |
-| NSAH evidence level 3, n (%) | 234 (19.7%) | 137 (19.7%) | 95 (24.7%) | <10 | |
-| Aneurysm diagnosis, n (%) | 87 (7.3%) | 53 (7.6%) | 31 (8.1%) | <10 | 0.157 |
-| Aneurysm-securing procedure, n (%) | 234 (19.7%) | 137 (19.7%) | 95 (24.7%) | <10 | <0.001 |
+| NSAH evidence levels 2-3, n (%) | 763 (64.3%) | 442 (63.7%) | 285 (74.2%) | 36 (33.3%) | |
+| Aneurysm diagnosis, n (%) | 87 (7.3%) | Not shown | Not shown | Not shown | 0.157 |
+| Aneurysm-securing procedure, n (%) | 234 (19.7%) | Not shown | Not shown | Not shown | <0.001 |
 | **ICU interventions (0–48 h)** | | | | | |
 | Nimodipine, n (%) | 675 (56.9%) | 432 (62.2%) | 226 (58.9%) | 17 (15.7%) | <0.001 |
 | EVD or ICP monitoring, n (%) | 322 (27.2%) | 119 (17.1%) | 188 (49.0%) | 15 (13.9%) | <0.001 |
 | Vasopressor use, n (%) | 252 (21.2%) | 43 (6.2%) | 154 (40.1%) | 55 (50.9%) | <0.001 |
 | Mechanical ventilation, n (%) | 431 (36.3%) | 120 (17.3%) | 249 (64.8%) | 62 (57.4%) | <0.001 |
 | Fluid balance, median [IQR], L | 1.38 [-0.45–2.96] | 0.94 [-0.65–2.26] | 2.26 [0.22–3.79] | 2.41 [-0.04–6.19] | <0.001 |
-| CRRT, n (%) | 10 (0.8%) | 0 (0.0%) | <10 | <10 | <0.001 |
+| CRRT, n (%) | 10 (0.8%) | 0 (0%) | <10 | <10 | <0.001 |
 | **Outcomes** | | | | | |
 | In-hospital mortality, n (%) | 235 (19.81%) | 44 (6.34%) | 125 (32.55%) | 66 (61.11%) | <0.001 |
 | ICU mortality, n (%) | 182 (15.35%) | 25 (3.60%) | 102 (26.56%) | 55 (50.93%) | <0.001 |
@@ -131,6 +131,8 @@ Among the 843 patients who passed eICU feature-completeness eligibility, 390 (46
 | RBC transfusion (0–48 h), n (%) | 24 (2.02%) | <10 | 13 (3.39%) | <10 | <0.001 |
 | ICU LOS, median [IQR], days | 6.96 [2.88–13.41] | 6.38 [2.71–10.50] | 10.56 [3.83–17.50] | 5.38 [2.10–12.19] | <0.001 |
 | Hospital LOS, median [IQR], days | 11.60 [6.42–19.91] | 9.94 [6.51–15.24] | 15.85 [6.70–24.79] | 13.31 [3.46–28.29] | <0.001 |
+
+Values are median [IQR] or n (%). Continuous variables were compared with the Kruskal-Wallis test. Categorical variables were compared with the chi-square test. P-values are two-sided, global, unadjusted for multiplicity, and displayed once per variable. Sparse admission and NSAH-evidence categories were combined. Phenotype-specific aneurysm cells were not shown because publishing the overall and remaining cells would permit recovery of a count below 10. CRRT, continuous renal replacement therapy; EVD, external ventricular drain; ICP, intracranial pressure; ICU, intensive care unit; IQR, interquartile range; LOS, length of stay; NSAH, non-traumatic subarachnoid hemorrhage; RBC, red blood cell.
 
 ### ESM Table 8. Early physiological profiles of identified phenotypes
 
@@ -144,6 +146,8 @@ Among the 843 patients who passed eICU feature-completeness eligibility, 390 (46
 | Creatinine max, mg/dL | 0.80 [0.70–1.10] | 0.80 [0.60–0.90] | 0.90 [0.70–1.10] | 1.90 [1.18–3.20] | <0.001 |
 | INR max | 1.20 [1.10–1.30] | 1.10 [1.10–1.20] | 1.20 [1.10–1.30] | 1.80 [1.40–2.30] | <0.001 |
 | Platelets min, ×10³/µL | 188.0 [150.0–232.0] | 204.0 [169.25–245.0] | 174.0 [140.0–213.5] | 92.0 [40.75–160.25] | <0.001 |
+
+Values are median [IQR]. P-values are two-sided Kruskal-Wallis tests, are global across the three phenotypes, and were not adjusted for multiplicity. GCS, Glasgow Coma Scale; INR, international normalized ratio; IQR, interquartile range; MAP, mean arterial pressure; SpO2, peripheral oxygen saturation.
 
 ### ESM Table 9. Implemented exploratory logistic regression for in-hospital mortality
 
@@ -161,7 +165,7 @@ Among the 843 patients who passed eICU feature-completeness eligibility, 390 (46
 | Observation admission | 1.81 (0.59–5.54) | 0.298 |
 | Urgent admission | 3.38 (1.11–10.33) | 0.033 |
 
-The implemented model included phenotype, age, sex, admission type, NSAH evidence level, aneurysm diagnosis, and early anemia. The formula was documented after outcome access. Reported p-values were not adjusted for multiplicity, and confidence intervals used stay-level model covariance rather than `subject_id`-clustered covariance. A frozen process-of-care model is retained in the reproducibility output but is not presented as an inferential result: it included same-window treatment variables, NSAH evidence level, and an aneurysm-securing indicator that exactly duplicated evidence level 3, leaving those etiology coefficients non-estimable.
+aOR denotes adjusted odds ratio; CI, confidence interval; NSAH, non-traumatic subarachnoid hemorrhage. Reference categories were P1, female sex, elective or surgical admission, NSAH evidence level 1, no aneurysm diagnosis, and no early anemia. The implemented model included phenotype, age, sex, admission type, NSAH evidence level, aneurysm diagnosis, and early anemia. The formula was documented after outcome access. Reported p-values were two-sided and not adjusted for multiplicity, and confidence intervals used stay-level model covariance rather than `subject_id`-clustered covariance. A frozen process-of-care model is retained in the reproducibility output but is not presented as an inferential result: it included same-window treatment variables, NSAH evidence level, and an aneurysm-securing indicator that exactly duplicated evidence level 3, leaving those etiology coefficients non-estimable.
 
 ### ESM Note 1. Time-to-event analysis boundary
 
@@ -171,22 +175,24 @@ Cox estimates are not reported because phenotype assignment uses measurements co
 
 | Characteristic | Overall (N=843) | P1 (n=539) | P2 (n=222) | P3 (n=82) |
 | :--- | :---: | :---: | :---: | :---: |
-| Age, median, years | 58.0 | 57.0 | 59.5 | 60.5 |
-| Hemoglobin min, g/dL | 11.4 | 11.9 | 10.7 | 9.5 |
-| GCS motor min | 6.0 | 6.0 | 4.0 | 4.0 |
-| MAP min, mmHg | 58.0 | 62.0 | 51.0 | 51.5 |
-| Shock index max | 0.97 | 0.88 | 1.14 | 1.26 |
-| SpO2 min, % | 90.0 | 90.0 | 92.0 | 74.5 |
-| Creatinine max, mg/dL | 0.81 | 0.75 | 0.81 | 1.54 |
-| INR max | 1.1 | 1.1 | 1.1 | 1.5 |
-| Platelets min, ×10³/µL | 200.0 | 207.0 | 203.0 | 146.0 |
-| APACHE score, median | 43.0 | 36.0 | 57.0 | 79.0 |
-| APS score, median | 33.0 | 27.0 | 49.0 | 67.0 |
-| Predicted hospital mortality, median | 0.112 | 0.069 | 0.243 | 0.426 |
+| Age, median [IQR], years | 58.0 [48.0–69.0] | 57.0 [48.0–68.0] | 59.5 [49.0–71.8] | 60.5 [51.3–71.8] |
+| Hemoglobin min, g/dL | 11.4 [10.2–12.6] | 11.9 [10.9–13.1] | 10.7 [9.4–11.7] | 9.5 [7.9–11.3] |
+| GCS motor min | 6.0 [4.0–6.0] | 6.0 [6.0–6.0] | 4.0 [1.0–6.0] | 4.0 [1.0–6.0] |
+| MAP min, mmHg | 58.0 [51.0–66.0] | 62.0 [56.0–69.0] | 51.0 [40.3–58.0] | 51.5 [38.3–61.0] |
+| Shock index max | 0.95 [0.81–1.14] | 0.88 [0.77–1.01] | 1.14 [0.98–1.37] | 1.26 [0.97–1.66] |
+| SpO2 min, % | 90.0 [85.0–93.0] | 90.0 [85.0–93.0] | 92.0 [87.0–95.0] | 74.5 [58.3–84.8] |
+| Creatinine max, mg/dL | 0.80 [0.63–1.02] | 0.75 [0.60–0.94] | 0.82 [0.65–1.10] | 1.54 [1.05–2.54] |
+| INR max | 1.10 [1.00–1.20] | 1.10 [1.00–1.12] | 1.10 [1.00–1.20] | 1.50 [1.20–1.74] |
+| Platelets min, ×10³/µL | 202.0 [163.0–241.0] | 207.0 [175.8–248.0] | 202.5 [163.8–233.3] | 146.0 [96.0–202.0] |
+| APACHE score, median [IQR] | 42.0 [30.0–60.0] | 36.0 [27.0–47.0] | 57.0 [39.0–87.0] | 79.0 [57.0–94.0] |
+| APS score, median [IQR] | 33.0 [23.0–50.5] | 27.0 [21.0–36.0] | 49.0 [32.0–77.0] | 67.0 [46.0–87.0] |
+| Predicted hospital mortality, median [IQR] | 0.093 [0.047–0.266] | 0.069 [0.042–0.132] | 0.243 [0.092–0.555] | 0.426 [0.181–0.643] |
 | Early anemia (0–48 h), n (%) | 183 (21.7%) | 60 (11.4%) | 76 (34.5%) | 47 (58.0%) |
 | RBC transfusion (0–48 h), n (%) | 24 (2.8%) | <10 | 13 (5.9%) | <10 |
 | Hospital mortality, n (%) | 121 (14.35%) | 29 (5.38%) | 57 (25.68%) | 35 (42.68%) |
 | ICU mortality, n (%) | 75 (8.90%) | 15 (2.78%) | 36 (16.22%) | 24 (29.27%) |
+
+Continuous values are median [IQR] and categorical values are n (%). Summaries use available observations before frozen MIMIC-derived median imputation: INR was available for 453 patients, and APACHE, APS, and predicted mortality were available for 763 patients. Phenotype-specific red blood cell transfusion cells below 10 are suppressed. APACHE, Acute Physiology and Chronic Health Evaluation; APS, Acute Physiology Score; GCS, Glasgow Coma Scale; ICU, intensive care unit; INR, international normalized ratio; IQR, interquartile range; MAP, mean arterial pressure; RBC, red blood cell; SpO2, peripheral oxygen saturation.
 
 ### ESM Table 10A. eICU hospital-level robustness
 
@@ -240,23 +246,25 @@ Cluster-specific Jaccard values, assignment-uncertainty distributions, and a mul
 
 ## ESM 4. Supplementary Figures
 
+Diagnostic, sensitivity, and cohort-design illustrations are cited in sequence as ESM Figs 1-6.
+
 ![K-selection metrics](figures/fig_s1_k_selection.png)
-**ESM Fig. 1.** Cluster-quality metrics across K=2 to K=5 for raw standardized and primary log-PCA pipelines.
+**ESM Fig. 1** Cluster-quality metrics across K=2 to K=5 for raw standardized and primary log-PCA pipelines. The vertical marker identifies the selected K=3 solution. K=3 was retained by balancing silhouette, minimum phenotype size, stability, and clinical interpretability rather than by maximizing silhouette alone
 
 ![Bootstrap ARI distribution](figures/fig_s2_bootstrap.png)
-**ESM Fig. 2.** Subject-grouped, full-pipeline adjusted Rand Index distribution across 200 bootstrap iterations compared with the primary K-means K=3 partition.
+**ESM Fig. 2** Subject-grouped full-pipeline bootstrap stability across 200 resamples. Panel (a) shows the adjusted Rand Index against the primary K-means K=3 partition; panel (b) shows the minimum phenotype size in each resample. ARI, adjusted Rand Index
 
 ![Sensitivity summaries](figures/fig_s3_sensitivity_summary.png)
-**ESM Fig. 3.** Standardized cluster centers for sensitivity partitions, demonstrating alignment with the primary log-PCA centroids.
+**ESM Fig. 3** Sensitivity-analysis assignment similarity between the primary log-PCA partition and prespecified or exploratory partitions. Bars show the adjusted Rand Index or subset adjusted Rand Index, as applicable. ARI, adjusted Rand Index; Hb, hemoglobin; INR, international normalized ratio; LOS, length of stay; RBC, red blood cell
 
 ![K3 to K4 refinement crosstab](figures/fig_s4_k4_refinement.png)
-**ESM Fig. 4.** High-resolution K=4 refinement crosstab, illustrating how the primary P3 phenotype splits into two smaller high-risk subcohorts.
+**ESM Fig. 4** ICU-stay counts cross-classified between the primary K=3 and high-resolution K=4 solutions. Cells with counts below 10 and additional cells required for complementary suppression are masked in both labels and color encoding; the figure therefore does not permit recovery of suppressed values
 
 ![PCA loadings](figures/fig_s5_pca_loadings.png)
-**ESM Fig. 5.** Loadings of the eight physiological variables on the first three principal components.
+**ESM Fig. 5** Loadings of the eight physiological variables on the first three principal components. Hb, hemoglobin; GCS, Glasgow Coma Scale; MAP, mean arterial pressure; SpO2, peripheral oxygen saturation; INR, international normalized ratio; PC, principal component
 
 ![Cohort flowchart and analysis design](figures/fig1_cohort_flowchart.png)
-**ESM Fig. 6.** Cohort selection and analysis design. Counts were derived from BigQuery intermediate cohort-flow tables. The lower panel summarizes MIMIC phenotype derivation and exploratory eICU frozen transport.
+**ESM Fig. 6** Cohort selection and analysis design. Counts were derived from BigQuery intermediate cohort-flow tables. The lower panel summarizes MIMIC phenotype derivation, descriptive association analyses, and exploratory eICU frozen transport. The eICU analysis assessed severity and mortality ordering after frozen assignment; it did not reproduce cluster boundaries and is not confirmatory external validation. APACHE, Acute Physiology and Chronic Health Evaluation; ICU, intensive care unit; LOS, length of stay; RBC, red blood cell; SAH, subarachnoid hemorrhage
 
 ## ESM 5. Reproducibility Notes
 
@@ -266,7 +274,7 @@ Cluster-specific Jaccard values, assignment-uncertainty distributions, and a mul
 | :--- | :--- | :--- |
 | Cohort SQL execution | `scripts/12_run_non_traumatic_sah_cohort_sql.py` | Runs `10_create_non_traumatic_sah_cohort.sql` in BigQuery |
 | Phenotype analysis | `scripts/13_run_non_traumatic_sah_analysis.py` | Executes `11_bigquery_notebook_non_traumatic_sah_analysis.py` locally |
-| Figure generation | `scripts/generate_manuscript_figures.py` | Regenerates 600 dpi PNG and vector PDF versions of all main and supplementary figures |
+| Figure generation | `scripts/generate_manuscript_figures.py` | Regenerates 600 dpi PNG, vector PDF, and editable EPS versions of all main and supplementary figures |
 | PDF rendering | `scripts/convert_manuscript_to_pdf.py` | Converts manuscript and ESM markdown files to PDF |
 | Cohort-flow counts | `dist/figures/fig1_cohort_flowchart_data.json` | Stores BigQuery-derived MIMIC and eICU flow counts |
 

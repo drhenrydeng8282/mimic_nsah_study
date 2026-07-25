@@ -25,17 +25,19 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch
+from PIL import Image
 
 
 figures_dir = "dist/figures"
 
-P1_COLOR = "#2166AC"
-P2_COLOR = "#F4A582"
-P3_COLOR = "#B2182B"
-P4_COLOR = "#762A83"
+P1_COLOR = "#4477AA"
+P2_COLOR = "#EE7733"
+P3_COLOR = "#AA3377"
+P4_COLOR = "#228833"
 
 PHENOTYPES = ["P1\nStable", "P2\nNeuro-circulatory", "P3\nMultisystem"]
 COLORS = [P1_COLOR, P2_COLOR, P3_COLOR]
+HATCHES = ["///", "\\\\\\", "..."]
 
 MIMIC_FLOW_SQL = """
 SELECT step, rows_count, patients, admissions
@@ -187,16 +189,23 @@ EICU_STEP_LABELS = {
 }
 
 
-def savefig(name: str) -> None:
+def savefig(name: str, *, include_eps: bool = True) -> None:
     base_name, extension = os.path.splitext(name)
     if extension.lower() != ".png":
         raise ValueError("Manuscript figure names must use the .png extension")
     png_path = f"{figures_dir}/{name}"
     pdf_path = f"{figures_dir}/{base_name}.pdf"
+    eps_path = f"{figures_dir}/{base_name}.eps"
     plt.savefig(png_path, dpi=600)
+    with Image.open(png_path) as image:
+        image.convert("RGB").save(png_path, dpi=(600, 600))
     plt.savefig(pdf_path)
+    saved_names = [name, f"{base_name}.pdf"]
+    if include_eps:
+        plt.savefig(eps_path, format="eps")
+        saved_names.append(f"{base_name}.eps")
     plt.close()
-    print(f"{name} and {base_name}.pdf saved")
+    print(f"{', '.join(saved_names)} saved")
 
 
 def _run_bq_json(sql: str) -> list[dict[str, object]]:
@@ -236,6 +245,58 @@ def _format_n(value: int) -> str:
 
 def _format_public_count(value: int) -> str:
     return "<10" if 0 < value < 10 else _format_n(value)
+
+
+def _wilson_interval_percent(events: int, total: int, z: float = 1.96) -> tuple[float, float]:
+    if total <= 0:
+        return float("nan"), float("nan")
+    proportion = events / total
+    denominator = 1 + z**2 / total
+    center = (proportion + z**2 / (2 * total)) / denominator
+    half_width = (
+        z
+        * np.sqrt(proportion * (1 - proportion) / total + z**2 / (4 * total**2))
+        / denominator
+    )
+    return 100 * (center - half_width), 100 * (center + half_width)
+
+
+def _complementary_suppression_mask(data: np.ndarray) -> np.ndarray:
+    values = np.asarray(data)
+    positive = values > 0
+    mask = positive & (values < 10)
+
+    changed = True
+    while changed:
+        changed = False
+        for row_index in range(values.shape[0]):
+            row_mask = mask[row_index] & positive[row_index]
+            candidates = np.flatnonzero(positive[row_index] & ~mask[row_index])
+            if row_mask.sum() == 1 and candidates.size:
+                selected = candidates[np.argmin(values[row_index, candidates])]
+                mask[row_index, selected] = True
+                changed = True
+        for column_index in range(values.shape[1]):
+            column_mask = mask[:, column_index] & positive[:, column_index]
+            candidates = np.flatnonzero(positive[:, column_index] & ~mask[:, column_index])
+            if column_mask.sum() == 1 and candidates.size:
+                selected = candidates[np.argmin(values[candidates, column_index])]
+                mask[selected, column_index] = True
+                changed = True
+    return mask
+
+
+def _add_panel_label(ax: plt.Axes, label: str) -> None:
+    ax.text(
+        -0.14,
+        1.03,
+        label,
+        transform=ax.transAxes,
+        ha="left",
+        va="bottom",
+        fontsize=10,
+        fontweight="bold",
+    )
 
 
 def _redact_small_transition_rows(
@@ -314,11 +375,10 @@ def fig1_cohort_flowchart() -> None:
     mimic_by_step = {str(row["step"]): row for row in flow_data["mimic"]}
     eicu_by_step = {str(row["step"]): row for row in flow_data["eicu"]}
 
-    fig, ax = plt.subplots(figsize=(10.6, 7.2))
+    fig, ax = plt.subplots(figsize=(6.8, 5.3))
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 7.2)
     ax.axis("off")
-    ax.set_title("Cohort selection and analysis framework", fontweight="bold", loc="left", pad=10)
 
     mimic_color = "#1F5A85"
     eicu_color = "#7B3294"
@@ -516,7 +576,7 @@ def fig1_cohort_flowchart() -> None:
         a_w,
         0.86,
         "Log-PCA K-means",
-        "K=3: P1 / P2 / P3\nLogistic / Cox / KM",
+        "K=3: P1 / P2 / P3\nDescriptive associations",
         neutral,
         light_gray,
         title_size=8.2,
@@ -527,8 +587,8 @@ def fig1_cohort_flowchart() -> None:
         analysis_y,
         a_w,
         0.86,
-        "Transport validation",
-        "frozen eICU projection\nAPACHE + sensitivity checks",
+        "Frozen transport",
+        "exploratory eICU assignment\nAPACHE + sensitivity checks",
         eicu_color,
         light_purple,
         title_size=8.2,
@@ -543,16 +603,15 @@ def fig1_cohort_flowchart() -> None:
         0.72,
         0.16,
         (
-            "Counts from BigQuery intermediate tables: non_traumatic_sah_study.cohort_flowchart_counts and "
-            "eicu_sah_validation.eicu_cohort_flowchart_counts.\n"
-            "MIMIC was used for phenotype derivation; eICU was used for exploratory fixed transport."
+            "Aggregate ICU-stay counts are from frozen BigQuery cohort-flow tables.\n"
+            "MIMIC derived phenotypes; eICU received exploratory frozen assignments."
         ),
         ha="left",
         va="bottom",
         fontsize=7.0,
         color="#555555",
     )
-    fig.tight_layout(rect=(0, 0.04, 1, 0.97))
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     savefig("fig1_cohort_flowchart.png")
 
 
@@ -563,19 +622,21 @@ def fig2_primary_log_pca_heatmap() -> None:
     z = np.array([[_as_float(row[column]) for column in value_columns] for row in rows])
     outcome_rows = _run_bq_json(MIMIC_OUTCOME_SQL)
     labels = [f"{name}\nn={_as_int(row['n'])}" for name, row in zip(["P1 stable", "P2 neuro-circulatory", "P3 multisystem"], outcome_rows)]
-    fig, ax = plt.subplots(figsize=(9.8, 4.2))
-    cmap = LinearSegmentedColormap.from_list("zmap", ["#2166AC", "#F7F7F7", "#B2182B"], N=256)
+    fig, ax = plt.subplots(figsize=(6.85, 3.4))
+    cmap = LinearSegmentedColormap.from_list(
+        "zmap", [P1_COLOR, "#F7F7F7", P3_COLOR], N=256
+    )
     im = ax.imshow(z, cmap=cmap, vmin=-2, vmax=2, aspect="auto")
     for i in range(z.shape[0]):
         for j in range(z.shape[1]):
             ax.text(j, i, f"{z[i, j]:.2f}", ha="center", va="center", fontsize=8.5, color="white" if abs(z[i, j]) > 1.1 else "black")
     ax.set_xticks(range(len(features)))
-    ax.set_xticklabels(features)
+    ax.set_xticklabels(features, fontsize=8)
     ax.set_yticks(range(3))
-    ax.set_yticklabels(labels)
-    ax.set_title("Early physiological profiles: standardized centers", fontweight="bold", loc="left")
+    ax.set_yticklabels(labels, fontsize=8)
     cbar = fig.colorbar(im, ax=ax, shrink=0.84, pad=0.02)
     cbar.set_label("Z-score center")
+    fig.tight_layout()
     savefig("fig2_primary_log_pca_heatmap.png")
 
 
@@ -583,20 +644,66 @@ def fig3_outcomes_anemia() -> None:
     phenotype_ticks = ["P1", "P2", "P3"]
     rows = _run_bq_json(MIMIC_OUTCOME_SQL)
     metrics = [
-        ("Hospital mortality", [100 * _as_float(row["hospital_mortality_rate"]) for row in rows], "%"),
-        ("ICU mortality", [100 * _as_float(row["icu_mortality_rate"]) for row in rows], "%"),
-        ("Early anemia", [100 * _as_float(row["early_anemia_rate"]) for row in rows], "%"),
-        ("RBC transfusion 0-48 h", [100 * _as_float(row["any_rbc_transfusion_48h_rate"]) for row in rows], "%"),
+        ("Hospital mortality (%)", "hospital_mortality_rate"),
+        ("ICU mortality (%)", "icu_mortality_rate"),
+        ("Early anemia (%)", "early_anemia_rate"),
+        ("RBC transfusion, 0-48 h (%)", "any_rbc_transfusion_48h_rate"),
     ]
-    fig, axes = plt.subplots(1, 4, figsize=(13, 3.9))
-    for ax, (title, values, suffix) in zip(axes, metrics):
-        bars = ax.bar(phenotype_ticks, values, color=COLORS, edgecolor="black", linewidth=0.7)
-        ax.set_title(title, fontweight="bold", fontsize=10)
-        ax.set_ylim(0, max(values) * 1.25 + 2)
-        ax.set_ylabel("Percent")
-        for bar, val in zip(bars, values):
-            ax.text(bar.get_x() + bar.get_width() / 2, val + 1, f"{val:.1f}{suffix}", ha="center", fontsize=8.5, fontweight="bold")
-    fig.suptitle("Outcomes, anemia, and transfusion by phenotype", fontweight="bold", x=0.01, ha="left")
+    fig, axes = plt.subplots(2, 2, figsize=(6.85, 5.8), sharey=True)
+    totals = np.array([_as_int(row["n"]) for row in rows])
+    for panel_label, ax, (ylabel, rate_key) in zip("abcd", axes.flat, metrics):
+        rates = np.array([_as_float(row[rate_key]) for row in rows])
+        values = 100 * rates
+        events = np.rint(rates * totals).astype(int)
+        suppressed = (events > 0) & (events < 10)
+        bars = ax.bar(
+            phenotype_ticks,
+            np.where(suppressed, 0, values),
+            color=COLORS,
+            edgecolor="black",
+            linewidth=0.8,
+        )
+        for bar, hatch in zip(bars, HATCHES):
+            bar.set_hatch(hatch)
+        ax.set_ylim(0, 80)
+        ax.set_ylabel(ylabel)
+        ax.grid(axis="y", alpha=0.2, linewidth=0.6)
+        _add_panel_label(ax, panel_label)
+        for index, (bar, value, event_count, total, is_suppressed) in enumerate(
+            zip(bars, values, events, totals, suppressed)
+        ):
+            x_position = bar.get_x() + bar.get_width() / 2
+            if is_suppressed:
+                bar.set_facecolor("#D9D9D9")
+                bar.set_height(3)
+                ax.text(
+                    x_position,
+                    5.2,
+                    f"<10/{total}\nrate suppressed",
+                    ha="center",
+                    va="bottom",
+                    fontsize=7,
+                )
+                continue
+            lower, upper = _wilson_interval_percent(event_count, int(total))
+            ax.errorbar(
+                index,
+                value,
+                yerr=[[value - lower], [upper - value]],
+                fmt="none",
+                ecolor="black",
+                elinewidth=0.8,
+                capsize=2.5,
+                zorder=3,
+            )
+            ax.text(
+                x_position,
+                min(upper + 2.2, 76),
+                f"{event_count}/{total}\n({value:.1f}%)",
+                ha="center",
+                va="bottom",
+                fontsize=7,
+            )
     fig.tight_layout()
     savefig("fig3_outcomes_anemia.png")
 
@@ -619,7 +726,7 @@ def fig4_external_severity_validation() -> None:
     ax.set_title("MIMIC severity-score comparison (not clustering inputs)", fontweight="bold", loc="left")
     ax.legend(frameon=False)
     ax.grid(axis="y", alpha=0.25)
-    savefig("fig4_external_severity_validation.png")
+    savefig("fig4_external_severity_validation.png", include_eps=False)
 
 
 def fig5_prediction_performance() -> None:
@@ -643,7 +750,7 @@ def fig5_prediction_performance() -> None:
     ax.set_ylabel("Cross-validated score")
     ax.set_title("Figure 6. Hospital mortality prediction performance", fontweight="bold", loc="left")
     ax.legend(frameon=False, loc="upper left")
-    savefig("fig5_prediction_performance.png")
+    savefig("fig5_prediction_performance.png", include_eps=False)
 
 
 def fig_s1_k_selection() -> None:
@@ -658,7 +765,6 @@ def fig_s1_k_selection() -> None:
     ax.set_xticks(k)
     ax.set_xlabel("K")
     ax.set_ylabel("Silhouette")
-    ax.set_title("Figure S1. K selection diagnostics", fontweight="bold", loc="left")
     ax.legend(frameon=False)
     ax.grid(axis="y", alpha=0.25)
     savefig("fig_s1_k_selection.png")
@@ -670,17 +776,18 @@ def fig_s2_bootstrap() -> None:
     min_n = np.array([_as_int(row["min_cluster_n"]) for row in rows])
     median_ari = float(np.median(ari))
     median_min_n = int(np.median(min_n))
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.8))
+    fig, axes = plt.subplots(1, 2, figsize=(6.85, 3.5))
     axes[0].hist(ari, bins=18, color="#92C5DE", edgecolor="black", linewidth=0.5)
     axes[0].axvline(median_ari, color=P3_COLOR, linestyle="--", linewidth=2, label=f"Median {median_ari:.3f}")
     axes[0].set_xlabel("ARI vs primary assignment")
     axes[0].set_ylabel("Bootstrap resamples")
     axes[0].legend(frameon=False, fontsize=8)
+    _add_panel_label(axes[0], "a")
     axes[1].hist(min_n, bins=18, color="#F4A582", edgecolor="black", linewidth=0.5)
     axes[1].axvline(median_min_n, color=P3_COLOR, linestyle="--", linewidth=2, label=f"Median {median_min_n}")
     axes[1].set_xlabel("Minimum cluster size")
     axes[1].legend(frameon=False, fontsize=8)
-    fig.suptitle("Figure S2. Bootstrap stability, 200 resamples", fontweight="bold", x=0.01, ha="left")
+    _add_panel_label(axes[1], "b")
     fig.tight_layout()
     savefig("fig_s2_bootstrap.png")
 
@@ -689,14 +796,20 @@ def fig_s3_sensitivity_summary() -> None:
     rows = _run_bq_json(SENSITIVITY_ARI_SQL)
     analyses = [str(row["label"]).replace(">=", "≥").replace("0-24", "0–24") for row in rows]
     ari = [_as_float(row["ari"]) for row in rows]
-    fig, ax = plt.subplots(figsize=(9.5, 4.2))
-    bars = ax.bar(analyses, ari, color="#7FB3D5", edgecolor="black", linewidth=0.6)
-    ax.set_ylim(0, 1.05)
-    ax.set_ylabel("ARI or subset ARI vs primary")
-    ax.set_title("Figure S3. Sensitivity analysis assignment similarity", fontweight="bold", loc="left")
-    ax.tick_params(axis="x", rotation=25)
+    fig, ax = plt.subplots(figsize=(6.85, 4.2))
+    bars = ax.barh(analyses, ari, color="#7FB3D5", edgecolor="black", linewidth=0.6)
+    ax.set_xlim(0, 1.05)
+    ax.set_xlabel("ARI or subset ARI vs primary")
     for bar, val in zip(bars, ari):
-        ax.text(bar.get_x() + bar.get_width() / 2, val + 0.025, f"{val:.3f}", ha="center", fontsize=8.5)
+        ax.text(
+            min(val + 0.02, 1.01),
+            bar.get_y() + bar.get_height() / 2,
+            f"{val:.3f}",
+            ha="left",
+            va="center",
+            fontsize=8.5,
+        )
+    fig.tight_layout()
     savefig("fig_s3_sensitivity_summary.png")
 
 
@@ -705,17 +818,37 @@ def fig_s4_k4_refinement() -> None:
     data = np.zeros((3, 4), dtype=int)
     for row in rows:
         data[_as_int(row["phenotype_k3"]) - 1, _as_int(row["phenotype_k4"]) - 1] = _as_int(row["n"])
-    fig, ax = plt.subplots(figsize=(7.2, 4.2))
-    im = ax.imshow(data, cmap="Blues")
+    mask = _complementary_suppression_mask(data)
+    primary_mask = (data > 0) & (data < 10)
+    display_data = np.ma.masked_where(mask, data.astype(float))
+    cmap = plt.get_cmap("Blues").copy()
+    cmap.set_bad("#D9D9D9")
+    fig, ax = plt.subplots(figsize=(6.5, 4.0))
+    im = ax.imshow(display_data, cmap=cmap)
     for i in range(data.shape[0]):
         for j in range(data.shape[1]):
-            ax.text(j, i, _format_public_count(int(data[i, j])), ha="center", va="center", color="white" if data[i, j] > 250 else "black", fontweight="bold")
+            if primary_mask[i, j]:
+                label = "<10"
+            elif mask[i, j]:
+                label = "suppressed"
+            else:
+                label = _format_n(int(data[i, j]))
+            ax.text(
+                j,
+                i,
+                label,
+                ha="center",
+                va="center",
+                color="white" if not mask[i, j] and data[i, j] > 250 else "black",
+                fontsize=8,
+                fontweight="bold",
+            )
     ax.set_xticks(range(4))
     ax.set_xticklabels(["K4-P1", "K4-P2", "K4-P3", "K4-P4"])
     ax.set_yticks(range(3))
     ax.set_yticklabels(["K3-P1", "K3-P2", "K3-P3"])
-    ax.set_title("Figure S4. K=3 to K=4 refinement crosstab", fontweight="bold", loc="left")
-    fig.colorbar(im, ax=ax, shrink=0.82, label="Patients")
+    fig.colorbar(im, ax=ax, shrink=0.82, label="ICU stays (visible cells)")
+    fig.tight_layout()
     savefig("fig_s4_k4_refinement.png")
 
 
@@ -726,7 +859,7 @@ def fig_s5_pca_loadings() -> None:
     by_key = {(str(row["principal_component"]), str(row["feature"])): row for row in rows}
     loadings = np.array([[_as_float(by_key[(pc, feature)]["loading"]) for feature in feature_order] for pc in ["PC1", "PC2", "PC3"]])
     variance = [_as_float(by_key[(pc, feature_order[0])]["explained_variance_ratio"]) for pc in ["PC1", "PC2", "PC3"]]
-    fig, ax = plt.subplots(figsize=(9, 4.1))
+    fig, ax = plt.subplots(figsize=(6.85, 4.1))
     im = ax.imshow(loadings, cmap="RdBu_r", vmin=-0.7, vmax=0.7, aspect="auto")
     for i in range(loadings.shape[0]):
         for j in range(loadings.shape[1]):
@@ -735,8 +868,8 @@ def fig_s5_pca_loadings() -> None:
     ax.set_xticklabels(features, rotation=25, ha="right")
     ax.set_yticks(range(3))
     ax.set_yticklabels([f"PC{i + 1} ({100 * value:.1f}%)" for i, value in enumerate(variance)])
-    ax.set_title("Figure S5. PCA loadings for primary log-PCA model", fontweight="bold", loc="left")
     fig.colorbar(im, ax=ax, shrink=0.82, label="Loading")
+    fig.tight_layout()
     savefig("fig_s5_pca_loadings.png")
 
 
@@ -759,7 +892,7 @@ def fig_s6_forest_plot() -> None:
     for i, (o, l, h) in enumerate(zip(ors, lo, hi)):
         ax.text(h * 1.08, i, f"{o:.2f} ({l:.2f}-{h:.2f})", va="center", fontsize=8)
     ax.set_xlim(0.45, 55)
-    savefig("fig_s6_forest_plot.png")
+    savefig("fig_s6_forest_plot.png", include_eps=False)
 
 
 def fig_s7_eicu_external_validation() -> None:
@@ -782,7 +915,28 @@ def fig_s7_eicu_external_validation() -> None:
             ax.text(bar.get_x() + bar.get_width() / 2, val + 1, f"{val:.1f}{suffix}", ha="center", fontsize=8.5, fontweight="bold")
     fig.suptitle("eICU exploratory fixed transport", fontweight="bold", x=0.01, ha="left")
     fig.tight_layout()
-    savefig("fig_s7_eicu_external_validation.png")
+    savefig("fig_s7_eicu_external_validation.png", include_eps=False)
+
+
+def _configure_plot_style() -> None:
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans"],
+            "font.size": 9,
+            "axes.titlesize": 10,
+            "axes.labelsize": 9,
+            "xtick.labelsize": 8,
+            "ytick.labelsize": 8,
+            "legend.fontsize": 8,
+            "figure.dpi": 300,
+            "savefig.dpi": 600,
+            "savefig.bbox": "tight",
+            "savefig.pad_inches": 0.12,
+            "pdf.fonttype": 42,
+            "ps.fonttype": 42,
+        }
+    )
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -791,18 +945,7 @@ def main(argv: list[str] | None = None) -> None:
         "generate_manuscript_figures.py",
     )
     os.makedirs(figures_dir, exist_ok=True)
-    plt.rcParams.update(
-        {
-            "font.family": "DejaVu Sans",
-            "font.size": 10,
-            "axes.titlesize": 12,
-            "axes.labelsize": 10,
-            "figure.dpi": 300,
-            "savefig.dpi": 600,
-            "savefig.bbox": "tight",
-            "savefig.pad_inches": 0.12,
-        }
-    )
+    _configure_plot_style()
     fig1_cohort_flowchart()
     fig2_primary_log_pca_heatmap()
     fig3_outcomes_anemia()
