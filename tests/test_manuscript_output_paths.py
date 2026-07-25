@@ -129,7 +129,10 @@ def test_reviewed_english_abstract_and_frozen_results_are_consistent() -> None:
     assert "ESM Table 10. Cox" not in supplement
     assert "fig4_external_severity_validation" not in english
     assert "fig_s7_eicu_external_validation" not in supplement
-    assert "**ESM Fig. 6** Cohort selection and analysis design" in supplement
+    assert "**Fig. 1** Cohort selection and analysis design" in english
+    assert "figures/fig1_cohort_flowchart.png" in english
+    assert "figures/fig1_cohort_flowchart.png" not in supplement
+    assert "**ESM Fig. 6**" not in supplement
 
 
 def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> None:
@@ -151,7 +154,7 @@ def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> N
         "-0.0017",
         "1.54（1.06-2.22）",
         "事后、探索性敏感性分析",
-        "ESM 图 6",
+        "**图 1** 队列筛选和分析设计",
         "time-to-event 分析边界",
     ):
         assert expected in chinese
@@ -208,8 +211,10 @@ def test_icm_figure_captions_and_disclosure_language_are_complete() -> None:
 
     assert "**Fig. 1**" in english
     assert "**Fig. 2**" in english
+    assert "**Fig. 3**" in english
     assert "**Fig. 1.**" not in english
     assert "**Fig. 2.**" not in english
+    assert "**Fig. 3.**" not in english
     assert "95% Wilson confidence intervals" in english
     assert "Hb, hemoglobin" in english
     assert "GCS, Glasgow Coma Scale" in english
@@ -217,19 +222,23 @@ def test_icm_figure_captions_and_disclosure_language_are_complete() -> None:
 
     assert "**图 1**" in chinese
     assert "**图 2**" in chinese
+    assert "**图 3**" in chinese
     assert "**图 1.**" not in chinese
     assert "**图 2.**" not in chinese
+    assert "**图 3.**" not in chinese
     assert "95% Wilson 置信区间" in chinese
     assert "原始中位数和四分位距见 ESM 表 8" in chinese
 
     assert "**ESM Fig. 1**" in supplement
-    assert "**ESM Fig. 6**" in supplement
+    assert "**ESM Fig. 5**" in supplement
+    assert "**ESM Fig. 6**" not in supplement
+    assert "figures/fig1_cohort_flowchart.png" not in supplement
     assert "**ESM Fig. 1.**" not in supplement
     assert "assignment similarity" in supplement
     assert "standardized cluster centers for sensitivity partitions" not in supplement.lower()
     assert "ICU-stay counts" in supplement
     assert "complementary suppression" in supplement
-    assert "not confirmatory external validation" in supplement
+    assert "not confirmatory external validation" in english
 
 
 def test_esm_tables_define_statistics_references_and_safe_disclosure() -> None:

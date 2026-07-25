@@ -5,15 +5,15 @@ artifacts:
   - role: reviewed_english_submission_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
     version: "2026-07-25"
-    sha256: "4be67f3619f016ba2679317d5a68609e6a60157472b8c7c1df3493ecbf86909e"
+    sha256: "5c200a5523818a14557d3845a203f3b9c7f8166b46d0e4ab9a3ba8faeeddfc6e"
   - role: aligned_chinese_reference_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
     version: "2026-07-25"
-    sha256: "a9a89841dcbb19095d4da727070ebe8d9ea55747db6d8df4fe29e4a52c807739"
+    sha256: "b5b7063b22d5e2cf306c2ca25332d0a5dcb45a203368859584809e30d7c6a051"
   - role: electronic_supplementary_material
     path: dist/electronic_supplementary_material.md
     version: "2026-07-25"
-    sha256: "87e5b5103ef67d93a1fc0b997e63c0ed918a6dc6ab88084dbf6fa8e6d3f82ed9"
+    sha256: "bd7dbb58a5e467124c3c39041f3acb41ecc8f0061881ed1e770505767b04de2b"
   - role: bibliography
     path: dist/references.bib
     version: "2026-07-16"
@@ -25,27 +25,27 @@ artifacts:
   - role: strobe_mapping
     path: dist/strobe_checklist.md
     version: "2026-07-24"
-    sha256: "3cffe0ee2971e10d29c0b64272b878cee54d09f20835245c20cf4538cae67df7"
+    sha256: "bcc363e3d1abc55229ea82660ca7a1f15f28b5bc1ca623b2ec634a3e346d99cb"
   - role: record_mapping
     path: dist/record_checklist.md
     version: "2026-07-24"
-    sha256: "a9795b06b9164be50be88a29e696de0207b3770082a0927087254e01e2359692"
+    sha256: "1fd76f3f2cfbd19353a9c43e6ff53fc2d1d0f21f378dd89826e265773d80b318"
   - role: pdf_generation_manifest
     path: dist/pdf/generation-manifest.yaml
     version: "2026-07-25"
-    sha256: "765301ebfeb47d4a17fd39cd68b6a909d2ee07d9270ecfdeb1b7186d34697c16"
+    sha256: "e7870f6995b4360610a0cf0998946df1a4c7f8ad4e22a32844d679c1cf20f8ed"
   - role: english_non_submission_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
     version: "2026-07-25"
-    sha256: "e580fd7e31fc57adb0ebda142daa8f88cf81ae869460ae1a63a5b05a33ddfe66"
+    sha256: "7147d9661930142e590cfc023df09d1f0f0c0f5a4301d7ef54f99f4d64653ec3"
   - role: chinese_reference_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
     version: "2026-07-25"
-    sha256: "4693d9ef87b349e115d9bcbea543bef69d0c97f9bcf1d79d32cb798cabe404d8"
+    sha256: "bba9525b09a02942b63a0383bd0567f0e0adec0e9aac6b9be246040fd605a815"
   - role: esm_non_submission_pdf
     path: dist/pdf/electronic_supplementary_material.pdf
     version: "2026-07-25"
-    sha256: "1f86213b517f5f392bf0647f78b5af6af18df1bb361240d2c230f52d1853e09c"
+    sha256: "12aa6394128dcfbe4861dafe95a96a7393de362a6751e15ee6bb36d63b3dc00d"
   - role: strobe_pdf
     path: dist/pdf/strobe_checklist.pdf
     version: "2026-07-25"

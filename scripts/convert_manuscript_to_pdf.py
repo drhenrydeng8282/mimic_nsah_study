@@ -36,11 +36,11 @@ CSS_EN = r"""
 /* ── Page setup ─────────────────────────────────────────── */
 @page {
     size: A4;
-    margin: 2.5cm 2.5cm 2.8cm 2.5cm;
+    margin: 2.54cm;
     background: #fff;
     @bottom-center {
         content: counter(page);
-        font-family: "Times New Roman", serif;
+        font-family: "Arial", "Helvetica", sans-serif;
         font-size: 9pt;
         color: #666;
     }
@@ -51,29 +51,48 @@ CSS_EN = r"""
 }
 
 /* ── Body & Typography ──────────────────────────────────── */
+html,
 body {
-    font-family: "Times New Roman", "Georgia", serif;
-    font-size: 11.5pt;
-    line-height: 1.7;
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+}
+body {
+    font-family: "Arial", "Helvetica", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
     color: #1a1a1a;
-    background: #fff;
-    text-align: justify;
-    hyphens: auto;
+    text-align: left;
+    hyphens: none;
+    word-spacing: normal;
+    letter-spacing: 0;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
     widows: 3;
     orphans: 3;
+}
+p,
+li,
+blockquote,
+div.csl-entry {
+    text-align: left;
+    hyphens: none;
+    word-spacing: normal;
+    letter-spacing: 0;
 }
 
 /* ── Title page ─────────────────────────────────────────── */
 h1 {
-    font-family: "Times New Roman", "Georgia", serif;
+    font-family: "Arial", "Helvetica", sans-serif;
     font-size: 16pt;
     font-weight: 700;
     text-align: center;
-    line-height: 1.35;
+    line-height: 1.3;
     color: #111;
     margin-top: 0;
     margin-bottom: 18pt;
-    letter-spacing: -0.2pt;
+    letter-spacing: 0;
 }
 h1 + p {
     text-align: center;
@@ -87,30 +106,32 @@ h1 + p strong {
 
 /* ── Section headings ───────────────────────────────────── */
 h2 {
-    font-family: "Times New Roman", "Georgia", serif;
+    font-family: "Arial", "Helvetica", sans-serif;
     font-size: 13pt;
     font-weight: 700;
-    margin-top: 28pt;
-    margin-bottom: 10pt;
-    padding-bottom: 4pt;
-    border-bottom: 1.2pt solid #222;
+    line-height: 1.25;
+    margin-top: 22pt;
+    margin-bottom: 9pt;
+    padding-bottom: 0;
+    border-bottom: none;
     color: #111;
     page-break-after: avoid;
 }
 h3 {
-    font-family: "Times New Roman", "Georgia", serif;
-    font-size: 12pt;
+    font-family: "Arial", "Helvetica", sans-serif;
+    font-size: 11pt;
     font-weight: 700;
-    margin-top: 20pt;
-    margin-bottom: 8pt;
+    line-height: 1.25;
+    margin-top: 15pt;
+    margin-bottom: 6pt;
     color: #222;
     page-break-after: avoid;
 }
 h4 {
-    font-family: "Times New Roman", "Georgia", serif;
-    font-size: 11.5pt;
+    font-family: "Arial", "Helvetica", sans-serif;
+    font-size: 10.5pt;
     font-weight: 700;
-    font-style: italic;
+    font-style: normal;
     margin-top: 14pt;
     margin-bottom: 6pt;
     color: #333;
@@ -120,7 +141,7 @@ h4 {
 /* ── Paragraphs ─────────────────────────────────────────── */
 p {
     margin-top: 0;
-    margin-bottom: 8pt;
+    margin-bottom: 7pt;
 }
 
 /* ── Abstract labels ────────────────────────────────────── */
@@ -159,7 +180,8 @@ figure img {
 figure figcaption {
     font-size: 9pt;
     color: #444;
-    font-style: italic;
+    font-style: normal;
+    line-height: 1.35;
     margin-top: 6pt;
     padding: 0 8pt;
     text-align: left;
@@ -241,6 +263,29 @@ blockquote {
     background: #f9f9f9;
 }
 
+/* ── References ──────────────────────────────────────────── */
+h1#bibliography {
+    font-family: "Arial", "Helvetica", sans-serif;
+    font-size: 13pt;
+    line-height: 1.25;
+    text-align: left;
+    margin: 22pt 0 9pt;
+}
+#refs {
+    font-size: 9.2pt;
+    line-height: 1.35;
+}
+#refs .csl-entry {
+    margin-bottom: 5pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    overflow-wrap: anywhere;
+}
+#refs a {
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
 /* ── Running title area ─────────────────────────────────── */
 h1 + p + p + p + hr {
     margin-top: 28pt;
@@ -251,12 +296,18 @@ CSS_CN = r"""
 /* ── Chinese-specific typography ────────────────────────── */
 body {
     font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", "Times New Roman", serif;
-    font-size: 11.5pt;
-    line-height: 1.85;
+    font-size: 11pt;
+    line-height: 1.7;
     text-align: left;
     text-justify: none;
+    line-break: strict;
+    word-break: normal;
 }
-p, li { text-align: left; }
+p, li {
+    text-align: left;
+    line-break: strict;
+    word-break: normal;
+}
 h1 {
     font-family: "PingFang SC", "Heiti SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
     font-size: 17pt;
@@ -268,10 +319,10 @@ h2 {
     font-family: "PingFang SC", "Heiti SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
     font-size: 14pt;
     font-weight: 700;
-    margin-top: 28pt;
-    margin-bottom: 10pt;
-    padding-bottom: 4pt;
-    border-bottom: 1.5pt solid #222;
+    margin-top: 22pt;
+    margin-bottom: 9pt;
+    padding-bottom: 0;
+    border-bottom: none;
 }
 h3 {
     font-family: "PingFang SC", "Heiti SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;

@@ -26,9 +26,9 @@ This checklist is prepared for journal submission and should be reviewed by all 
 | 12c | Explain how missing data were addressed | Methods; ESM Table 5 | Addressed |
 | 12d | Explain cohort follow-up or matching methods | Methods; ESM cohort-flow tables | Addressed |
 | 12e | Describe sensitivity analyses | Methods; ESM Tables 10A, 11, and 11A | Addressed |
-| 13a | Report numbers at each stage of study | ESM Fig. 6; ESM Tables 1–2 | Addressed |
-| 13b | Give reasons for non-participation/exclusion | Methods; ESM Fig. 6; ESM Tables 1–2 | Addressed |
-| 13c | Consider use of a flow diagram | ESM Fig. 6 | Addressed |
+| 13a | Report numbers at each stage of study | Main manuscript Fig. 1; ESM Tables 1–2 | Addressed |
+| 13b | Give reasons for non-participation/exclusion | Methods; main manuscript Fig. 1; ESM Tables 1–2 | Addressed |
+| 13c | Consider use of a flow diagram | Main manuscript Fig. 1 | Addressed |
 | 14a | Give characteristics of study participants | Results; ESM Table 7 | Addressed |
 | 14b | Indicate number with missing data for each variable | ESM Table 5 | Addressed |
 | 14c | Summarize follow-up time | ESM Tables 7 and 10 include length of stay; the primary outcome is descriptive same-hospital mortality, not a landmark time-to-event estimand | Partly addressed |

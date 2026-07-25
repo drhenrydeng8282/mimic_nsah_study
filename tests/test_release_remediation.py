@@ -109,7 +109,7 @@ def test_pdf_generation_manifest_binds_outputs_to_current_sources() -> None:
         sha256(ROOT / artifact["path"]) == artifact["sha256"]
         for artifact in generation["sources"]
     ]
-    if generation["status"] == "STALE_AFTER_AUTHORIZED_EICU_RERUN":
+    if generation["status"].startswith("STALE_"):
         assert not all(source_matches)
         assert generation["stale_against_current_sources"] is True
     else:

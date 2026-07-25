@@ -246,7 +246,7 @@ Cluster-specific Jaccard values, assignment-uncertainty distributions, and a mul
 
 ## ESM 4. Supplementary Figures
 
-Diagnostic, sensitivity, and cohort-design illustrations are cited in sequence as ESM Figs 1-6.
+Diagnostic and sensitivity illustrations are cited in sequence as ESM Figs 1-5.
 
 ![K-selection metrics](figures/fig_s1_k_selection.png)
 **ESM Fig. 1** Cluster-quality metrics across K=2 to K=5 for raw standardized and primary log-PCA pipelines. The vertical marker identifies the selected K=3 solution. K=3 was retained by balancing silhouette, minimum phenotype size, stability, and clinical interpretability rather than by maximizing silhouette alone
@@ -262,9 +262,6 @@ Diagnostic, sensitivity, and cohort-design illustrations are cited in sequence a
 
 ![PCA loadings](figures/fig_s5_pca_loadings.png)
 **ESM Fig. 5** Loadings of the eight physiological variables on the first three principal components. Hb, hemoglobin; GCS, Glasgow Coma Scale; MAP, mean arterial pressure; SpO2, peripheral oxygen saturation; INR, international normalized ratio; PC, principal component
-
-![Cohort flowchart and analysis design](figures/fig1_cohort_flowchart.png)
-**ESM Fig. 6** Cohort selection and analysis design. Counts were derived from BigQuery intermediate cohort-flow tables. The lower panel summarizes MIMIC phenotype derivation, descriptive association analyses, and exploratory eICU frozen transport. The eICU analysis assessed severity and mortality ordering after frozen assignment; it did not reproduce cluster boundaries and is not confirmatory external validation. APACHE, Acute Physiology and Chronic Health Evaluation; ICU, intensive care unit; LOS, length of stay; RBC, red blood cell; SAH, subarachnoid hemorrhage
 
 ## ESM 5. Reproducibility Notes
 

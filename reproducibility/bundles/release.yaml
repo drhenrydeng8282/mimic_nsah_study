@@ -29,7 +29,7 @@ artifacts:
   - role: artifact_provenance
     path: reproducibility/artifact-provenance.csv
     version: "figure-remediation-2026-07-25"
-    sha256: "51f6a247bda1cc3d496860cdf5bb9d3e25aebc06aa12168668a5c12201100fa2"
+    sha256: "b9f9d9d870c6440c49fb23086be231133a846f1b56bb56013272645f1da3e88b"
   - role: release_checklist
     path: reproducibility/release-checklist.md
     version: "freeze-2026-07-16"
@@ -61,7 +61,7 @@ artifacts:
   - role: pdf_generation_manifest
     path: dist/pdf/generation-manifest.yaml
     version: "2026-07-25"
-    sha256: "765301ebfeb47d4a17fd39cd68b6a909d2ee07d9270ecfdeb1b7186d34697c16"
+    sha256: "e7870f6995b4360610a0cf0998946df1a4c7f8ad4e22a32844d679c1cf20f8ed"
   - role: submission_manifest
     path: dist/submission_manifest.md
     version: "2026-07-24-NOT-READY"
