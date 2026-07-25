@@ -11,5 +11,5 @@ artifacts:
     sha256: "d32cc1ebd2f62d6bb8000f185ffbe864f88023ca8a4d4d1ebb85d3f146d03354"
   - role: deviation_log
     path: reproducibility/deviation-log.md
-    version: "review-20260724"
-    sha256: "3e9d6e162c01ba606b4ba4315d3d875ea8933fa2d9fba092632f9b8cb277d5e0"
+    version: "review-20260725"
+    sha256: "a5b80572f1e7b9e58fc7dcab43c8d04a9a2c4a48ee86e4553de5a5289109a331"

@@ -87,8 +87,8 @@ def test_reviewed_english_abstract_and_frozen_results_are_consistent() -> None:
     for expected in (
         "1,186 ICU stays from 1,173",
         "K=2 to K=5",
-        "0.8554",
-        "539, 222, and 82",
+        "0.856",
+        "539 patients in P1, 222 in P2, and 82 in P3",
         "-0.0017",
         "post hoc exploratory sensitivity analysis",
     ):
@@ -149,8 +149,8 @@ def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> N
     for expected in (
         "1,173 例患者、1,186 次 ICU 住院",
         "K=2 至 K=5",
-        "0.8554",
-        "539、222 和 82",
+        "0.856",
+        "冻结分配将 539 例归入 P1，222 例归入 P2，82 例归入 P3",
         "-0.0017",
         "1.54（1.06-2.22）",
         "事后、探索性敏感性分析",

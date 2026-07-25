@@ -1,4 +1,4 @@
-artifact_version: "1.0"
+artifact_version: "1.1"
 artifact_status: "FROZEN_EXPLORATORY"
 canonical_for:
   - dist/manuscript_non_traumatic_sah_phenotypes_cited.md
@@ -6,6 +6,8 @@ canonical_for:
   - dist/electronic_supplementary_material.md
 source_evidence:
   freeze_validation: reproducibility/freeze-validation.md
+  k_robustness_plan: reproducibility/k-robustness-outcome-masked-plan.md
+  k_robustness_results: reproducibility/k-robustness-results.yaml
   execution_transcript: dist/analysis_result.md
   execution_transcript_status: "superseded_noncanonical_console_transcript"
 analysis_unit:
@@ -14,6 +16,8 @@ analysis_unit:
   repeated_subject_stay_rows: 13
 phenotype_solution:
   k: 3
+  status: "post_hoc_exploratory_working_resolution_not_uniquely_optimal"
+  alternative_structurally_admissible_k: [2]
   labels:
     P1: {n: 694, hospital_mortality_percent: 6.34, icu_mortality_percent: 3.60}
     P2: {n: 384, hospital_mortality_percent: 32.55, icu_mortality_percent: 26.56}
@@ -22,13 +26,38 @@ phenotype_solution:
 stability:
   resampling_unit: subject_id
   full_pipeline_bootstrap_iterations: 200
-  adjusted_rand_index: {mean: 0.8554, median: 0.8656, mean_oob: 0.8578}
+  adjusted_rand_index: {mean: 0.8558, median: 0.8658, q1: 0.8130, q3: 0.9068, mean_oob: 0.8581}
   minimum_cluster_size_across_iterations: 51
+  cluster_aligned_jaccard_median: {P1: 0.9470, P2: 0.8703, P3: 0.8640}
+  alternative_seed_repeats: 100
+  alternative_seed_adjusted_rand_index: {mean: 1.0000, minimum: 1.0000}
+  assignment_margin:
+    median: 1.1876
+    q1: 0.6531
+    q3: 1.6874
+    fraction_below_0_25: 0.0936
   evidence_boundary:
     overall_partition_stability: assessed
-    cluster_specific_jaccard_values: not_assessed
-    assignment_uncertainty_distribution: not_assessed
-    multiple_seed_summary: not_assessed
+    cluster_specific_jaccard_values: assessed_in_post_outcome_access_outcome_masked_reassessment
+    assignment_uncertainty_distribution: assessed_in_post_outcome_access_outcome_masked_reassessment
+    multiple_seed_summary: assessed_in_post_outcome_access_outcome_masked_reassessment
+model_selection_robustness:
+  analysis_status: "post_outcome_access_outcome_masked_computational_reassessment"
+  independent_analyst: false
+  candidates: [2, 3, 4, 5]
+  frozen_rules:
+    minimum_cluster_fraction: 0.05
+    median_bootstrap_ari_minimum: 0.70
+    every_cluster_median_aligned_jaccard_minimum: 0.75
+    automatic_selector: false
+  structurally_admissible_k: [2, 3]
+  K2: {silhouette: 0.4461, minimum_cluster_fraction: 0.2167, bootstrap_ari_median: 0.9253}
+  K3: {silhouette: 0.3331, minimum_cluster_fraction: 0.0911, bootstrap_ari_median: 0.8658}
+  K4:
+    {silhouette: 0.3410, minimum_cluster_fraction: 0.0481, bootstrap_ari_median: 0.8259, structurally_admissible: false}
+  K5:
+    {silhouette: 0.2516, minimum_cluster_fraction: 0.0371, bootstrap_ari_median: 0.4819, structurally_admissible: false}
+  interpretation: "K=3 is a stable, clinically interpretable working resolution; K=2 is more parsimonious and stronger on silhouette/bootstrap ARI, so K=3 is not uniquely optimal."
 association_results:
   model_status: "exploratory_stay_level_logistic_regression_unadjusted_multiplicity"
   phenotype_P2_vs_P1: {odds_ratio: 7.59, ci95: [5.07, 11.36]}
@@ -74,4 +103,6 @@ claim_boundaries:
   - "No treatment-effect or causal estimate."
   - "No evidence that eICU reproduced MIMIC cluster boundaries."
   - "Outcome access preceded the final exploratory freeze."
+  - "The later outcome-masked K reassessment cannot restore prospective blinding and was not independent."
+  - "K=2 and K=3 are both structurally admissible; K=3 is the working resolution, not a uniquely optimal choice."
   - "The exact frozen transform is DERIVED_SENSITIVE and is not present in the public repository; its SHA-256 hash and execution provenance are public."

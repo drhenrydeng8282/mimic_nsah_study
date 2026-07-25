@@ -11,7 +11,7 @@ artifacts:
     leakage_policy: "Descriptive phenotype discovery; outcome variables are excluded from clustering features"
   - role: feature_preprocessing_and_stability
     path: scripts/phenotype_stability.py
-    version: "working-tree-20260716"
-    sha256: "6aabbd6b8eda2601d32f2acea329438ba4e3a979fd56661af761eb9b8687ace6"
+    version: "2026-07-25-k-robustness"
+    sha256: "f912d67c575f1511ee0d7c2892d0cebbceda2e09e84a64637d5156c921cfcb68"
     resampling_unit: "subject_id"
     preprocessing_scope: "Refit within every bootstrap iteration and prediction fold"

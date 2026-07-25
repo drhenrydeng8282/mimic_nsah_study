@@ -30,6 +30,7 @@ environment:
       python_target: "3.12"
 seeds:
   - "42: PCA, K-means, subject-grouped resampling, grouped prediction, eICU validation, and 2,000-replicate hospital-cluster bootstrap"
+  - "43-142: 100 alternative K-means seeds for each K=2-5 in the outcome-masked reassessment"
 pipeline_entrypoint: "scripts/run_non_traumatic_sah_bigquery_pipeline.sh"
 jobs:
   cohort: "d7eab218-46dd-48c2-9388-df9a7a993a1c"
@@ -40,6 +41,7 @@ jobs:
   eicu_frozen_transport_metadata_write: "bc428bf2-f825-4d09-9e62-a66ab4ec88a5"
   eicu_hospital_cluster_bootstrap_write: "d3f025a0-10dd-4a74-bdc2-6a76dc2b0daa"
   eicu_leave_one_hospital_out_write: "f8c46278-83ac-4f1c-8981-e2f49ba51eaf"
+  k_robustness_outcome_masked_read: "b0f4cecf-253f-4454-900f-dec92f8c5348"
 validation_rerun:
   executed_at: "2026-07-24"
   mode: "pure frozen evaluation; no eICU fitting, tuning, or recalibration"
@@ -49,18 +51,32 @@ validation_rerun:
   source_run_id: "MIMIC-NSAH-PHENO-01-freeze-20260716"
   results_artifact: "reproducibility/eicu-validation-results.yaml"
   hospital_level_robustness: "2,000 hospital-cluster bootstrap replicates and 66 leave-one-hospital-out analyses; aggregate-only outputs"
+k_robustness_reassessment:
+  executed_at: "2026-07-25"
+  status: "completed aggregate-only with --no-write"
+  analysis_status: "post-outcome-access, outcome-masked, non-independent computational reassessment"
+  frozen_plan: "reproducibility/k-robustness-outcome-masked-plan.md"
+  results_artifact: "reproducibility/k-robustness-results.yaml"
+  input_boundary: "subject_id plus eight frozen clustering features only"
+  candidate_k: [2, 3, 4, 5]
+  admissible_k: [2, 3]
+  working_k: 3
+  interpretation: "K=3 is stable and clinically interpretable but not uniquely optimal; K=2 is a structurally admissible alternative."
+  persistence: "aggregate BigQuery writes blocked by sandbox billing/expiration policy; no patient-level local export; results persisted in aggregate YAML"
 verification:
   clean_run: "passed in exact locked Python 3.12 environment on 2026-07-16"
-  tests: "repository test suite passed; freeze guardrails passed"
+  tests: "outcome-masked K robustness and freeze guardrail tests passed (20 tests); broader repository checks retained from the frozen release"
   notebook_qc: "not_applicable: executable analysis is Python"
   sql_qc: "main and QC dry-runs passed; row-grain/time-window QC passed"
-  result_comparison: "manuscript, Chinese manuscript, ESM and canonical result contract reconciled to the 2026-07-24 eICU aggregate tables; PDFs are explicitly marked stale pending regeneration"
+  result_comparison: "manuscript, Chinese manuscript, ESM and canonical result contract reconciled to the 2026-07-24 eICU aggregates and 2026-07-25 outcome-masked K robustness aggregates; PDFs are explicitly stale pending regeneration"
   figure_review: "12 PNG/PDF figure pairs regenerated from frozen aggregate tables and visually reviewed"
   disclosure_review: "local conservative pass; public non-zero cells below 10 suppressed"
 public_root: "."
 restricted_root: "authorized BigQuery projects; no patient-level local export"
 known_gaps:
   - "This is a post-outcome-access exploratory freeze, not prospective preregistration."
+  - "The outcome-masked K reassessment was performed after analyst outcome access and is not an independent outcome-blind selection exercise."
+  - "K=2 and K=3 both meet the frozen structural rules; K=3 remains a working clinical resolution rather than a uniquely optimal solution."
   - "Manual-chart diagnostic validation was not available; misclassification remains a limitation."
   - "Final author/institution disclosure approval is required before public journal release."
   - "Author/ethics/declaration metadata, editable submission source and final rendered PDFs remain incomplete."

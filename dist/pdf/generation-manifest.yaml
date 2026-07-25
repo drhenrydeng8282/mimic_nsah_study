@@ -1,6 +1,6 @@
 manifest_version: "1.1"
 generated_on: "2026-07-25"
-status: "STALE_AFTER_MAIN_FIGURE_RESTORATION"
+status: "STALE_AFTER_K_ROBUSTNESS_REASSESSMENT"
 stale_against_current_sources: true
 toolchain:
   citation_engine: "pandoc 3.10 citeproc"
@@ -31,16 +31,16 @@ resolved_intermediates:
     sha256: "d179ddc987130369c381474b671e0e139b4d7c8d4f42061bf7da8f1bb6400356"
 outputs:
   - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
-    sha256: "7147d9661930142e590cfc023df09d1f0f0c0f5a4301d7ef54f99f4d64653ec3"
+    sha256: "a4f278ff3a837ff5052ed4a0cf3bc47290b0f47c31ec3ebdee37d406bf38924a"
     pages: 14
   - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
-    sha256: "bba9525b09a02942b63a0383bd0567f0e0adec0e9aac6b9be246040fd605a815"
+    sha256: "00b3a8ec57708cdd1fcdf7d2442671b3014ec2229cebb6786efa718b6f3c4bc5"
     pages: 12
   - path: dist/pdf/electronic_supplementary_material.pdf
-    sha256: "12aa6394128dcfbe4861dafe95a96a7393de362a6751e15ee6bb36d63b3dc00d"
+    sha256: "033f3442bdd7aa52e43c8f61fcc0a46c8f15f9ec7a1ac14b4a9323bd7441ae38"
     pages: 18
   - path: dist/pdf/strobe_checklist.pdf
-    sha256: "54c4674bc67d871b09ddac83824dbeaa35dc9cb365c64fefa5e2ea986a41889e"
+    sha256: "8f0e82e33b530ad28905a3de5bdc3c43122d070bec35f1d251973eb4bfc618e0"
     pages: 3
 visual_qa:
   method: "Poppler all-page rendering at 100 dpi plus direct figure PNG inspection"
@@ -52,7 +52,7 @@ visual_qa:
     strobe_checklist.pdf: "all 3 pages"
   findings: "Referenced figures remain with their captions; Table 7 rows no longer split across pages; Table 10 fits one page; no clipping, overlap, missing glyphs, or unreadable figure labels were observed."
 submission_blockers:
-  - "PDFs must be regenerated after restoring the cohort flowchart as main manuscript Fig. 1."
+  - "PDFs must be regenerated after the 2026-07-25 K-robustness manuscript and ESM revisions."
   - "Author/title-page and declaration fields remain incomplete."
   - "Author/institution aggregate disclosure approval is not recorded."
   - "Editable DOCX submission source remains incomplete."

@@ -44,20 +44,22 @@ hospital-level robustness analyses are complete.
 
 | File | SHA-256 | Status |
 | :--- | :--- | :--- |
-| `manuscript_non_traumatic_sah_phenotypes_cited.md` | `a4febac02b5ddb06ef83d6cffdad2736e9c0b6cf2dc17f4f99741de5659fe000` | Current English source; non-submission while gates are open |
-| `manuscript_non_traumatic_sah_phenotypes_cn_cited.md` | `d417cd39c0420acf1d8c0ededb6d38084cc29c23ba612d89ea6ac5459f0f639c` | Current Chinese reference source |
-| `electronic_supplementary_material.md` | `5fe4228632736c213bb5f77713e168e11815e687ac0dd44bf692110e5e7b3737` | Current ESM source |
-| `pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf` | `42e472ce7a80e27c135d7f546cf1212e00ad1f55da89f251f21a57855a767ab3` | Pre-rerun 13-page render; stale |
-| `pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf` | `f7a946d0b7d411102abea2ac1e76c1d055edd382c93c4a8da6c67a3477061dc0` | Pre-rerun 11-page reference render; stale |
-| `pdf/electronic_supplementary_material.pdf` | `327a28401ba2f8a8f80b34eeb4656f6cd93ac278db75f168931110af83978c09` | Pre-rerun 16-page render; stale |
-| `pdf/strobe_checklist.pdf` | `04c929e58d78007de764daecce9abd3ba54f49fd6dc412451efc5e9104965efc` | Current 3-page render |
-| `pdf/generation-manifest.yaml` | `7f4e4e526e7ed8b76fc1ab7116454c9914d76bf7aa08e1eff1502389d557d46a` | Records the pre-rerun render and marks it stale against current sources |
+| `manuscript_non_traumatic_sah_phenotypes_cited.md` | `b60534ad48dd92496c07a73249cb61c3ca1b3cb67e6091cb26775d12abd611b6` | Current English source; non-submission while gates are open |
+| `manuscript_non_traumatic_sah_phenotypes_cn_cited.md` | `b910d0b4aee39d485a4a9d1e38667183bf9f2a11d931e5e49ec86c23abed08b2` | Current Chinese reference source |
+| `electronic_supplementary_material.md` | `79ec4e8b5e05379883644084c02d9ac522711b65517770d0861cd457061198db` | Current ESM source |
+| `pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf` | `a4f278ff3a837ff5052ed4a0cf3bc47290b0f47c31ec3ebdee37d406bf38924a` | Pre-K-robustness 14-page render; stale |
+| `pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf` | `00b3a8ec57708cdd1fcdf7d2442671b3014ec2229cebb6786efa718b6f3c4bc5` | Pre-K-robustness 12-page reference render; stale |
+| `pdf/electronic_supplementary_material.pdf` | `033f3442bdd7aa52e43c8f61fcc0a46c8f15f9ec7a1ac14b4a9323bd7441ae38` | Pre-K-robustness 18-page render; stale |
+| `pdf/strobe_checklist.pdf` | `8f0e82e33b530ad28905a3de5bdc3c43122d070bec35f1d251973eb4bfc618e0` | Current 3-page render |
+| `pdf/generation-manifest.yaml` | `e28ee3e7531e880c7e948f5ca100abdd9939bec2d77516c0231de83f956c1178` | Records the pre-K-robustness render and marks it stale against current sources |
 
 ## Scientific and governance boundary
 
 - The MIMIC results remain `FROZEN_EXPLORATORY`.
-- Stability evidence supports overall partition stability; cluster-specific Jaccard,
-  assignment-uncertainty distributions, and multiple-seed summaries are not assessed.
+- A 2026-07-25 post-outcome-access, outcome-masked reassessment assessed overall
+  ARI, cluster-specific Jaccard, assignment margins, and multiple-seed stability.
+  K=2 and K=3 met the frozen structural rules; K=3 is the working resolution,
+  not a uniquely optimal or independently outcome-blind choice.
 - The 2026-07-24 eICU aggregates come from a pure frozen evaluation using a
   privately hashed transform bundle; they remain exploratory and do not establish
   cluster-boundary replication.

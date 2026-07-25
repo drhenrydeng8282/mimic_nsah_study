@@ -20,12 +20,12 @@ artifacts:
     sha256: "d93489a3e881d072bde61f698dbd5f73aa1181daa770b040eaa7f1ca63f6c0a2"
   - role: run_manifest
     path: reproducibility/run-manifest.yaml
-    version: "freeze-2026-07-16"
-    sha256: "f91745eae4eebf34d834345321487a677fc0e732e0601673b046fb9fe4b5c8e1"
+    version: "2026-07-25"
+    sha256: "98aab8501a0c94db9db327713a8f3ed5f267de715efd554fb216fcf63928e985"
   - role: pipeline_dag
     path: reproducibility/pipeline-dag.md
-    version: "2026-07-16"
-    sha256: "036c56f7f3a1e7db1f7c0dd42d97a22f83b871483816f5d203b3c49dc714f08a"
+    version: "2026-07-25"
+    sha256: "c62ef85415d8c34993ca175b5fa27b92f589dfe01427e1e8d22f3af3118c175a"
   - role: artifact_provenance
     path: reproducibility/artifact-provenance.csv
     version: "figure-remediation-2026-07-25"
@@ -36,16 +36,16 @@ artifacts:
     sha256: "bc4fdb25d79486e6c9c1dda23aa50404e965336fa66186b7ac9f62717b5afc0d"
   - role: issue_register
     path: reproducibility/issue-register.yaml
-    version: "2026-07-24"
-    sha256: "498f250e7961aa0e05bfaff5f7f5528f6db9ba9255878b92e03fcc4fc80880d3"
+    version: "2026-07-25"
+    sha256: "e39a99e80e07c776d2641c4ebc20cb1f43792d65a677ae7709a8d0ecdc6ffab0"
   - role: random_seed_registry
     path: reproducibility/random-seeds.md
-    version: "2026-07-16"
-    sha256: "e827b204819248a05ef34296cb681062b9feee8908a7c3adfee58b646e8a9909"
+    version: "2026-07-25"
+    sha256: "3c85c8bd6ec3d19462aef3e86b74b9ce5571e19b8c36fd0b3a4391b7c2b79a42"
   - role: deviation_log
     path: reproducibility/deviation-log.md
-    version: "2026-07-24"
-    sha256: "3e9d6e162c01ba606b4ba4315d3d875ea8933fa2d9fba092632f9b8cb277d5e0"
+    version: "2026-07-25"
+    sha256: "a5b80572f1e7b9e58fc7dcab43c8d04a9a2c4a48ee86e4553de5a5289109a331"
   - role: freeze_validation
     path: reproducibility/freeze-validation.md
     version: "freeze-2026-07-16"
@@ -56,13 +56,21 @@ artifacts:
     sha256: "f2623bab4898dea908581a2ba39601cc2cd98c6b7ac125d645c81ada8a3330e7"
   - role: canonical_frozen_results
     path: reproducibility/canonical-results.yaml
-    version: "2026-07-24"
-    sha256: "5065f2bdf8d5f0064b487d4211b5f2dcb8d30bdd09606d23c85b2843a4f4bf0f"
+    version: "2026-07-25"
+    sha256: "a163a1aa4c2038be16f269fbd9525a15223021a209c242dfaaf74951dabd5f42"
+  - role: outcome_masked_k_robustness_plan
+    path: reproducibility/k-robustness-outcome-masked-plan.md
+    version: "2026-07-25"
+    sha256: "21d30f6a0c7671e3b254a35a77a6f0799593993f00314ceba103ddc0d7d96440"
+  - role: outcome_masked_k_robustness_results
+    path: reproducibility/k-robustness-results.yaml
+    version: "2026-07-25"
+    sha256: "3ce0b74222190c7fdc473d25edf9b4a0745f3b53c98a8065d0c994ee4e56a5ae"
   - role: pdf_generation_manifest
     path: dist/pdf/generation-manifest.yaml
     version: "2026-07-25"
-    sha256: "e7870f6995b4360610a0cf0998946df1a4c7f8ad4e22a32844d679c1cf20f8ed"
+    sha256: "e28ee3e7531e880c7e948f5ca100abdd9939bec2d77516c0231de83f956c1178"
   - role: submission_manifest
     path: dist/submission_manifest.md
-    version: "2026-07-24-NOT-READY"
-    sha256: "131fc5ff58ac842e4a4512e570d8f09128540072ba5a2358c9027ddbd59f99a6"
+    version: "2026-07-25-NOT-READY"
+    sha256: "27fd02c83f7308171403d31739ec1d61538c55562845057068d7b46fab1d178e"

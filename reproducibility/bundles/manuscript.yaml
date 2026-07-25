@@ -5,15 +5,15 @@ artifacts:
   - role: reviewed_english_submission_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
     version: "2026-07-25"
-    sha256: "5c200a5523818a14557d3845a203f3b9c7f8166b46d0e4ab9a3ba8faeeddfc6e"
+    sha256: "b60534ad48dd92496c07a73249cb61c3ca1b3cb67e6091cb26775d12abd611b6"
   - role: aligned_chinese_reference_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
     version: "2026-07-25"
-    sha256: "b5b7063b22d5e2cf306c2ca25332d0a5dcb45a203368859584809e30d7c6a051"
+    sha256: "b910d0b4aee39d485a4a9d1e38667183bf9f2a11d931e5e49ec86c23abed08b2"
   - role: electronic_supplementary_material
     path: dist/electronic_supplementary_material.md
     version: "2026-07-25"
-    sha256: "bd7dbb58a5e467124c3c39041f3acb41ecc8f0061881ed1e770505767b04de2b"
+    sha256: "79ec4e8b5e05379883644084c02d9ac522711b65517770d0861cd457061198db"
   - role: bibliography
     path: dist/references.bib
     version: "2026-07-16"
@@ -33,20 +33,20 @@ artifacts:
   - role: pdf_generation_manifest
     path: dist/pdf/generation-manifest.yaml
     version: "2026-07-25"
-    sha256: "e7870f6995b4360610a0cf0998946df1a4c7f8ad4e22a32844d679c1cf20f8ed"
+    sha256: "e28ee3e7531e880c7e948f5ca100abdd9939bec2d77516c0231de83f956c1178"
   - role: english_non_submission_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
     version: "2026-07-25"
-    sha256: "7147d9661930142e590cfc023df09d1f0f0c0f5a4301d7ef54f99f4d64653ec3"
+    sha256: "a4f278ff3a837ff5052ed4a0cf3bc47290b0f47c31ec3ebdee37d406bf38924a"
   - role: chinese_reference_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
     version: "2026-07-25"
-    sha256: "bba9525b09a02942b63a0383bd0567f0e0adec0e9aac6b9be246040fd605a815"
+    sha256: "00b3a8ec57708cdd1fcdf7d2442671b3014ec2229cebb6786efa718b6f3c4bc5"
   - role: esm_non_submission_pdf
     path: dist/pdf/electronic_supplementary_material.pdf
     version: "2026-07-25"
-    sha256: "12aa6394128dcfbe4861dafe95a96a7393de362a6751e15ee6bb36d63b3dc00d"
+    sha256: "033f3442bdd7aa52e43c8f61fcc0a46c8f15f9ec7a1ac14b4a9323bd7441ae38"
   - role: strobe_pdf
     path: dist/pdf/strobe_checklist.pdf
     version: "2026-07-25"
-    sha256: "54c4674bc67d871b09ddac83824dbeaa35dc9cb365c64fefa5e2ea986a41889e"
+    sha256: "8f0e82e33b530ad28905a3de5bdc3c43122d070bec35f1d251973eb4bfc618e0"

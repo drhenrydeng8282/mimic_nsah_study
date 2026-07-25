@@ -234,22 +234,41 @@ Intervals used 2,000 bootstrap replicates with hospitals sampled with replacemen
 
 Both models included early anemia and adjusted for phenotype, age, sex, admission type, NSAH evidence level, and aneurysm diagnosis; phenotype assignment differed as shown in the first column. These post-outcome exploratory estimates used stay-level model covariance, and p-values were not adjusted for multiplicity. The differing estimates indicate sensitivity to phenotype specification and do not establish an independent prognostic or causal effect of anemia.
 
-### ESM Table 12. Bootstrap overall partition stability
+### ESM Table 12A. Outcome-masked structural reassessment across candidate K
 
-| Metric | Mean | Standard deviation | Minimum | Maximum |
-| :--- | ---: | ---: | ---: | ---: |
-| Adjusted Rand Index (ARI) | 0.8554 | 0.0695 | 0.6015 | 0.9692 |
-| Same ordered label rate | 94.93% | 2.54% | 85.67% | 98.74% |
-| Minimum cluster size, N | 110.7 | 16.3 | 51.0 | 147.0 |
+| K | Silhouette | Smallest cluster, n (%) | Bootstrap ARI, median | Aligned cluster Jaccard medians | Minimum ARI across 100 alternative seeds | Structurally admissible under frozen rules |
+| ---: | ---: | ---: | ---: | :--- | ---: | :---: |
+| 2 | 0.446 | 257 (21.7%) | 0.925 | 0.979, 0.924 | 0.989 | Yes |
+| 3 | 0.333 | 108 (9.1%) | 0.866 | 0.947, 0.870, 0.864 | 1.000 | Yes |
+| 4 | 0.341 | 57 (4.8%) | 0.826 | 0.927, 0.817, 0.669, 0.791 | 0.976 | No |
+| 5 | 0.252 | 44 (3.7%) | 0.482 | 0.651, 0.127, 0.647, 0.595, 0.704 | 0.994 | No |
 
-Cluster-specific Jaccard values, assignment-uncertainty distributions, and a multiple-seed summary were not preserved in the public frozen result and are therefore not assessed for this release. The reported ARI supports overall partition stability only.
+The reassessment was frozen before execution and restricted its input to `subject_id` and the eight clustering features. Each K used 200 patient-grouped full-pipeline bootstrap resamples. Structural admissibility required a smallest reference cluster of at least 5%, median bootstrap ARI ≥0.70, and median aligned Jaccard ≥0.75 for every cluster. These were diagnostic rules, not an automatic selector. K=2 and K=3 both passed; K=2 had the higher silhouette and bootstrap ARI, whereas K=3 provided the working clinically interpretable resolution reported in the manuscript. Because the analysis team had accessed outcomes before this outcome-masked rerun, it does not restore prospective outcome blinding and is not an independent reassessment.
+
+### ESM Table 12B. Detailed stability and assignment diagnostics for the working K=3 resolution
+
+| Metric | Estimate |
+| :--- | ---: |
+| Bootstrap ARI, mean | 0.856 |
+| Bootstrap ARI, median (Q1–Q3) | 0.866 (0.813–0.907) |
+| Out-of-bootstrap ARI, mean | 0.858 |
+| Aligned label agreement, mean | 94.94% |
+| P1 aligned Jaccard, median (Q1–Q3) | 0.947 (0.924–0.965) |
+| P2 aligned Jaccard, median (Q1–Q3) | 0.870 (0.819–0.907) |
+| P3 aligned Jaccard, median (Q1–Q3) | 0.864 (0.804–0.904) |
+| Minimum cluster size across bootstrap resamples | 51 |
+| ARI across 100 alternative seeds, mean (minimum) | 1.000 (1.000) |
+| Nearest-versus-second-centroid distance margin, median (Q1–Q3) | 1.188 (0.653–1.687) |
+| Assignment margin <0.25 | 9.36% |
+
+ARI denotes adjusted Rand Index. Cluster labels in bootstrap samples were aligned to the reference solution by maximum overlap before cluster-specific Jaccard calculation. Assignment margins are distances in the three-component PCA space and are descriptive rather than calibrated probabilities.
 
 ## ESM 4. Supplementary Figures
 
 Diagnostic and sensitivity illustrations are cited in sequence as ESM Figs 1-5.
 
 ![K-selection metrics](figures/fig_s1_k_selection.png)
-**ESM Fig. 1** Cluster-quality metrics across K=2 to K=5 for raw standardized and primary log-PCA pipelines. The vertical marker identifies the selected K=3 solution. K=3 was retained by balancing silhouette, minimum phenotype size, stability, and clinical interpretability rather than by maximizing silhouette alone
+**ESM Fig. 1** Cluster-quality metrics across K=2 to K=5 for raw standardized and primary log-PCA pipelines. The vertical marker identifies the working K=3 resolution. K=2 and K=3 both met the later frozen structural rules; K=3 was retained for its clinically interpretable three-profile resolution rather than because it uniquely optimized an internal index
 
 ![Bootstrap ARI distribution](figures/fig_s2_bootstrap.png)
 **ESM Fig. 2** Subject-grouped full-pipeline bootstrap stability across 200 resamples. Panel (a) shows the adjusted Rand Index against the primary K-means K=3 partition; panel (b) shows the minimum phenotype size in each resample. ARI, adjusted Rand Index
@@ -271,6 +290,7 @@ Diagnostic and sensitivity illustrations are cited in sequence as ESM Figs 1-5.
 | :--- | :--- | :--- |
 | Cohort SQL execution | `scripts/12_run_non_traumatic_sah_cohort_sql.py` | Runs `10_create_non_traumatic_sah_cohort.sql` in BigQuery |
 | Phenotype analysis | `scripts/13_run_non_traumatic_sah_analysis.py` | Executes `11_bigquery_notebook_non_traumatic_sah_analysis.py` locally |
+| Outcome-masked K robustness | `scripts/17_run_outcome_masked_k_robustness.py` | Compares K=2–5 using only `subject_id` and the eight clustering features; emits aggregate diagnostics only |
 | Figure generation | `scripts/generate_manuscript_figures.py` | Regenerates 600 dpi PNG, vector PDF, and editable EPS versions of all main and supplementary figures |
 | PDF rendering | `scripts/convert_manuscript_to_pdf.py` | Converts manuscript and ESM markdown files to PDF |
 | Cohort-flow counts | `dist/figures/fig1_cohort_flowchart_data.json` | Stores BigQuery-derived MIMIC and eICU flow counts |
@@ -287,12 +307,13 @@ Diagnostic and sensitivity illustrations are cited in sequence as ESM Figs 1-5.
 | Standardization | MIMIC-IV derivation-cohort mean and standard deviation |
 | PCA components retained | 3 |
 | Variance explained | 56.41% |
-| K-means K | 3 |
+| K-means K | 3 as the working resolution; K=2 also structurally admissible |
 | K-means random state | 42 |
 | K-means n_init | 100 |
 | Bootstrap iterations | 200 |
+| K-robustness seed repeats | 100 per K in addition to reference seed 42 |
 | External transport assessment | Pure frozen evaluation from a versioned, privately hashed `DERIVED_SENSITIVE` transform bundle; no eICU fitting, tuning, or recalibration |
 
 ### BigQuery provenance
 
-The project-level BigQuery dataset for the current non-traumatic SAH study is `mimic-study-498508.non_traumatic_sah_study`; eICU outputs were written to `mimic-study-498508.eicu_sah_validation`. MIMIC-IV source tables were drawn from PhysioNet MIMIC-IV 3.1 datasets, and eICU validation used PhysioNet eICU-CRD 2.0 source tables. The authorized frozen-transport rerun completed on 2026-07-24. Because the project operates under BigQuery sandbox expiration constraints, these working tables are temporary; the public aggregate result contract, bundle hash, and job identifiers provide the persistent audit record.
+The project-level BigQuery dataset for the current non-traumatic SAH study is `mimic-study-498508.non_traumatic_sah_study`; eICU outputs were written to `mimic-study-498508.eicu_sah_validation`. MIMIC-IV source tables were drawn from PhysioNet MIMIC-IV 3.1 datasets, and eICU validation used PhysioNet eICU-CRD 2.0 source tables. The authorized frozen-transport rerun completed on 2026-07-24. The outcome-masked K reassessment read job `b0f4cecf-253f-4454-900f-dec92f8c5348` completed on 2026-07-25 in the exact locked environment. Its aggregate BigQuery writes were rejected because billing was disabled and the dataset did not satisfy sandbox default-expiration requirements; the successful no-write run retained no patient-level local export, and its aggregate results are preserved in `reproducibility/k-robustness-results.yaml`. The public aggregate result contract, private-bundle hash, and job identifiers provide the persistent audit record.

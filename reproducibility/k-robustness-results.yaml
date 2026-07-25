@@ -1,0 +1,123 @@
+artifact_version: "1.0"
+status: "COMPLETED_AGGREGATE_NO_WRITE"
+executed_at: "2026-07-25"
+analysis_status: "post_outcome_access_outcome_masked_computational_reassessment"
+independent_analyst: false
+interpretive_boundary: >-
+  Outcomes were unavailable to the computational run, but the analysis team had
+  accessed outcomes previously. This reassessment cannot restore prospective
+  outcome blinding and must not be described as independent.
+input:
+  table: "mimic-study-498508.non_traumatic_sah_study.physiology_features_48h"
+  cohort_predicate: "eligible_primary_analysis = 1"
+  rows: 1186
+  unique_subjects: 1173
+  allowed_columns:
+    - subject_id
+    - hb_min_48h_all
+    - gcs_motor_min_48h
+    - map_min_48h
+    - shock_index_max_48h
+    - spo2_min_48h
+    - creatinine_max_48h
+    - inr_max_48h
+    - platelet_min_48h
+  prohibited_domains:
+    - mortality and other outcomes
+    - length of stay
+    - anemia and transfusion
+    - severity scores
+    - treatments and procedures
+    - aneurysm variables
+frozen_plan:
+  path: "reproducibility/k-robustness-outcome-masked-plan.md"
+  sha256: "21d30f6a0c7671e3b254a35a77a6f0799593993f00314ceba103ddc0d7d96440"
+implementation:
+  path: "scripts/17_run_outcome_masked_k_robustness.py"
+  sha256: "947374fc1d26dc643175fb3ff6ec933521a2d8f2ef4e677e77f9b4ae93116c5b"
+  bootstrap_dependency:
+    path: "scripts/phenotype_stability.py"
+    sha256: "f912d67c575f1511ee0d7c2892d0cebbceda2e09e84a64637d5156c921cfcb68"
+  reference_seed: 42
+  kmeans_n_init: 100
+  bootstrap_iterations_per_k: 200
+  alternative_seed_repeats_per_k: 100
+  python_version: "3.12.9"
+  numpy_version: "2.5.1"
+  pandas_version: "3.0.3"
+  scikit_learn_version: "1.9.0"
+frozen_structural_rules:
+  minimum_cluster_fraction: 0.05
+  median_bootstrap_ari_minimum: 0.70
+  every_cluster_median_aligned_jaccard_minimum: 0.75
+  automatic_k_selector: false
+candidate_results:
+  K2:
+    silhouette: 0.446075
+    calinski_harabasz: 592.377453
+    davies_bouldin: 1.186922
+    minimum_cluster: {n: 257, fraction: 0.216695}
+    bootstrap_ari: {mean: 0.897960, median: 0.925301, q1: 0.847282, q3: 0.958988, minimum: 0.529985, mean_oob: 0.898285}
+    aligned_cluster_jaccard_medians: [0.978881, 0.923916]
+    alternative_seed_ari: {mean: 0.996765, minimum: 0.988720}
+    structurally_admissible: true
+  K3:
+    silhouette: 0.333096
+    calinski_harabasz: 549.982703
+    davies_bouldin: 1.155339
+    minimum_cluster: {n: 108, fraction: 0.091062}
+    bootstrap_ari: {mean: 0.855761, median: 0.865792, q1: 0.812992, q3: 0.906848, minimum: 0.601477, mean_oob: 0.858067}
+    aligned_cluster_jaccard_medians: [0.947032, 0.870285, 0.864000]
+    alternative_seed_ari: {mean: 1.000000, minimum: 1.000000}
+    assignment_margin:
+      median: 1.187647
+      q1: 0.653123
+      q3: 1.687352
+      fraction_below_0_10: 0.028668
+      fraction_below_0_25: 0.093592
+    structurally_admissible: true
+  K4:
+    silhouette: 0.340962
+    calinski_harabasz: 501.411908
+    davies_bouldin: 1.126475
+    minimum_cluster: {n: 57, fraction: 0.048061}
+    bootstrap_ari: {mean: 0.798020, median: 0.825913, q1: 0.742701, q3: 0.870500, minimum: 0.444429, mean_oob: 0.797957}
+    aligned_cluster_jaccard_medians: [0.927442, 0.817305, 0.669154, 0.791278]
+    alternative_seed_ari: {mean: 0.998703, minimum: 0.975769}
+    structurally_admissible: false
+    failed_rules: [minimum_cluster_fraction, every_cluster_median_aligned_jaccard]
+  K5:
+    silhouette: 0.251644
+    calinski_harabasz: 460.290647
+    davies_bouldin: 1.219908
+    minimum_cluster: {n: 44, fraction: 0.037099}
+    bootstrap_ari: {mean: 0.523336, median: 0.481891, q1: 0.414883, q3: 0.603351, minimum: 0.308041, mean_oob: 0.518578}
+    aligned_cluster_jaccard_medians: [0.650751, 0.127046, 0.646694, 0.594542, 0.704215]
+    alternative_seed_ari: {mean: 0.997760, minimum: 0.994359}
+    structurally_admissible: false
+    failed_rules: [minimum_cluster_fraction, median_bootstrap_ari, every_cluster_median_aligned_jaccard]
+conclusion:
+  admissible_resolutions: [2, 3]
+  working_resolution: 3
+  rationale: >-
+    K=3 meets all frozen size and stability rules and yields a clinically
+    interpretable neurological-predominant versus multisystem-abnormal
+    distinction while avoiding the small clusters at K=4-5.
+  qualification: >-
+    K=2 is more parsimonious and has higher silhouette and bootstrap ARI.
+    Therefore K=3 is a defensible working resolution, not a uniquely optimal
+    data-driven choice.
+bigquery_provenance:
+  dry_run_estimated_bytes: 95592
+  successful_no_write_read_job: "b0f4cecf-253f-4454-900f-dec92f8c5348"
+  aggregate_table_persistence: "not_performed"
+  persistence_note: >-
+    A preceding write attempt was rejected before aggregate persistence because
+    billing was disabled and the dataset lacked sandbox-compatible default
+    expiration settings. The successful rerun used --no-write.
+data_governance:
+  decision: "PROCEED_LOCAL"
+  patient_level_local_export: false
+  patient_level_rows_printed: false
+  aggregate_disclosure_gate: "passed; all reported nonzero count cells >=10"
+  public_release_status: "blocked pending author/institution disclosure approval"

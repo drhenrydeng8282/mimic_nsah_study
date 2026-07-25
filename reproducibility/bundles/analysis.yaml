@@ -12,8 +12,8 @@ artifacts:
     sha256: "779aefb5f733d2bd6433cd08aeca779b0a1058e3b6cc4918fa31ab6ccd62f3c5"
   - role: grouped_resampling_implementation
     path: scripts/phenotype_stability.py
-    version: "analysis-freeze-v1.0.0"
-    sha256: "6aabbd6b8eda2601d32f2acea329438ba4e3a979fd56661af761eb9b8687ace6"
+    version: "2026-07-25-k-robustness"
+    sha256: "f912d67c575f1511ee0d7c2892d0cebbceda2e09e84a64637d5156c921cfcb68"
   - role: direct_dependency_specification
     path: scripts/requirements-bigquery.txt
     version: "analysis-freeze-v1.0.0"
@@ -24,8 +24,20 @@ artifacts:
     sha256: "d93489a3e881d072bde61f698dbd5f73aa1181daa770b040eaa7f1ca63f6c0a2"
   - role: canonical_frozen_results
     path: reproducibility/canonical-results.yaml
-    version: "2026-07-24"
-    sha256: "5065f2bdf8d5f0064b487d4211b5f2dcb8d30bdd09606d23c85b2843a4f4bf0f"
+    version: "2026-07-25"
+    sha256: "a163a1aa4c2038be16f269fbd9525a15223021a209c242dfaaf74951dabd5f42"
+  - role: outcome_masked_k_robustness_plan
+    path: reproducibility/k-robustness-outcome-masked-plan.md
+    version: "2026-07-25"
+    sha256: "21d30f6a0c7671e3b254a35a77a6f0799593993f00314ceba103ddc0d7d96440"
+  - role: outcome_masked_k_robustness_implementation
+    path: scripts/17_run_outcome_masked_k_robustness.py
+    version: "2026-07-25"
+    sha256: "947374fc1d26dc643175fb3ff6ec933521a2d8f2ef4e677e77f9b4ae93116c5b"
+  - role: outcome_masked_k_robustness_results
+    path: reproducibility/k-robustness-results.yaml
+    version: "2026-07-25"
+    sha256: "3ce0b74222190c7fdc473d25edf9b4a0745f3b53c98a8065d0c994ee4e56a5ae"
   - role: superseded_execution_transcript
     path: dist/analysis_result.md
     version: "2026-07-16-noncanonical"

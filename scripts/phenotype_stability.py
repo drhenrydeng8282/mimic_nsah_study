@@ -6,6 +6,7 @@ from collections.abc import Mapping, Sequence
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import KMeans
 from sklearn.compose import ColumnTransformer
 from sklearn.decomposition import PCA
@@ -63,6 +64,32 @@ def _jaccard(reference: np.ndarray, predicted: np.ndarray, phenotype: int) -> fl
     return float(np.logical_and(reference_mask, predicted_mask).sum() / union) if union else np.nan
 
 
+def align_labels_to_reference(reference: np.ndarray, predicted: np.ndarray) -> np.ndarray:
+    """Align arbitrary predicted cluster labels to reference labels by maximum overlap."""
+    reference = np.asarray(reference)
+    predicted = np.asarray(predicted)
+    if reference.shape != predicted.shape:
+        raise ValueError("Reference and predicted labels must have the same shape.")
+    if reference.ndim != 1:
+        raise ValueError("Reference and predicted labels must be one-dimensional.")
+
+    reference_labels = np.unique(reference)
+    predicted_labels = np.unique(predicted)
+    overlap = np.zeros((len(reference_labels), len(predicted_labels)), dtype=int)
+    for row, reference_label in enumerate(reference_labels):
+        for column, predicted_label in enumerate(predicted_labels):
+            overlap[row, column] = int(
+                np.logical_and(reference == reference_label, predicted == predicted_label).sum()
+            )
+
+    row_indices, column_indices = linear_sum_assignment(-overlap)
+    label_map = {
+        predicted_labels[column]: reference_labels[row]
+        for row, column in zip(row_indices, column_indices, strict=True)
+    }
+    return np.array([label_map.get(label, label) for label in predicted])
+
+
 def run_grouped_pipeline_bootstrap(
     frame: pd.DataFrame,
     *,
@@ -75,6 +102,7 @@ def run_grouped_pipeline_bootstrap(
     severity_directions: Mapping[str, int],
     log_features: Sequence[str] = (),
     pca_components: int | None = None,
+    kmeans_n_init: int = 50,
 ) -> pd.DataFrame:
     """Refit imputation, scaling, optional PCA, and K-means by subject bootstrap."""
     if frame.empty:
@@ -118,7 +146,7 @@ def run_grouped_pipeline_bootstrap(
         model = KMeans(
             n_clusters=k,
             random_state=random_seed + iteration,
-            n_init=50,
+            n_init=kmeans_n_init,
         ).fit(sampled_clustering)
         predicted_raw = model.predict(all_clustering)
         predicted = _ordered_labels(
@@ -127,6 +155,7 @@ def run_grouped_pipeline_bootstrap(
             features,
             severity_directions,
         )
+        aligned_predicted = align_labels_to_reference(reference, predicted)
 
         sampled_unique = set(sampled_subjects.tolist())
         oob_mask = ~subjects.isin(sampled_unique).to_numpy()
@@ -145,10 +174,15 @@ def run_grouped_pipeline_bootstrap(
             "adjusted_rand_index_vs_primary": float(adjusted_rand_score(reference, predicted)),
             "oob_adjusted_rand_index_vs_primary": oob_ari,
             "same_ordered_label_rate": float(np.mean(reference == predicted)),
+            "same_aligned_label_rate": float(np.mean(reference == aligned_predicted)),
             "min_cluster_n": int(counts.min()),
         }
         for phenotype in range(1, k + 1):
-            row[f"cluster_jaccard_p{phenotype}"] = _jaccard(reference, predicted, phenotype)
+            row[f"cluster_jaccard_p{phenotype}"] = _jaccard(
+                reference,
+                aligned_predicted,
+                phenotype,
+            )
         rows.append(row)
 
     return pd.DataFrame(rows)

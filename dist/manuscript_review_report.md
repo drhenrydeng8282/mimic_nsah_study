@@ -13,6 +13,11 @@
 > robustness analysis were subsequently completed on 2026-07-24. Statements below
 > describing those analyses as not assessed are retained only as the historical scope
 > of this superseded review; a fresh independent review remains required.
+>
+> A separately frozen post-outcome-access, outcome-masked K=2-5 reassessment was
+> completed on 2026-07-25. It found K=2 and K=3 structurally admissible and supports
+> K=3 only as a working, non-unique resolution. This update is not an independent
+> outcome-blind review.
 
 **Scientific-content verdict:** READY
 

@@ -4,8 +4,8 @@ gate_status: "pending_independent_rereview"
 artifacts:
   - role: superseded_independent_review_report
     path: dist/manuscript_review_report.md
-    version: "2026-07-23-historical-ready-superseded"
-    sha256: "0bb3f7b7737db8105b88af1261bb3ba77946f9cd145b1e78821ebf1902b562f1"
+    version: "2026-07-25-historical-ready-superseded-annotated"
+    sha256: "c1f8cf769a1f72f37f90bb4a25ffac5ef86b7995df2abe74892c09062cce0a44"
   - role: author_and_authorized_reanalysis_actions
     path: dist/author_completion_checklist.md
     version: "2026-07-24"
@@ -16,5 +16,5 @@ artifacts:
     sha256: "b7d47efc3241b4770768ad08fee64edff7f3c832ebb1c89d6ed9403680cd10d3"
   - role: current_issue_register
     path: reproducibility/issue-register.yaml
-    version: "2026-07-24"
-    sha256: "498f250e7961aa0e05bfaff5f7f5528f6db9ba9255878b92e03fcc4fc80880d3"
+    version: "2026-07-25"
+    sha256: "e39a99e80e07c776d2641c4ebc20cb1f43792d65a677ae7709a8d0ecdc6ffab0"

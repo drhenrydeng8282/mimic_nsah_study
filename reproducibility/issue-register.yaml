@@ -1,5 +1,5 @@
 review_run_id: "MR-20260724T120911+0800-418f7e0"
-register_status: "post_rerun_reconciliation_complete_render_pending_and_independent_rereview"
+register_status: "k_selection_reconciled_render_and_independent_rereview_pending"
 issues:
   - id: "REV-20260724-001"
     severity: blocking
@@ -64,9 +64,9 @@ issues:
     risk: "Calling the phenotypes stable would overstate the available overall ARI evidence."
     recommended_action: "Report only overall partition stability and record cluster-specific and multi-seed quantities as not assessed for this freeze."
     owner: statistician and authors
-    verification: "SAP, ESM, canonical result artifact, and both manuscripts use the narrowed evidence boundary."
+    verification: "The historical freeze first narrowed the claim; any later assessment must be separately frozen, executed, and labeled by outcome-access status."
     status: resolved
-    closure_evidence: "SAP, ESM, canonical results, and bilingual manuscripts now limit the claim to overall partition stability and mark missing quantities not assessed."
+    closure_evidence: "The claim was narrowed for the 2026-07-24 freeze. A separately frozen post-outcome-access, outcome-masked reassessment on 2026-07-25 subsequently supplied cluster Jaccard, assignment-margin, and multiple-seed aggregates without being represented as independent."
     closed_by: remediation
     closed_at: "2026-07-24"
   - id: "REV-20260724-005"
@@ -103,3 +103,20 @@ issues:
     closure_evidence: "The prior PDFs passed visual inspection, but the 2026-07-24 authorized eICU rerun changed their source text; generation-manifest now marks them stale and prevents submission use."
     closed_by: null
     closed_at: null
+  - id: "REV-20260725-007"
+    severity: major
+    gate_effect: blocks_ready
+    confidence: high
+    stage: manuscript_review
+    domain: statistics
+    artifact: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
+    location: K selection rationale and outcome-access status
+    evidence: "Prior wording could be read as both outcome-blind and post-outcome, and did not distinguish internal-metric review from mortality review."
+    risk: "Reviewers could infer outcome-guided K selection or an unsupported guarantee that K=3 was uniquely selected without outcome information."
+    recommended_action: "Freeze and run an outcome-masked K=2-5 structural reassessment, report all candidate results, and explicitly retain the post-outcome and non-independent limitation."
+    owner: statistician and authors
+    verification: "The query boundary excludes outcomes; K=2-5 diagnostics and adverse results are retained; bilingual manuscripts, ESM, and canonical results say K=3 is a working rather than uniquely optimal resolution."
+    status: resolved
+    closure_evidence: "Plan 21d30f6a... and script 947374fc... were executed on 2026-07-25. K=2 and K=3 were admissible; K=4-5 failed frozen rules. The revised package states that outcome masking cannot restore prospective blinding and that K=2 remains an admissible alternative."
+    closed_by: authorized analyst
+    closed_at: "2026-07-25"

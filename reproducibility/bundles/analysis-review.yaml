@@ -8,13 +8,17 @@ artifacts:
     sha256: "8eddf4ea2b05909d72a5c46797ed68ef170116eddcddce776b9b0ac3ee18e373"
   - role: canonical_frozen_results
     path: reproducibility/canonical-results.yaml
-    version: "2026-07-24"
-    sha256: "5065f2bdf8d5f0064b487d4211b5f2dcb8d30bdd09606d23c85b2843a4f4bf0f"
+    version: "2026-07-25"
+    sha256: "a163a1aa4c2038be16f269fbd9525a15223021a209c242dfaaf74951dabd5f42"
   - role: superseded_execution_transcript
     path: dist/analysis_result.md
     version: "2026-07-16-noncanonical"
     sha256: "636852d48edb08b286873fbd9f5dafc6301b49a6c5f2f85c0cd5a7f15d28f945"
   - role: current_issue_register
     path: reproducibility/issue-register.yaml
-    version: "2026-07-24"
-    sha256: "498f250e7961aa0e05bfaff5f7f5528f6db9ba9255878b92e03fcc4fc80880d3"
+    version: "2026-07-25"
+    sha256: "e39a99e80e07c776d2641c4ebc20cb1f43792d65a677ae7709a8d0ecdc6ffab0"
+  - role: outcome_masked_k_robustness_results
+    path: reproducibility/k-robustness-results.yaml
+    version: "2026-07-25"
+    sha256: "3ce0b74222190c7fdc473d25edf9b4a0745f3b53c98a8065d0c994ee4e56a5ae"
