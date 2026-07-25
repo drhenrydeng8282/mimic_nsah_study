@@ -375,9 +375,9 @@ def fig1_cohort_flowchart() -> None:
     mimic_by_step = {str(row["step"]): row for row in flow_data["mimic"]}
     eicu_by_step = {str(row["step"]): row for row in flow_data["eicu"]}
 
-    fig, ax = plt.subplots(figsize=(6.8, 5.3))
+    fig, ax = plt.subplots(figsize=(6.8, 6.2))
     ax.set_xlim(0, 10)
-    ax.set_ylim(0, 7.2)
+    ax.set_ylim(0.75, 7.2)
     ax.axis("off")
 
     mimic_color = "#1F5A85"
@@ -454,11 +454,11 @@ def fig1_cohort_flowchart() -> None:
         )
 
     left_x, right_x = 2.65, 7.35
-    y_top, y_mid, y_final = 5.98, 4.75, 3.43
+    y_top, y_mid, y_final = 5.98, 4.65, 3.43
     cohort_w = 3.85
 
-    box(left_x, 6.75, cohort_w, 0.42, "MIMIC-IV 3.1", "Development cohort (2008-2022)", mimic_color, "#FFFFFF", body_size=7.4, lw=0)
-    box(right_x, 6.75, cohort_w, 0.42, "eICU-CRD", "Exploratory transport cohort (2014-2015)", eicu_color, "#FFFFFF", body_size=7.4, lw=0)
+    box(left_x, 6.75, cohort_w, 0.42, "MIMIC-IV 3.1", "Development cohort (2008-2022)", mimic_color, "#FFFFFF", body_size=8.0, lw=0)
+    box(right_x, 6.75, cohort_w, 0.42, "eICU-CRD", "Exploratory transport cohort (2014-2015)", eicu_color, "#FFFFFF", body_size=8.0, lw=0)
     ax.plot([0.75, 4.55], [6.47, 6.47], color=mimic_color, linewidth=2.0, solid_capstyle="round")
     ax.plot([5.45, 9.25], [6.47, 6.47], color=eicu_color, linewidth=2.0, solid_capstyle="round")
 
@@ -466,56 +466,56 @@ def fig1_cohort_flowchart() -> None:
         left_x,
         y_top,
         cohort_w,
-        0.82,
+        0.92,
         "Initial SAH screen",
         f"ICD-9/ICD-10 SAH codes\nN={_format_n(mimic_start)} admissions\n{_format_n(mimic_start_patients)} patients",
         mimic_color,
         light_blue,
-        body_size=7.8,
+        body_size=8.0,
         title_y=0.27,
-        body_y=-0.22,
+        body_y=-0.18,
         body_linespacing=1.32,
     )
     box(
         right_x,
         y_top,
         cohort_w,
-        0.82,
+        0.92,
         "Initial SAH screen",
         f"Diagnosis / ICD-9 430 / admissionDx\nN={_format_n(eicu_start)} unit stays\n{_format_n(eicu_start_patients)} patients",
         eicu_color,
         light_purple,
-        body_size=7.8,
+        body_size=8.0,
         title_y=0.27,
-        body_y=-0.22,
+        body_y=-0.18,
         body_linespacing=1.32,
     )
     box(
         left_x,
         y_mid,
         cohort_w,
-        1.18,
+        1.34,
         "Combined exclusions",
         exclusion_text(mimic_exclusions),
         mimic_color,
         "#FFFFFF",
-        body_size=6.9,
+        body_size=8.0,
         title_y=0.30,
-        body_y=-0.15,
+        body_y=-0.11,
         body_linespacing=1.25,
     )
     box(
         right_x,
         y_mid,
         cohort_w,
-        1.18,
+        1.34,
         "Combined exclusions",
         exclusion_text(eicu_exclusions),
         eicu_color,
         "#FFFFFF",
-        body_size=6.9,
+        body_size=8.0,
         title_y=0.30,
-        body_y=-0.15,
+        body_y=-0.11,
         body_linespacing=1.28,
     )
     box(
@@ -548,8 +548,8 @@ def fig1_cohort_flowchart() -> None:
     ax.text(right_x, y_final - 0.16, f"N={_format_n(eicu_final)} unit stays", ha="center", va="center", fontsize=8.4, color="white", fontweight="bold")
 
     for x, color in [(left_x, mimic_color), (right_x, eicu_color)]:
-        down_arrow(x, y_top - 0.46, y_mid + 0.65, color)
-        down_arrow(x, y_mid - 0.65, y_final + 0.42, color)
+        down_arrow(x, y_top - 0.49, y_mid + 0.70, color)
+        down_arrow(x, y_mid - 0.73, y_final + 0.42, color)
 
     workflow_title_y = 2.58
     workflow_rule_y = 2.38
@@ -568,7 +568,7 @@ def fig1_cohort_flowchart() -> None:
         neutral,
         light_gray,
         title_size=8.2,
-        body_size=6.9,
+        body_size=8.0,
     )
     box(
         5.0,
@@ -580,7 +580,7 @@ def fig1_cohort_flowchart() -> None:
         neutral,
         light_gray,
         title_size=8.2,
-        body_size=6.9,
+        body_size=8.0,
     )
     box(
         8.0,
@@ -592,26 +592,14 @@ def fig1_cohort_flowchart() -> None:
         eicu_color,
         light_purple,
         title_size=8.2,
-        body_size=6.9,
+        body_size=8.0,
     )
     right_arrow(3.35, 3.65, analysis_y, neutral)
     right_arrow(6.35, 6.65, analysis_y, neutral)
     down_arrow(left_x, y_final - 0.48, 2.04, mimic_color)
     ax.annotate("", xy=(7.75, 2.02), xytext=(right_x, y_final - 0.48), arrowprops={"arrowstyle": "-|>", "lw": 1.1, "color": eicu_color, "mutation_scale": 10})
 
-    ax.text(
-        0.72,
-        0.16,
-        (
-            "Aggregate ICU-stay counts are from frozen BigQuery cohort-flow tables.\n"
-            "MIMIC derived phenotypes; eICU received exploratory frozen assignments."
-        ),
-        ha="left",
-        va="bottom",
-        fontsize=7.0,
-        color="#555555",
-    )
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.tight_layout(rect=(0, 0.02, 1, 1))
     savefig("fig1_cohort_flowchart.png")
 
 

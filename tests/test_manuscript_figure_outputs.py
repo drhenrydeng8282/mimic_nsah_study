@@ -186,6 +186,39 @@ def test_wilson_interval_matches_known_binomial_example() -> None:
     assert upper == pytest.approx(12.48, abs=0.06)
 
 
+def test_cohort_flowchart_uses_icm_legible_lettering(monkeypatch) -> None:
+    mimic_rows = [
+        {"step": step, "admissions": "100", "patients": "90"}
+        for step in figures.MIMIC_STEP_LABELS
+    ]
+    eicu_rows = [
+        {"step": step, "unit_stays": "100", "patients": "90"}
+        for step in figures.EICU_STEP_LABELS
+    ]
+    captured_font_sizes: list[float] = []
+    captured_text: list[str] = []
+
+    def capture_and_close(_name: str, **_kwargs: object) -> None:
+        figure = plt.gcf()
+        captured_font_sizes.extend(
+            text.get_fontsize() for ax in figure.axes for text in ax.texts
+        )
+        captured_text.extend(text.get_text() for ax in figure.axes for text in ax.texts)
+        plt.close(figure)
+
+    monkeypatch.setattr(
+        figures,
+        "_load_cohort_flow_data",
+        lambda: {"mimic": mimic_rows, "eicu": eicu_rows},
+    )
+    monkeypatch.setattr(figures, "savefig", capture_and_close)
+
+    figures.fig1_cohort_flowchart()
+
+    assert min(captured_font_sizes) >= 8
+    assert not any(text.startswith("Aggregate ICU-stay counts") for text in captured_text)
+
+
 def test_complementary_suppression_prevents_single_cell_inference() -> None:
     data = np.array(
         [

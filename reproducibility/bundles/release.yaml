@@ -29,7 +29,7 @@ artifacts:
   - role: artifact_provenance
     path: reproducibility/artifact-provenance.csv
     version: "figure-remediation-2026-07-25"
-    sha256: "1760c048dff3de853d19e6989c98c862df5e218cb08176acd573adb404266acb"
+    sha256: "51f6a247bda1cc3d496860cdf5bb9d3e25aebc06aa12168668a5c12201100fa2"
   - role: release_checklist
     path: reproducibility/release-checklist.md
     version: "freeze-2026-07-16"
