@@ -1,9 +1,7 @@
-manifest_version: "1.0"
-generated_on: "2026-07-24"
-status: "STALE_AFTER_AUTHORIZED_EICU_RERUN"
-stale_against_current_sources: true
-invalidated_on: "2026-07-24"
-invalidation_reason: "The authorized eICU frozen-transport rerun and subsequent hospital-level robustness analysis changed manuscript/ESM text after these PDFs were rendered."
+manifest_version: "1.1"
+generated_on: "2026-07-25"
+status: "CURRENT_NON_SUBMISSION_RENDER"
+stale_against_current_sources: false
 toolchain:
   citation_engine: "pandoc 3.10 citeproc"
   renderer: "WeasyPrint 69.0"
@@ -11,56 +9,50 @@ toolchain:
   citation_warnings: none
 sources:
   - path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
-    sha256: "c72399b4c13d9fa6ec527641de98f29dd77b3bf4df555870ac91c8379920ffd5"
+    sha256: "4be67f3619f016ba2679317d5a68609e6a60157472b8c7c1df3493ecbf86909e"
   - path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
-    sha256: "d803d4bc7cdf2518f0f35dc420ec086473b8f86883d57211e142bf8ded66d1f0"
+    sha256: "a9a89841dcbb19095d4da727070ebe8d9ea55747db6d8df4fe29e4a52c807739"
   - path: dist/electronic_supplementary_material.md
-    sha256: "cc8ea98cb1ec8feb24c2c4a326b2a83d6391b861cae5ad9db7bec98723731e9f"
+    sha256: "87e5b5103ef67d93a1fc0b997e63c0ed918a6dc6ab88084dbf6fa8e6d3f82ed9"
   - path: dist/strobe_checklist.md
-    sha256: "e1271ce341f4b61b62af5c496d0b63531296dd0470dd1e7dc9830bea65a69735"
+    sha256: "3cffe0ee2971e10d29c0b64272b878cee54d09f20835245c20cf4538cae67df7"
   - path: dist/references.bib
     sha256: "207f4b04e345868d0595572f937f7829014a62278a8889b270182724312ac583"
   - path: dist/journal.csl
     sha256: "2f39b2c93cf7a90cb41c72a2945700c4d227ad233682d7fe843c77364a11ba82"
 resolved_intermediates:
   - path: dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_en.html
-    sha256: "739b9545762efcb5f6b9495da2ce116f52e101ffb6ff50ee5a99f92247af4633"
+    sha256: "fd12de792dedd7c8b5633227f5ee2715315480fa7bc5ad8772ecafc66f835c32"
   - path: dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_cn.html
-    sha256: "a39dfe1b5e51a9609daee714f54079a32289c1365d81c1cbace6e741020ed231"
+    sha256: "70774d87555770c7b7e5b8a6490efb013526da26683e0df19fd0a8272cc61748"
   - path: dist/pdf/resolved/electronic_supplementary_material.html
-    sha256: "d440646e4daf868fe6813f1e66f01414a7438e3179bf5668fece7ecc0514b64b"
+    sha256: "53272c9749e98fda6d0b44b532f38e695dd3655678b689e7d548f6ff25c33757"
   - path: dist/pdf/resolved/strobe_checklist.html
-    sha256: "78f002d92cc2ca857e562e3dc27e8083a9937ca954c4ac2de09b29b715c7cbcf"
+    sha256: "d179ddc987130369c381474b671e0e139b4d7c8d4f42061bf7da8f1bb6400356"
 outputs:
   - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
-    sha256: "42e472ce7a80e27c135d7f546cf1212e00ad1f55da89f251f21a57855a767ab3"
-    pages: 13
+    sha256: "e580fd7e31fc57adb0ebda142daa8f88cf81ae869460ae1a63a5b05a33ddfe66"
+    pages: 14
   - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
-    sha256: "f7a946d0b7d411102abea2ac1e76c1d055edd382c93c4a8da6c67a3477061dc0"
-    pages: 11
+    sha256: "4693d9ef87b349e115d9bcbea543bef69d0c97f9bcf1d79d32cb798cabe404d8"
+    pages: 12
   - path: dist/pdf/electronic_supplementary_material.pdf
-    sha256: "327a28401ba2f8a8f80b34eeb4656f6cd93ac278db75f168931110af83978c09"
-    pages: 16
+    sha256: "1f86213b517f5f392bf0647f78b5af6af18df1bb361240d2c230f52d1853e09c"
+    pages: 18
   - path: dist/pdf/strobe_checklist.pdf
-    sha256: "04c929e58d78007de764daecce9abd3ba54f49fd6dc412451efc5e9104965efc"
+    sha256: "54c4674bc67d871b09ddac83824dbeaa35dc9cb365c64fefa5e2ea986a41889e"
     pages: 3
 visual_qa:
-  method: "Native macOS PDFKit render of every page plus contact-sheet and representative-page inspection"
+  method: "Poppler all-page rendering at 100 dpi plus direct figure PNG inspection"
   status: passed
   inspected_pages:
-    manuscript_non_traumatic_sah_phenotypes_en.pdf: "all 13 pages"
-    manuscript_non_traumatic_sah_phenotypes_cn.pdf: "all 11 pages"
-    electronic_supplementary_material.pdf: "all 16 pages"
+    manuscript_non_traumatic_sah_phenotypes_en.pdf: "all 14 pages"
+    manuscript_non_traumatic_sah_phenotypes_cn.pdf: "all 12 pages"
+    electronic_supplementary_material.pdf: "all 18 pages"
     strobe_checklist.pdf: "all 3 pages"
-  findings: "No clipping, overlap, missing glyphs, unresolved citation tokens, stale terms, or unreadable tables/figures observed."
-  stale_terms_checked:
-    - "1,186 patients"
-    - "0.920"
-    - "539 patients"
-    - "222 to P2"
-    - "-0.003"
+  findings: "Referenced figures remain with their captions; Table 7 rows no longer split across pages; Table 10 fits one page; no clipping, overlap, missing glyphs, or unreadable figure labels were observed."
 submission_blockers:
   - "Author/title-page and declaration fields remain incomplete."
   - "Author/institution aggregate disclosure approval is not recorded."
-  - "PDFs and resolved HTML must be regenerated from the post-rerun Markdown sources."
+  - "Editable DOCX submission source remains incomplete."
   - "Fresh independent manuscript_review verdict is required after remediation."

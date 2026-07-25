@@ -198,6 +198,10 @@ tbody td {
     background: none;
     overflow-wrap: anywhere;
 }
+tbody tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
 tbody tr:last-child td {
     border-bottom: 1.2pt solid #222;
 }

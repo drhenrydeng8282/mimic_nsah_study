@@ -74,14 +74,14 @@ The MIMIC derivation cohort included 1,186 ICU stays from 1,173 unique patients 
 The three retained principal components explained 56.41% of total variance. The K=3 solution identified three clinically interpretable phenotypes (Fig. 1; ESM Fig. 6). P1 included 694 stays (58.5%) and had mild neurological and systemic impairment. P2 included 384 stays (32.4%) and had severe neurological impairment with relatively preserved systemic physiology. P3 included 108 stays (9.1%) and combined severe neurological impairment with hypotension, elevated shock index, hypoxemia, renal dysfunction, coagulopathy, thrombocytopenia, and lower hemoglobin. A 200-iteration, patient-grouped full-pipeline bootstrap supported good overall partition stability (mean adjusted Rand index, 0.8554).
 
 ![Phenotype heatmap](figures/fig2_primary_log_pca_heatmap.png)
-**Fig. 1.** Early physiological profiles of the three MIMIC-derived phenotypes. The heatmap shows standardized cluster centers; raw medians and interquartile ranges are reported in ESM Table 8.
+**Fig. 1** Early physiological profiles of the three MIMIC-derived phenotypes. Cell values are standardized cluster centers; negative and positive values indicate measurements below and above the MIMIC derivation-cohort mean, respectively. Raw medians and interquartile ranges are reported in ESM Table 8. Hb, hemoglobin; GCS, Glasgow Coma Scale; MAP, mean arterial pressure; SpO2, peripheral oxygen saturation; INR, international normalized ratio; P, phenotype
 
 ### Outcomes and anemia
 
 Mortality increased across phenotypes (Fig. 2). In-hospital mortality was 6.34% in P1, 32.55% in P2, and 61.11% in P3. ICU mortality followed the same order: 3.60%, 26.56%, and 50.93%, respectively.
 
 ![Outcome and anemia patterns](figures/fig3_outcomes_anemia.png)
-**Fig. 2.** Outcome, anemia, and early red blood cell transfusion patterns in MIMIC-IV. Red blood cell transfusion is shown as a descriptive process variable and should not be interpreted as a treatment-effect estimate.
+**Fig. 2** Outcome, anemia, and early red blood cell transfusion patterns across MIMIC-derived phenotypes. Panels show (a) in-hospital mortality, (b) ICU mortality, (c) early anemia, and (d) red blood cell transfusion during 0-48 h. Bars show n/N (%) with 95% Wilson confidence intervals; colors, hatches, and direct labels identify phenotypes. Phenotype-specific red blood cell transfusion rates based on fewer than 10 events are suppressed. Red blood cell transfusion is a descriptive process variable and should not be interpreted as a treatment-effect estimate. ICU, intensive care unit; P, phenotype
 
 In the implemented exploratory logistic model, the adjusted odds ratios versus P1 were 7.59 (95% CI 5.07-11.36) for P2 and 21.21 (95% CI 12.08-37.26) for P3. Early anemia was more frequent in P2 and P3. The anemia odds ratio was 0.99 (95% CI 0.68-1.44; unadjusted P = 0.955) when the model included the hemoglobin-containing phenotypes. After phenotypes were re-derived without hemoglobin, the anemia odds ratio was 1.54 (95% CI 1.06-2.22; unadjusted P = 0.022). The process-of-care model was rank deficient and was not interpreted.
 

@@ -4,16 +4,16 @@ artifact_status: "NON_SUBMISSION_PENDING_UPSTREAM_GATES"
 artifacts:
   - role: reviewed_english_submission_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
-    version: "2026-07-24"
-    sha256: "a4febac02b5ddb06ef83d6cffdad2736e9c0b6cf2dc17f4f99741de5659fe000"
+    version: "2026-07-25"
+    sha256: "4be67f3619f016ba2679317d5a68609e6a60157472b8c7c1df3493ecbf86909e"
   - role: aligned_chinese_reference_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
-    version: "2026-07-24"
-    sha256: "d417cd39c0420acf1d8c0ededb6d38084cc29c23ba612d89ea6ac5459f0f639c"
+    version: "2026-07-25"
+    sha256: "a9a89841dcbb19095d4da727070ebe8d9ea55747db6d8df4fe29e4a52c807739"
   - role: electronic_supplementary_material
     path: dist/electronic_supplementary_material.md
-    version: "2026-07-24"
-    sha256: "c4050dd762e883d97d8a8960cee0c5dde938951d2efa3c9e867b62a4cef5927a"
+    version: "2026-07-25"
+    sha256: "87e5b5103ef67d93a1fc0b997e63c0ed918a6dc6ab88084dbf6fa8e6d3f82ed9"
   - role: bibliography
     path: dist/references.bib
     version: "2026-07-16"
@@ -32,21 +32,21 @@ artifacts:
     sha256: "a9795b06b9164be50be88a29e696de0207b3770082a0927087254e01e2359692"
   - role: pdf_generation_manifest
     path: dist/pdf/generation-manifest.yaml
-    version: "2026-07-24"
-    sha256: "7192d0e4f87016eeb4042a8ffb3a78ff7cf8f6de377b8768aa4d441bc5f0e734"
+    version: "2026-07-25"
+    sha256: "765301ebfeb47d4a17fd39cd68b6a909d2ee07d9270ecfdeb1b7186d34697c16"
   - role: english_non_submission_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
-    version: "2026-07-24"
-    sha256: "42e472ce7a80e27c135d7f546cf1212e00ad1f55da89f251f21a57855a767ab3"
+    version: "2026-07-25"
+    sha256: "e580fd7e31fc57adb0ebda142daa8f88cf81ae869460ae1a63a5b05a33ddfe66"
   - role: chinese_reference_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
-    version: "2026-07-24"
-    sha256: "f7a946d0b7d411102abea2ac1e76c1d055edd382c93c4a8da6c67a3477061dc0"
+    version: "2026-07-25"
+    sha256: "4693d9ef87b349e115d9bcbea543bef69d0c97f9bcf1d79d32cb798cabe404d8"
   - role: esm_non_submission_pdf
     path: dist/pdf/electronic_supplementary_material.pdf
-    version: "2026-07-24"
-    sha256: "327a28401ba2f8a8f80b34eeb4656f6cd93ac278db75f168931110af83978c09"
+    version: "2026-07-25"
+    sha256: "1f86213b517f5f392bf0647f78b5af6af18df1bb361240d2c230f52d1853e09c"
   - role: strobe_pdf
     path: dist/pdf/strobe_checklist.pdf
-    version: "2026-07-24"
-    sha256: "04c929e58d78007de764daecce9abd3ba54f49fd6dc412451efc5e9104965efc"
+    version: "2026-07-25"
+    sha256: "54c4674bc67d871b09ddac83824dbeaa35dc9cb365c64fefa5e2ea986a41889e"
