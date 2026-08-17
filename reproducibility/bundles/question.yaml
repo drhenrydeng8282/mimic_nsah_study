@@ -1,11 +1,11 @@
-bundle_version: "1.0"
+bundle_version: "1.1"
 stage: question
 artifacts:
   - role: protocol_question_and_objectives
     path: protocol.md
     version: "1.0.0-FROZEN_EXPLORATORY"
-    sha256: "2d3223b69f45d2ac15eb0d5a358a69fdfa90e907f84152061fcaaf9cdfea7308"
+    sha256: "ee13ec3a5eb6f77c4b59f225d21fa96d1189b652c97f5263018e0bcec2e082cb"
   - role: literature_and_citation_audit
     path: dist/citation_update_report.md
     version: "2026-07-16"
-    sha256: "f83e399cfc4cf150205a8928a1821f288b75526718b572d4f410579f3de9e701"
+    sha256: "bda3d63e0a174d06199e67cc4fad85f6ce928268555ee4e1123a517109b5c819"

@@ -1,6 +1,6 @@
 -- eICU external validation cohort and 0-48h physiology feature extraction
 -- Data source: physionet-data.eicu_crd
--- Target dataset: mimic-study-498508.eicu_sah_validation
+-- Target dataset: mimic-study-505103.eicu_sah_validation
 --
 -- Design:
 -- 1. Build an adult first-ICU non-traumatic SAH cohort from eICU diagnosis text/ICD evidence.
@@ -9,10 +9,10 @@
 -- 3. Do not exclude massive transfusion in the primary eICU cohort because eICU transfusion
 --    units are heterogeneous; recorded RBC exposure is retained for sensitivity analysis.
 
-CREATE SCHEMA IF NOT EXISTS `mimic-study-498508.eicu_sah_validation`
+CREATE SCHEMA IF NOT EXISTS `mimic-study-505103.eicu_sah_validation`
 OPTIONS(location = 'US');
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_source_schema_audit` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_source_schema_audit` AS
 SELECT
     table_name,
     STRING_AGG(column_name, ', ' ORDER BY ordinal_position) AS available_columns
@@ -33,7 +33,7 @@ GROUP BY table_name;
 
 -- SAH evidence uses eICU diagnosis text and ICD-9 code 430 where available.
 -- Trauma exclusions are deliberately broad and audited through text examples.
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_sah_diagnosis_evidence` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_sah_diagnosis_evidence` AS
 WITH diagnosis_evidence AS (
     SELECT
         d.patientunitstayid,
@@ -82,7 +82,7 @@ LEFT JOIN admission_dx_evidence adx
     ON p.patientunitstayid = adx.patientunitstayid
 WHERE GREATEST(COALESCE(de.sah_from_icd, 0), COALESCE(de.sah_from_text, 0), COALESCE(adx.sah_from_admission_text, 0)) = 1;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` AS
 WITH base AS (
     SELECT
         p.patientunitstayid,
@@ -123,7 +123,7 @@ WITH base AS (
             ORDER BY p.unitvisitnumber, p.patientunitstayid
         ) AS icu_stay_rank
     FROM `physionet-data.eicu_crd.patient` p
-    INNER JOIN `mimic-study-498508.eicu_sah_validation.eicu_sah_diagnosis_evidence` dx
+    INNER JOIN `mimic-study-505103.eicu_sah_validation.eicu_sah_diagnosis_evidence` dx
         ON p.patientunitstayid = dx.patientunitstayid
 )
 SELECT
@@ -154,7 +154,7 @@ SELECT
     END AS eligible_base_cohort
 FROM base;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_lab_features_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_lab_features_48h` AS
 SELECT
     c.patientunitstayid,
     MIN(CASE WHEN LOWER(l.labname) IN ('hgb', 'hemoglobin') AND l.labresult BETWEEN 3 AND 25 THEN l.labresult END) AS hb_min_48h_all,
@@ -166,7 +166,7 @@ SELECT
     COUNTIF(LOWER(l.labname) = 'creatinine' AND l.labresult BETWEEN 0.1 AND 20) AS creatinine_measurement_count_48h,
     COUNTIF(LOWER(l.labname) = 'pt - inr' AND l.labresult BETWEEN 0.5 AND 20) AS inr_measurement_count_48h,
     COUNTIF(LOWER(l.labname) IN ('platelets', 'platelet x 1000', 'platelets x 1000') AND l.labresult BETWEEN 5 AND 1500) AS platelet_measurement_count_48h
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
 LEFT JOIN `physionet-data.eicu_crd.lab` l
     ON c.patientunitstayid = l.patientunitstayid
    AND l.labresultoffset >= 0
@@ -174,7 +174,7 @@ LEFT JOIN `physionet-data.eicu_crd.lab` l
 WHERE c.eligible_base_cohort = 1
 GROUP BY c.patientunitstayid;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_gcs_features` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_gcs_features` AS
 WITH charted AS (
     SELECT
         c.patientunitstayid,
@@ -183,7 +183,7 @@ WITH charted AS (
         LOWER(COALESCE(nc.nursingchartcelltypevalname, '')) AS name,
         LOWER(COALESCE(nc.nursingchartvalue, '')) AS value_text,
         SAFE_CAST(nc.nursingchartvalue AS FLOAT64) AS value_num
-    FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+    FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
     INNER JOIN `physionet-data.eicu_crd.nursecharting` nc
         ON c.patientunitstayid = nc.patientunitstayid
     WHERE c.eligible_base_cohort = 1
@@ -236,7 +236,7 @@ SELECT
     END AS gcs_grade_min_48h,
     COUNTIF(s.gcs_total IS NOT NULL) AS gcs_total_measurement_count_48h,
     COUNTIF(s.gcs_motor IS NOT NULL) AS gcs_motor_measurement_count_48h
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
 LEFT JOIN scored s
     ON c.patientunitstayid = s.patientunitstayid
 LEFT JOIN apache_fallback af
@@ -244,7 +244,7 @@ LEFT JOIN apache_fallback af
 WHERE c.eligible_base_cohort = 1
 GROUP BY c.patientunitstayid;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_vital_features_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_vital_features_48h` AS
 WITH periodic AS (
     SELECT
         c.patientunitstayid,
@@ -253,7 +253,7 @@ WITH periodic AS (
         CASE WHEN vp.systemicsystolic BETWEEN 40 AND 300 THEN vp.systemicsystolic END AS sbp_value,
         CASE WHEN vp.heartrate BETWEEN 20 AND 250 THEN vp.heartrate END AS hr_value,
         CASE WHEN vp.sao2 BETWEEN 40 AND 100 THEN vp.sao2 END AS spo2_value
-    FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+    FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
     INNER JOIN `physionet-data.eicu_crd.vitalperiodic` vp
         ON c.patientunitstayid = vp.patientunitstayid
     WHERE c.eligible_base_cohort = 1
@@ -287,7 +287,7 @@ aperiodic AS (
         va.observationoffset,
         CASE WHEN va.noninvasivemean BETWEEN 20 AND 200 THEN va.noninvasivemean END AS map_value,
         CASE WHEN va.noninvasivesystolic BETWEEN 40 AND 300 THEN va.noninvasivesystolic END AS sbp_value
-    FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+    FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
     INNER JOIN `physionet-data.eicu_crd.vitalaperiodic` va
         ON c.patientunitstayid = va.patientunitstayid
     WHERE c.eligible_base_cohort = 1
@@ -368,7 +368,7 @@ SELECT
     COALESCE(si.shock_index_pair_count_48h, 0) AS shock_index_pair_count_48h,
     si.shock_index_median_pairing_gap_min,
     COALESCE(si.shock_index_aperiodic_sbp_pair_count_48h, 0) AS shock_index_aperiodic_sbp_pair_count_48h
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
 LEFT JOIN periodic_agg pa
     ON c.patientunitstayid = pa.patientunitstayid
 LEFT JOIN aperiodic_agg aa
@@ -378,20 +378,20 @@ LEFT JOIN shock_index_agg si
 WHERE c.eligible_base_cohort = 1
 ;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_rbc_exposure_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_rbc_exposure_48h` AS
 WITH infusion AS (
     SELECT
         c.patientunitstayid,
         COUNT(*) AS events,
         SUM(SAFE_CAST(id.drugamount AS FLOAT64)) AS amount,
         STRING_AGG(DISTINCT CAST(id.drugname AS STRING), ', ' LIMIT 5) AS examples
-    FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+    FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
     INNER JOIN `physionet-data.eicu_crd.infusiondrug` id
         ON c.patientunitstayid = id.patientunitstayid
     WHERE c.eligible_base_cohort = 1
       AND id.infusionoffset >= 0
       AND id.infusionoffset < 48 * 60
-      AND REGEXP_CONTAINS(LOWER(COALESCE(id.drugname, '')), r'\\brbc\\b|red blood|packed red|prbc')
+      AND REGEXP_CONTAINS(LOWER(COALESCE(id.drugname, '')), r'\brbc\b|red blood|packed red|prbc')
     GROUP BY c.patientunitstayid
 ),
 intake AS (
@@ -403,7 +403,7 @@ intake AS (
             DISTINCT CONCAT(COALESCE(CAST(io.celllabel AS STRING), ''), ':', COALESCE(CAST(io.cellvaluetext AS STRING), '')),
             ', ' LIMIT 5
         ) AS examples
-    FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+    FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
     INNER JOIN `physionet-data.eicu_crd.intakeoutput` io
         ON c.patientunitstayid = io.patientunitstayid
     WHERE c.eligible_base_cohort = 1
@@ -417,7 +417,7 @@ intake AS (
               ' ',
               COALESCE(CAST(io.cellvaluetext AS STRING), '')
           )),
-          r'\\brbc\\b|red blood|packed red|prbc'
+          r'\brbc\b|red blood|packed red|prbc'
       )
     GROUP BY c.patientunitstayid
 )
@@ -431,26 +431,31 @@ SELECT
         CASE WHEN COALESCE(o.events, 0) > 0 THEN 'intakeoutput;' ELSE '' END
     ) AS rbc_source_tables,
     CONCAT(COALESCE(i.examples, ''), ' | ', COALESCE(o.examples, '')) AS rbc_text_examples
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
 LEFT JOIN infusion i
     ON c.patientunitstayid = i.patientunitstayid
 LEFT JOIN intake o
     ON c.patientunitstayid = o.patientunitstayid
 WHERE c.eligible_base_cohort = 1;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_apache_severity` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_apache_severity` AS
 SELECT
     patientunitstayid,
-    MAX(SAFE_CAST(acutephysiologyscore AS FLOAT64)) AS acutephysiologyscore,
-    MAX(SAFE_CAST(apachescore AS FLOAT64)) AS apachescore,
-    MAX(SAFE_CAST(predictedicumortality AS FLOAT64)) AS predictedicumortality,
-    MAX(SAFE_CAST(predictedhospitalmortality AS FLOAT64)) AS predictedhospitalmortality,
-    MAX(SAFE_CAST(predictediculos AS FLOAT64)) AS predictediculos,
-    MAX(SAFE_CAST(predictedhospitallos AS FLOAT64)) AS predictedhospitallos
+    apacheversion,
+    SAFE_CAST(acutephysiologyscore AS FLOAT64) AS acutephysiologyscore,
+    SAFE_CAST(apachescore AS FLOAT64) AS apachescore,
+    SAFE_CAST(predictedicumortality AS FLOAT64) AS predictedicumortality,
+    SAFE_CAST(predictedhospitalmortality AS FLOAT64) AS predictedhospitalmortality,
+    SAFE_CAST(predictediculos AS FLOAT64) AS predictediculos,
+    SAFE_CAST(predictedhospitallos AS FLOAT64) AS predictedhospitallos
 FROM `physionet-data.eicu_crd.apachepatientresult`
-GROUP BY patientunitstayid;
+WHERE apacheversion = 'IVa'
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY patientunitstayid
+    ORDER BY apachepatientresultsid DESC
+) = 1;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h` AS
 SELECT
     c.patientunitstayid,
     c.patienthealthsystemstayid,
@@ -511,6 +516,7 @@ SELECT
     rbc.rbc_recorded_amount_48h,
     rbc.rbc_source_tables,
     rbc.rbc_text_examples,
+    ap.apacheversion AS apache_version,
     ap.acutephysiologyscore,
     ap.apachescore,
     ap.predictedicumortality,
@@ -608,38 +614,38 @@ SELECT
         ) = 0 THEN 1
         ELSE 0
     END AS eligible_external_complete_case_sensitivity
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort` c
-LEFT JOIN `mimic-study-498508.eicu_sah_validation.eicu_lab_features_48h` lab
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort` c
+LEFT JOIN `mimic-study-505103.eicu_sah_validation.eicu_lab_features_48h` lab
     ON c.patientunitstayid = lab.patientunitstayid
-LEFT JOIN `mimic-study-498508.eicu_sah_validation.eicu_gcs_features` gcs
+LEFT JOIN `mimic-study-505103.eicu_sah_validation.eicu_gcs_features` gcs
     ON c.patientunitstayid = gcs.patientunitstayid
-LEFT JOIN `mimic-study-498508.eicu_sah_validation.eicu_vital_features_48h` vit
+LEFT JOIN `mimic-study-505103.eicu_sah_validation.eicu_vital_features_48h` vit
     ON c.patientunitstayid = vit.patientunitstayid
-LEFT JOIN `mimic-study-498508.eicu_sah_validation.eicu_rbc_exposure_48h` rbc
+LEFT JOIN `mimic-study-505103.eicu_sah_validation.eicu_rbc_exposure_48h` rbc
     ON c.patientunitstayid = rbc.patientunitstayid
-LEFT JOIN `mimic-study-498508.eicu_sah_validation.eicu_apache_severity` ap
+LEFT JOIN `mimic-study-505103.eicu_sah_validation.eicu_apache_severity` ap
     ON c.patientunitstayid = ap.patientunitstayid
 WHERE c.eligible_base_cohort = 1;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_feature_missingness_summary` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_feature_missingness_summary` AS
 SELECT 'hb_min_48h_all' AS feature, COUNT(*) AS total_n, COUNTIF(hb_min_48h_all IS NULL) AS missing_n, COUNTIF(hb_min_48h_all IS NULL) / COUNT(*) AS missing_rate, COUNTIF(hb_min_48h_all IS NOT NULL) AS nonmissing_n
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 UNION ALL SELECT 'gcs_motor_min_48h', COUNT(*), COUNTIF(gcs_motor_min_48h IS NULL), COUNTIF(gcs_motor_min_48h IS NULL) / COUNT(*), COUNTIF(gcs_motor_min_48h IS NOT NULL)
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 UNION ALL SELECT 'map_min_48h', COUNT(*), COUNTIF(map_min_48h IS NULL), COUNTIF(map_min_48h IS NULL) / COUNT(*), COUNTIF(map_min_48h IS NOT NULL)
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 UNION ALL SELECT 'shock_index_max_48h', COUNT(*), COUNTIF(shock_index_max_48h IS NULL), COUNTIF(shock_index_max_48h IS NULL) / COUNT(*), COUNTIF(shock_index_max_48h IS NOT NULL)
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 UNION ALL SELECT 'spo2_min_48h', COUNT(*), COUNTIF(spo2_min_48h IS NULL), COUNTIF(spo2_min_48h IS NULL) / COUNT(*), COUNTIF(spo2_min_48h IS NOT NULL)
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 UNION ALL SELECT 'creatinine_max_48h', COUNT(*), COUNTIF(creatinine_max_48h IS NULL), COUNTIF(creatinine_max_48h IS NULL) / COUNT(*), COUNTIF(creatinine_max_48h IS NOT NULL)
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 UNION ALL SELECT 'inr_max_48h', COUNT(*), COUNTIF(inr_max_48h IS NULL), COUNTIF(inr_max_48h IS NULL) / COUNT(*), COUNTIF(inr_max_48h IS NOT NULL)
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 UNION ALL SELECT 'platelet_min_48h', COUNT(*), COUNTIF(platelet_min_48h IS NULL), COUNTIF(platelet_min_48h IS NULL) / COUNT(*), COUNTIF(platelet_min_48h IS NOT NULL)
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`;
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_inr_missingness_audit` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_inr_missingness_audit` AS
 SELECT
     CASE WHEN inr_max_48h IS NULL THEN 1 ELSE 0 END AS inr_missing_48h,
     COUNT(*) AS n,
@@ -649,61 +655,61 @@ SELECT
     AVG(CAST(acutephysiologyscore AS FLOAT64)) AS acutephysiologyscore_mean,
     AVG(CAST(apachescore AS FLOAT64)) AS apachescore_mean,
     AVG(CAST(predictedhospitalmortality AS FLOAT64)) AS predictedhospitalmortality_mean
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 GROUP BY inr_missing_48h;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_core_feature_completeness` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_core_feature_completeness` AS
 SELECT
     core_feature_missing_count,
     COUNT(*) AS n,
     COUNT(*) / SUM(COUNT(*)) OVER () AS fraction,
     COUNTIF(hospital_mortality = 1) AS hospital_deaths,
     AVG(CAST(hospital_mortality AS FLOAT64)) AS hospital_mortality_rate
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 GROUP BY core_feature_missing_count;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.eicu_sah_validation.eicu_cohort_flowchart_counts` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.eicu_sah_validation.eicu_cohort_flowchart_counts` AS
 SELECT '01_sah_candidate_unit_stays' AS step, COUNT(*) AS unit_stays, COUNT(DISTINCT uniquepid) AS patients, 'SAH evidence from diagnosis/admissionDx' AS definition
-FROM `mimic-study-498508.eicu_sah_validation.eicu_sah_diagnosis_evidence` dx
+FROM `mimic-study-505103.eicu_sah_validation.eicu_sah_diagnosis_evidence` dx
 INNER JOIN `physionet-data.eicu_crd.patient` p
     ON dx.patientunitstayid = p.patientunitstayid
 UNION ALL
 SELECT '02_adult', COUNT(*), COUNT(DISTINCT uniquepid), 'age >=18'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort`
 WHERE is_adult = 1
 UNION ALL
 SELECT '03_non_traumatic', COUNT(*), COUNT(DISTINCT uniquepid), 'exclude traumatic SAH flags'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort`
 WHERE is_adult = 1 AND traumatic_sah_flag = 0
 UNION ALL
 SELECT '04_first_icu_stay', COUNT(*), COUNT(DISTINCT uniquepid), 'first ICU stay per uniquepid'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort`
 WHERE is_adult = 1 AND traumatic_sah_flag = 0 AND is_first_icu_stay = 1
 UNION ALL
 SELECT '05_icu_los_ge_24h', COUNT(*), COUNT(DISTINCT uniquepid), 'ICU LOS >=24h'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_nsah_cohort`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_nsah_cohort`
 WHERE eligible_base_cohort = 1
 UNION ALL
 SELECT '06_core_features_le_2_missing', COUNT(*), COUNT(DISTINCT uniquepid), '8 core features: <=2 missing'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 WHERE eligible_external_validation = 1
 UNION ALL
 SELECT '07_icu_los_ge_48h_sensitivity', COUNT(*), COUNT(DISTINCT uniquepid), 'external validation + ICU LOS >=48h'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 WHERE eligible_external_los48_sensitivity = 1
 UNION ALL
 SELECT '08_no_rbc_sensitivity', COUNT(*), COUNT(DISTINCT uniquepid), 'external validation + no recorded RBC 0-48h'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 WHERE eligible_external_no_rbc_sensitivity = 1
 UNION ALL
 SELECT '09_strict_sah_sensitivity', COUNT(*), COUNT(DISTINCT uniquepid), 'diagnosis table ICD/text SAH evidence, not admissionDx-only'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 WHERE eligible_external_strict_sah_sensitivity = 1
 UNION ALL
 SELECT '10_low_missing_sensitivity', COUNT(*), COUNT(DISTINCT uniquepid), '8 core features: <=1 missing'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 WHERE eligible_external_low_missing_sensitivity = 1
 UNION ALL
 SELECT '11_complete_case_sensitivity', COUNT(*), COUNT(DISTINCT uniquepid), '8 core features: complete case'
-FROM `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
 WHERE eligible_external_complete_case_sensitivity = 1;

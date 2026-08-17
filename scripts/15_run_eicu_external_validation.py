@@ -24,7 +24,7 @@ from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score, s
 from sklearn.preprocessing import StandardScaler
 
 
-PROJECT_ID = "mimic-study-498508"
+PROJECT_ID = "mimic-study-505103"
 MIMIC_DATASET = "non_traumatic_sah_study"
 EICU_DATASET = "eicu_sah_validation"
 RANDOM_SEED = 42
@@ -113,6 +113,8 @@ def transform_feature_frame(df: pd.DataFrame, features: list[str]) -> pd.DataFra
 
 def fit_frozen_mimic_pipeline(mimic: pd.DataFrame, features: list[str]) -> FrozenPipeline:
     """Fit a transform for authorized export; never call this from evaluation main()."""
+    if "stay_id" in mimic.columns:
+        mimic = mimic.sort_values("stay_id", kind="mergesort").reset_index(drop=True)
     x = transform_feature_frame(mimic, features)
     imputer = SimpleImputer(strategy="median")
     x_imputed = imputer.fit_transform(x)
@@ -267,6 +269,7 @@ def build_summary(assignments: pd.DataFrame) -> pd.DataFrame:
                 "icu_deaths": int(group["icu_mortality"].astype(float).sum()),
                 "icu_mortality_rate": float(group["icu_mortality"].astype(float).mean()),
                 "early_anemia_n": int(group["early_anemia_all"].fillna(0).astype(float).sum()),
+                "early_anemia_denominator": int(group["early_anemia_all"].notna().sum()),
                 "early_anemia_rate": float(group["early_anemia_all"].astype(float).mean()),
                 "any_rbc_transfusion_48h_n": int(group["any_rbc_transfusion_48h"].fillna(0).astype(float).sum()),
                 "any_rbc_transfusion_48h_rate": float(group["any_rbc_transfusion_48h"].astype(float).mean()),
@@ -573,6 +576,20 @@ def order_de_novo_labels(x_scaled: np.ndarray, raw_labels: np.ndarray, features:
 
 
 def run_de_novo(eicu: pd.DataFrame, transport_assignments: pd.DataFrame, features: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
+    id_column = "patientunitstayid"
+    if id_column in eicu.columns and id_column in transport_assignments.columns:
+        if eicu[id_column].duplicated().any() or transport_assignments[id_column].duplicated().any():
+            raise ValueError("De novo comparison requires one row per patientunitstayid")
+        eicu = eicu.sort_values(id_column, kind="mergesort").reset_index(drop=True)
+        transport_assignments = transport_assignments.sort_values(
+            id_column,
+            kind="mergesort",
+        ).reset_index(drop=True)
+        if not eicu[id_column].equals(transport_assignments[id_column]):
+            raise ValueError("De novo and transported assignments contain different stays")
+    elif len(eicu) != len(transport_assignments):
+        raise ValueError("De novo and transported assignments must have the same row count")
+
     x = transform_feature_frame(eicu, features)
     imputer = SimpleImputer(strategy="median")
     x_imputed = imputer.fit_transform(x)

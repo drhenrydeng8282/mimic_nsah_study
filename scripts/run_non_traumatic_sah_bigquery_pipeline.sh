@@ -3,14 +3,18 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 command_args=("$@")
+command_line="$0"
+if [[ "${#command_args[@]}" -gt 0 ]]; then
+  command_line+=" ${command_args[*]}"
+fi
 
 usage() {
   cat <<'USAGE'
 Usage: ./scripts/run_non_traumatic_sah_bigquery_pipeline.sh [pipeline-options] [cohort-sql-options]
 
 Runs:
-  1. scripts/12_run_non_traumatic_sah_cohort_sql.py
-  2. scripts/13_run_non_traumatic_sah_analysis.py
+  1. scripts/10_run_non_traumatic_sah_cohort_sql.py
+  2. scripts/11_run_non_traumatic_sah_analysis.py
 
 Output is printed to the console and saved to:
   dist/analysis_result.md
@@ -22,7 +26,7 @@ Pipeline options:
 
 Common options passed to the cohort SQL step:
   --dry-run              Validate the SQL job without creating tables.
-  --project PROJECT      BigQuery project. Default: mimic-study-498508.
+  --project PROJECT      BigQuery project. Default: mimic-study-505103.
   --location LOCATION    BigQuery location. Default: US.
   --sql-file SQL_FILE    SQL file. Default: 10_create_non_traumatic_sah_cohort.sql.
 USAGE
@@ -72,12 +76,14 @@ fi
 
 mkdir -p dist
 output_file="dist/analysis_result.md"
-temporary_file="$(mktemp "dist/.analysis_result.XXXXXX.md")"
+temporary_file="$(mktemp "dist/.analysis_result.XXXXXX")"
+mv "$temporary_file" "${temporary_file}.md"
+temporary_file="${temporary_file}.md"
 
 {
   printf '# Non-traumatic SAH BigQuery Analysis Result\n\n'
   printf 'Generated at: %s\n\n' "$(date '+%Y-%m-%d %H:%M:%S %Z')"
-  printf 'Command: `%s`\n\n' "$0 ${command_args[*]}"
+  printf 'Command: `%s`\n\n' "$command_line"
   printf '```text\n'
 } > "$temporary_file"
 
@@ -85,7 +91,7 @@ set +e
 (
   set -e
   if [[ "$run_sql" -eq 1 ]]; then
-    python3 scripts/12_run_non_traumatic_sah_cohort_sql.py ${sql_args[@]+"${sql_args[@]}"}
+    python3 scripts/10_run_non_traumatic_sah_cohort_sql.py ${sql_args[@]+"${sql_args[@]}"}
   fi
 
   if [[ "${#sql_args[@]}" -gt 0 ]]; then
@@ -99,7 +105,7 @@ set +e
   fi
 
   if [[ "$run_analysis" -eq 1 ]]; then
-    python3 scripts/13_run_non_traumatic_sah_analysis.py
+    python3 scripts/11_run_non_traumatic_sah_analysis.py
   fi
 ) 2>&1 | tee -a "$temporary_file"
 pipeline_status=("${PIPESTATUS[@]}")

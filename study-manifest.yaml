@@ -46,11 +46,11 @@ data:
       module: "other"
       release: "eICU-CRD 2.0"
       schema: "physionet-data.eicu_crd"
-      access_date: "2026-07-16"
+      access_date: "2026-08-10"
       linkage_provenance:
-        status: "assessed"
+        status: "assessed_remediated_rerun_complete"
         artifact: "14_create_eicu_external_validation_cohort.sql"
-        sha256: "f929a38e9b2a54975592aa660ae5e8297264cc46b6cd62679112e09713a9515d"
+        sha256: "433b0f66680c6c6481f84ea22eee56e53bf549f3da380c0bc5d08f0a1c6a8586"
   derived_metadata:
     mimic_version: "3.1 frozen and executed"
     mimic_code_version: "PhysioNet-hosted MIMIC-IV 3.1 derived schema"
@@ -76,17 +76,17 @@ analysis_contract:
     censoring_time: "Hospital discharge for the binary in-hospital outcome"
     outcome_time: "In-hospital death time when available; may overlap the feature window"
 stages:
-  question: {status: "frozen_exploratory", artifact: "reproducibility/bundles/question.yaml", sha256: "7650e7ef316240cc67241d8c64b0a66215700e1c68fe4b5a68f8462c27ea057e"}
-  protocol: {status: "frozen_exploratory_with_2026-07-25_k_selection_deviations", artifact: "reproducibility/bundles/protocol.yaml", sha256: "577f5e0766a13f7d58ee6a4a7ba0d9109623fa09391a7017ee754ab1deca3c54"}
-  concepts: {status: "frozen_with_misclassification_limitation", artifact: "reproducibility/bundles/concepts.yaml", sha256: "c7b7c33d20e5105a1dc338b60565083c63a29efdbdfb16ead8e2860c5cc4c988"}
-  cohort: {status: "frozen", artifact: "reproducibility/bundles/cohort-features.yaml", sha256: "986cc74386ccf2f03466f8ba4bfdbaa9f00d12417bde78c5c7ec0867d900480a"}
-  features: {status: "frozen_with_2026-07-25_stability_extension", artifact: "reproducibility/bundles/features.yaml", sha256: "25a08aac70df723da4a5bda28f8c37a774ff72fb85ef36eef16d625b2f6a3d18"}
-  analysis: {status: "frozen_exploratory_with_outcome_masked_k_robustness", artifact: "reproducibility/bundles/analysis.yaml", sha256: "9e27fe9d6fe23f7e7c9782f16e37b2bf55a87d840528e74325cb92a87774daf2"}
-  validation: {status: "pure_frozen_transport_with_hospital_robustness_reexecuted_2026-07-24", artifact: "reproducibility/bundles/validation.yaml", sha256: "f593e3c4f06c9f6ebf3d641d80082b095236bba42c8750d6b04ea93687abf275", rationale: "Authorized pure evaluation loaded a privately hashed derived-sensitive MIMIC transform bundle without eICU fitting, tuning, or recalibration; 2,000 hospital-cluster bootstrap replicates and 66 leave-one-hospital-out analyses were added as aggregate-only robustness outputs."}
-  analysis_review: {status: "k_selection_remediated_pending_independent_rereview", artifact: "reproducibility/bundles/analysis-review.yaml", sha256: "fe6f6c6e282b4f0d215cff7bafaf8ea32f57ba1b7be28b2983ff7cb58841ca25"}
-  manuscript: {status: "non_submission_pending_upstream_gates", artifact: "reproducibility/bundles/manuscript.yaml", sha256: "e24e2b14cbc1164500af417860c79336e63891c3008f225503433d6e4b09532b", rationale: "Bilingual sources and ESM report the 2026-07-25 outcome-masked K reassessment; PDFs require regeneration; author metadata, editable DOCX, institutional disclosure approval, and independent review remain open."}
-  manuscript_review: {status: "pending_independent_rereview", artifact: "reproducibility/bundles/manuscript-review.yaml", sha256: "6189e8e1f3cd50bc0c53741d31f6d09fb41190fe15ea91189bfb470eff3937f5", rationale: "The historical READY report is superseded; the K-selection remediation and new robustness evidence require fresh independent review."}
-  release: {status: "blocked_external_actions", artifact: "reproducibility/bundles/release.yaml", sha256: "d69e2f6199b43fcfa3adf25e31a81f69df3b573c4e96021e55191aa63ad9445e", rationale: "Author/institution disclosure approval, editable submission files, PDF regeneration after K-robustness revisions, and independent post-rerun review remain open."}
+  question: {status: "frozen_exploratory", artifact: "reproducibility/bundles/question.yaml", sha256: "3cc2046f465b154a0e222a85c224b33fedacfa19451b492b3d348cba1ab13333"}
+  protocol: {status: "frozen_exploratory_with_2026-07-25_k_selection_deviations", artifact: "reproducibility/bundles/protocol.yaml", sha256: "baf23e97f24490782f65cbd32d5e746382e9a3354e0badcabf9618475a9ee5fb"}
+  concepts: {status: "frozen_with_misclassification_limitation", artifact: "reproducibility/bundles/concepts.yaml", sha256: "27dcd62eb7c477653dd7b54f72c38fb629b51d0abfb69bef8aa097d7e5845e44"}
+  cohort: {status: "frozen", artifact: "reproducibility/bundles/cohort-features.yaml", sha256: "303f7f7d8b296941c1a86994e43deede37316ec346b4387692babb12669a5931"}
+  features: {status: "frozen_with_2026-07-25_stability_extension", artifact: "reproducibility/bundles/features.yaml", sha256: "e3940eed45088e190b3640454382ccdfcf3c58907f5e3a48a9501e14ccb773f6"}
+  analysis: {status: "frozen_exploratory_with_outcome_masked_k_robustness", artifact: "reproducibility/bundles/analysis.yaml", sha256: "80a3d4266c393f97e81f65d134a7c1fe8f78919531fcc440ab77cf32041684d2"}
+  validation: {status: "pure_frozen_assignment_and_apache_iva_outputs_reexecuted_2026-08-10", artifact: "reproducibility/bundles/validation.yaml", sha256: "dedfac6f4425a4fdb1988c10e44bfc1901646e2df8c28c6b1d8080b6315657f4", rationale: "Authorized pure evaluation loaded a deterministically exported, privately hashed derived-sensitive MIMIC transform bundle without eICU fitting, tuning, or recalibration. Primary 539/222/82 assignments and mortality ordering were preserved; corrected patientunitstayid alignment yielded de novo ARI 0.605, and version-specific APACHE IVa outputs provide convergent severity characterization rather than independent boundary validation."}
+  analysis_review: {status: "k_selection_remediated_pending_independent_rereview", artifact: "reproducibility/bundles/analysis-review.yaml", sha256: "be733a6a32644504604a893b9c260dcad1cbed7eeb107af440f4cd1ea280a9d9"}
+  manuscript: {status: "non_submission_pending_upstream_gates", artifact: "reproducibility/bundles/manuscript.yaml", sha256: "910a0b315a1679cfea952073e93701dac03457612e23084bf20c2d52a95233cd", rationale: "The 2026-08-10 English, Chinese, and Tables S1-S16/Figs S1-S5 ESM Markdown sources remain unchanged and reconciled to the current eICU/APACHE results. All four PDFs were rebuilt from those sources on 2026-08-17 and passed all-page visual QA. Author metadata, institutional disclosure approval, the journal-preferred editable DOCX, and independent review remain open."}
+  manuscript_review: {status: "pending_independent_rereview", artifact: "reproducibility/bundles/manuscript-review.yaml", sha256: "57d05fbed1aab94ed7487bc2a00694656d8fafc24662d00003586dd20c52632e", rationale: "The historical READY report is superseded; current PDF regeneration and visual QA do not replace the required fresh independent review of the 2026-08-10 eICU/APACHE manuscript and ESM updates."}
+  release: {status: "blocked_external_actions", artifact: "reproducibility/bundles/release.yaml", sha256: "71bbed6f43500228a8a37ebcf204749da91fd7784a3ddef619c2be896cfdb964", rationale: "Current Markdown, disclosure-safe figures, and 2026-08-17 local-review PDFs are synchronized. Author/institution disclosure approval, the journal-preferred editable DOCX, and independent post-remediation review remain open."}
   submission: {status: "blocked", artifact: "", sha256: ""}
 provenance:
   repository_commit: "resolved by annotated tag analysis-freeze-v1.0.0"

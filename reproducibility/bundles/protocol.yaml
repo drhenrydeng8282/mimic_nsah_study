@@ -1,10 +1,10 @@
-bundle_version: "1.1"
+bundle_version: "1.2"
 stage: protocol
 artifacts:
   - role: protocol
     path: protocol.md
     version: "1.0.0-FROZEN_EXPLORATORY"
-    sha256: "2d3223b69f45d2ac15eb0d5a358a69fdfa90e907f84152061fcaaf9cdfea7308"
+    sha256: "ee13ec3a5eb6f77c4b59f225d21fa96d1189b652c97f5263018e0bcec2e082cb"
   - role: statistical_analysis_plan
     path: sap.md
     version: "1.0.1-20260724-EVIDENCE_BOUNDARY_CORRECTION"

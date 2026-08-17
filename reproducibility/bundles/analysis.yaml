@@ -1,14 +1,15 @@
-bundle_version: "1.1"
+bundle_version: "1.3"
 stage: analysis
 result_status: "FROZEN_EXPLORATORY"
 artifacts:
   - role: phenotyping_and_association_analysis
     path: 11_bigquery_notebook_non_traumatic_sah_analysis.py
     version: "analysis-freeze-v1.0.0"
-    sha256: "59ecd08006e7863cb2aab75deb4837a761fdc4c885e185ecb873d92e4ab72d6f"
+    sha256: "fee078bb4dc0418d30afedbc1324057de84f30f2ac529d9a82f17aea45d7af61"
+    status: "current_working_tree_not_rerun_in_2026-08-10_public_only_remediation"
   - role: analysis_runner
-    path: scripts/13_run_non_traumatic_sah_analysis.py
-    version: "analysis-freeze-v1.0.0"
+    path: scripts/11_run_non_traumatic_sah_analysis.py
+    version: "analysis-freeze-v1.0.0-renamed"
     sha256: "779aefb5f733d2bd6433cd08aeca779b0a1058e3b6cc4918fa31ab6ccd62f3c5"
   - role: grouped_resampling_implementation
     path: scripts/phenotype_stability.py
@@ -24,8 +25,8 @@ artifacts:
     sha256: "d93489a3e881d072bde61f698dbd5f73aa1181daa770b040eaa7f1ca63f6c0a2"
   - role: canonical_frozen_results
     path: reproducibility/canonical-results.yaml
-    version: "2026-07-25"
-    sha256: "a163a1aa4c2038be16f269fbd9525a15223021a209c242dfaaf74951dabd5f42"
+    version: "2026-08-10-eicu-rerun"
+    sha256: "98644834fe99f771454ed320dbb51f5b25c44413f676cf4375a95690a4ed0d08"
   - role: outcome_masked_k_robustness_plan
     path: reproducibility/k-robustness-outcome-masked-plan.md
     version: "2026-07-25"
@@ -33,12 +34,14 @@ artifacts:
   - role: outcome_masked_k_robustness_implementation
     path: scripts/17_run_outcome_masked_k_robustness.py
     version: "2026-07-25"
-    sha256: "947374fc1d26dc643175fb3ff6ec933521a2d8f2ef4e677e77f9b4ae93116c5b"
+    sha256: "8583ee00b4f6fdfbfd946506f38c88a420dc14caa5e2c463bd4e4a8c44099ded"
+    status: "current_working_tree_not_rerun_in_2026-08-10_public_only_remediation"
   - role: outcome_masked_k_robustness_results
     path: reproducibility/k-robustness-results.yaml
     version: "2026-07-25"
-    sha256: "3ce0b74222190c7fdc473d25edf9b4a0745f3b53c98a8065d0c994ee4e56a5ae"
+    sha256: "338ad88acba575cc37286a039bca4c4bf7f7b654c66147a9477b6e19b3ec0510"
   - role: superseded_execution_transcript
     path: dist/analysis_result.md
     version: "2026-07-16-noncanonical"
-    sha256: "636852d48edb08b286873fbd9f5dafc6301b49a6c5f2f85c0cd5a7f15d28f945"
+    sha256: "35d921496443ee3135cbb1bf8b956237864b721c18f7b30c82e7ee93e87c575b"
+    status: "superseded_noncanonical_current_working_tree_copy"

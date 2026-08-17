@@ -7,7 +7,7 @@
 #       %run 03_bigquery_notebook_phenotype_analysis.py
 #
 # 脚本会直接读取：
-#   mimic-study-498508.asah_study.physiology_features_48h
+#   mimic-study-505103.asah_study.physiology_features_48h
 #
 # 并写回以下 BigQuery 表：
 #   phenotype_k_selection_metrics
@@ -45,7 +45,7 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 # 0. 配置区
 # =============================================================================
 
-PROJECT_ID = "mimic-study-498508"
+PROJECT_ID = "mimic-study-505103"
 DATASET_ID = "asah_study"
 INPUT_TABLE = f"{PROJECT_ID}.{DATASET_ID}.physiology_features_48h"
 

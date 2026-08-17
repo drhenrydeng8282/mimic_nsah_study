@@ -18,6 +18,11 @@
 > completed on 2026-07-25. It found K=2 and K=3 structurally admissible and supports
 > K=3 only as a working, non-unique resolution. This update is not an independent
 > outcome-blind review.
+>
+> **Second post-review update, 2026-08-10:** Re-execution corrected a stay-order
+> alignment defect in the de novo eICU comparison; the current ARI is 0.605 rather
+> than -0.0017. Corrected APACHE IVa aggregates are also now available. Any contrary
+> statement below is retained only as historical review evidence and is not current.
 
 **Scientific-content verdict:** READY
 
@@ -53,7 +58,7 @@ Not assessed in this review were patient-level chart validation, a new authorize
 | Cohort and clinical definitions | Manuscripts, ESM cohort flow, cohort SQL, NSAH validation note | MIMIC and eICU eligibility rules, analysis grain, repeated admissions, traumatic-SAH handling, and the study-specific MIMIC transfusion exclusion are distinguishable and reproducible. Manual chart validation remains unavailable and is disclosed. |
 | Time contract | Manuscripts, protocol/SAP, ESM Note 1 | The 0-48 h feature window, overlapping deaths/discharges, treatment influence, and absence of a 48 h landmark are explicit. Cox/prediction claims are not presented. |
 | Phenotyping | Analysis code, stability script, ESM, freeze validation | Eight features, transformations, PCA, K=2-5 comparison, K=3 post-outcome exploratory status, seed, outcome-blind label ordering, and subject-grouped full-pipeline bootstrap are reported. |
-| Regression and anemia | Implemented code, SAP v1.0.1, frozen log, manuscripts, ESM Tables 9 and 11A | Main formula now matches code. Estimates are exploratory, P values unadjusted, covariance stay-level, and Hb/anemia circularity is handled through a clearly post hoc Hb-free sensitivity analysis. The rank-deficient process model is not interpreted. |
+| Regression and anemia | Implemented code, SAP v1.0.1, frozen log, manuscripts, ESM Tables S10 and S14 | Main formula now matches code. Estimates are exploratory, P values unadjusted, covariance stay-level, and Hb/anemia circularity is handled through a clearly post hoc Hb-free sensitivity analysis. The rank-deficient process model is not interpreted. |
 | External transport | eICU code/results, ESM, manuscripts | The authorized pure frozen evaluation loads a privately hashed MIMIC transform bundle and is distinguished from de novo eICU clustering. Mortality ordering is reported as crude; ARI -0.0017 prevents a cluster-replication claim. INR denominator and imputation burden are explicit. |
 | Conclusions | English and Chinese abstract/main conclusions | Conclusions are restricted to eligible stays, observed mortality ordering, specification-sensitive anemia estimates, and need for time-anchored prospective work. No clinical-use or causal claim remains. |
 | Bilingual and writing quality | English/Chinese manuscripts | Citation keys, figures, quantitative claims, uncertainty boundaries, and section intent align. Formulaic AI-style transitions and inflated claims were not detected in the final pass. |

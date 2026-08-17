@@ -178,17 +178,24 @@
 <body>
 <h1 id="electronic-supplementary-material">Electronic Supplementary
 Material</h1>
-<h2
-id="early-physiological-phenotypes-and-outcomes-in-critically-ill-adults-with-non-traumatic-subarachnoid-hemorrhage">Early
-physiological phenotypes and outcomes in critically ill adults with
-non-traumatic subarachnoid hemorrhage</h2>
+<p>Journal: Intensive Care Medicine</p>
+<p>Article title: Early physiological phenotypes and outcomes in
+critically ill adults with non-traumatic subarachnoid hemorrhage</p>
+<p>Authors: [Pending author confirmation]</p>
+<p>Affiliations: [Pending author confirmation]</p>
+<p>Corresponding author: [Pending author confirmation]</p>
+<p>Email: [Pending author confirmation]</p>
+<p>This is a non-submission draft until the author metadata above and
+the institutional ethics, funding, conflict-of-interest, contribution,
+repository-release, and AI-disclosure statements have been
+confirmed.</p>
 <p>This Electronic Supplementary Material (ESM) accompanies the
 Intensive Care Medicine-style main manuscript. It provides cohort
 algorithms, code lists, variable mappings, extended tables, sensitivity
 analyses, supplementary figures, and reproducibility details.</p>
 <h2 id="esm-1.-cohort-algorithm-and-provenance">ESM 1. Cohort Algorithm
 and Provenance</h2>
-<h3 id="esm-table-1.-mimic-iv-cohort-flow-counts">ESM Table 1. MIMIC-IV
+<h3 id="table-s1.-mimic-iv-cohort-flow-counts">Table S1. MIMIC-IV
 cohort-flow counts</h3>
 <table>
 <colgroup>
@@ -201,7 +208,7 @@ cohort-flow counts</h3>
 <tr>
 <th style="text-align: left;">Step</th>
 <th style="text-align: left;">Definition</th>
-<th style="text-align: right;">Admissions</th>
+<th style="text-align: right;">Admissions / index ICU stays</th>
 <th style="text-align: right;">Patients</th>
 </tr>
 </thead>
@@ -268,8 +275,8 @@ transfusion in 0–48 h</td>
 </tr>
 </tbody>
 </table>
-<h3 id="esm-table-2.-eicu-frozen-transport-cohort-flow-counts">ESM Table
-2. eICU frozen-transport cohort-flow counts</h3>
+<h3 id="table-s2.-eicu-frozen-assignment-cohort-flow-counts">Table S2.
+eICU frozen-assignment cohort-flow counts</h3>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -361,11 +368,16 @@ feature</td>
 </tr>
 </tbody>
 </table>
-<p>Counts in ESM Tables 1 and 2 are derived from
+<p>Counts in Tables S1 and S2 are derived from
 <code>dist/figures/fig1_cohort_flowchart_data.json</code>, which was
-generated from BigQuery intermediate cohort-flow tables.</p>
-<h3 id="esm-table-3.-diagnostic-code-and-text-algorithm">ESM Table 3.
-Diagnostic code and text algorithm</h3>
+generated from BigQuery intermediate cohort-flow tables. In Table S1,
+steps 1-3 count hospital admissions and steps 4-9 count the selected
+first ICU stay within each admission; the same patient may contribute
+more than one admission. eICU retains one first ICU stay per unique
+patient.</p>
+<h3
+id="table-s3.-cohort-diagnostic-procedure-and-transfusion-codebook">Table
+S3. Cohort, diagnostic, procedure, and transfusion codebook</h3>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -374,37 +386,111 @@ Diagnostic code and text algorithm</h3>
 </colgroup>
 <thead>
 <tr>
-<th style="text-align: left;">Data source</th>
-<th style="text-align: left;">Inclusion evidence</th>
-<th style="text-align: left;">Exclusion evidence</th>
+<th style="text-align: left;">Component</th>
+<th style="text-align: left;">MIMIC-IV 3.1 operational rule</th>
+<th style="text-align: left;">eICU-CRD 2.0 operational rule</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">MIMIC-IV</td>
-<td style="text-align: left;">ICD-9 <code>430</code> (subarachnoid
-hemorrhage); ICD-10 <code>I60.x</code> (nontraumatic subarachnoid
-hemorrhage subtypes)</td>
-<td style="text-align: left;">ICD-10 <code>S06.6x</code> or diagnostic
-text consistent with traumatic subarachnoid hemorrhage</td>
+<td style="text-align: left;">SAH candidate</td>
+<td style="text-align: left;"><code>hosp.diagnoses_icd</code>:
+normalized ICD-9 beginning <code>430</code> or ICD-10 beginning
+<code>I60</code></td>
+<td style="text-align: left;"><code>diagnosis.icd9code</code> token
+<code>430</code>, <code>diagnosis.diagnosisstring</code> containing
+<code>subarachnoid</code>, or <code>patient.apacheadmissiondx</code>
+containing <code>subarachnoid</code></td>
 </tr>
 <tr>
-<td style="text-align: left;">eICU-CRD</td>
-<td style="text-align: left;">ICD-9 <code>430</code>;
-<code>apacheadmissiondx</code> containing “subarachnoid hemorrhage”;
-diagnosis table text consistent with subarachnoid hemorrhage</td>
-<td style="text-align: left;">Diagnosis/admission text consistent with
-traumatic subarachnoid hemorrhage</td>
+<td style="text-align: left;">Traumatic exclusion</td>
+<td style="text-align: left;">Normalized ICD-10 beginning
+<code>S066</code>, or <code>d_icd_diagnoses.long_title</code> containing
+traumatic SAH after explicitly excluding <code>nontraumatic</code> and
+<code>non-traumatic</code> text</td>
+<td style="text-align: left;"><code>diagnosisstring</code> or
+<code>apacheadmissiondx</code> containing <code>traumatic</code>,
+<code>trauma</code>, <code>head injury</code>, or
+<code>skull fracture</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Adult and ICU rule</td>
+<td style="text-align: left;">Age at least 18 years; one first ICU stay
+within each SAH hospitalization; ICU length of stay at least 24 h</td>
+<td style="text-align: left;">Parsed age at least 18 years
+(<code>&gt; 89</code> mapped to 90); first
+<code>unitvisitnumber</code>/<code>patientunitstayid</code> per
+<code>uniquepid</code>; unit-discharge offset at least 1,440 min</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC evidence level 1</td>
+<td style="text-align: left;">SAH code with no level-2 or level-3
+evidence</td>
+<td style="text-align: left;">Not used</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC evidence level 2</td>
+<td style="text-align: left;">ICD-9 <code>430</code> or ICD-10
+<code>I60.0</code>-<code>I60.6</code>, without level-3 procedure
+evidence</td>
+<td style="text-align: left;">Not used</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC evidence level 3</td>
+<td style="text-align: left;">SAH code plus a procedure whose MIMIC-IV
+3.1 dictionary title contains <code>aneurysm</code> and
+<code>clip</code>, <code>coil</code>, <code>embol</code>, or
+<code>repair</code>, or contains both <code>endovascular</code> and
+<code>embol</code></td>
+<td style="text-align: left;">Not used</td>
+</tr>
+<tr>
+<td style="text-align: left;">Higher-specificity etiologic-evidence
+sensitivity</td>
+<td style="text-align: left;">MIMIC evidence level at least 2,
+ruptured-aneurysmal SAH flag, or aneurysm-securing procedure evidence;
+N=763</td>
+<td style="text-align: left;">Traumatic flag absent and SAH evidence
+from diagnosis ICD or diagnosis-table text rather than
+admission-diagnosis text alone; N=605</td>
+</tr>
+<tr>
+<td style="text-align: left;">Aneurysm diagnosis descriptor</td>
+<td style="text-align: left;">Normalized ICD-9 <code>4373</code> or
+ICD-10 beginning <code>I671</code>; these identify unruptured aneurysm
+and were descriptors, not required evidence for primary NSAH
+inclusion</td>
+<td style="text-align: left;">Not available as a harmonized
+descriptor</td>
+</tr>
+<tr>
+<td style="text-align: left;">RBC exposure, 0-48 h</td>
+<td style="text-align: left;"><code>icu.inputevents</code> itemids
+<code>225795</code> or <code>226368</code>, positive amount, status
+other than <code>Rewritten</code>; massive early transfusion was at
+least 5 recorded events or units in 0-24 h</td>
+<td style="text-align: left;">Text search
+<code>\brbc\b|red blood|packed red|prbc</code> across
+<code>infusiondrug.drugname</code> and <code>intakeoutput</code>
+path/label/value; amounts and units were not harmonized, so only
+recorded any/none exposure was used</td>
 </tr>
 </tbody>
 </table>
-<p>The algorithm intentionally did not require aneurysm diagnosis or
-aneurysm-securing procedure evidence for the primary NSAH cohort. A
-strict aneurysm subgroup was evaluated as sensitivity analysis.</p>
+<p>The primary NSAH algorithms intentionally did not require aneurysm
+diagnosis or aneurysm-securing procedure evidence. The MIMIC procedure
+rule was reproducible against the versioned dictionary but dynamically
+selected matching codes; the emitted code list was not retained in the
+public aggregate bundle and should not be represented as an enumerated
+frozen list. Neither database-specific cohort algorithm underwent manual
+chart-review validation. The MIMIC higher-specificity etiologic-evidence
+subset includes ICD-9 <code>430</code>, which is not aneurysm-specific;
+this subset is therefore an etiologic sensitivity analysis, not a
+validated aSAH phenotype.</p>
 <h2 id="esm-2.-variable-mapping-and-preprocessing">ESM 2. Variable
 Mapping and Preprocessing</h2>
-<h3 id="esm-table-4.-core-physiological-feature-definitions">ESM Table
-4. Core physiological feature definitions</h3>
+<h3 id="table-s4.-mimic-iv-core-physiological-feature-extraction">Table
+S4. MIMIC-IV core physiological feature extraction</h3>
 <table>
 <colgroup>
 <col style="width: 20%" />
@@ -415,75 +501,200 @@ Mapping and Preprocessing</h2>
 </colgroup>
 <thead>
 <tr>
-<th style="text-align: left;">Domain</th>
 <th style="text-align: left;">Feature</th>
-<th style="text-align: left;">Definition</th>
-<th style="text-align: left;">Window</th>
+<th style="text-align: left;">Versioned source and raw field(s)</th>
+<th style="text-align: left;">Valid-value rule</th>
+<th style="text-align: left;">Stay-level aggregation and unit</th>
 <th style="text-align: left;">Primary preprocessing</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Neurological</td>
 <td style="text-align: left;"><code>gcs_motor_min_48h</code></td>
-<td style="text-align: left;">Minimum GCS motor score</td>
-<td style="text-align: left;">0–48 h after ICU admission</td>
-<td style="text-align: left;">Z-score standardization</td>
+<td
+style="text-align: left;"><code>physionet-data.mimiciv_3_1_derived.gcs</code>;
+<code>gcs_motor</code></td>
+<td style="text-align: left;">1-6; a row was retained if total GCS was
+3-15 or motor was 1-6</td>
+<td style="text-align: left;">Minimum in [0,48) h; score</td>
+<td style="text-align: left;">Z-score</td>
 </tr>
 <tr>
-<td style="text-align: left;">Circulatory</td>
 <td style="text-align: left;"><code>map_min_48h</code></td>
-<td style="text-align: left;">Minimum mean arterial pressure</td>
-<td style="text-align: left;">0–48 h after ICU admission</td>
-<td style="text-align: left;">Z-score standardization</td>
+<td
+style="text-align: left;"><code>physionet-data.mimiciv_3_1_derived.vitalsign</code>;
+<code>COALESCE(mbp, mbp_ni)</code></td>
+<td style="text-align: left;">30-200 mmHg</td>
+<td style="text-align: left;">Minimum in [0,48) h; mmHg</td>
+<td style="text-align: left;">Z-score</td>
 </tr>
 <tr>
-<td style="text-align: left;">Circulatory</td>
 <td style="text-align: left;"><code>shock_index_max_48h</code></td>
-<td style="text-align: left;">Maximum heart rate / systolic blood
-pressure</td>
-<td style="text-align: left;">0–48 h after ICU admission</td>
-<td style="text-align: left;">Z-score standardization</td>
+<td style="text-align: left;">Same <code>vitalsign</code>; heart rate
+30-220/min and <code>COALESCE(sbp, sbp_ni)</code> 50-260 mmHg</td>
+<td style="text-align: left;">HR/SBP retained from the nearest SBP
+within a maximum 30-min absolute gap; ratio 0.1-5</td>
+<td style="text-align: left;">Maximum in [0,48) h; dimensionless</td>
+<td style="text-align: left;">Z-score</td>
 </tr>
 <tr>
-<td style="text-align: left;">Oxygenation</td>
 <td style="text-align: left;"><code>spo2_min_48h</code></td>
-<td style="text-align: left;">Minimum pulse oximetry oxygen
-saturation</td>
-<td style="text-align: left;">0–48 h after ICU admission</td>
-<td style="text-align: left;">Z-score standardization</td>
+<td style="text-align: left;">Same <code>vitalsign</code>;
+<code>spo2</code></td>
+<td style="text-align: left;">50%-100%</td>
+<td style="text-align: left;">Minimum in [0,48) h; %</td>
+<td style="text-align: left;">Z-score</td>
 </tr>
 <tr>
-<td style="text-align: left;">Renal</td>
 <td style="text-align: left;"><code>creatinine_max_48h</code></td>
-<td style="text-align: left;">Maximum serum creatinine</td>
-<td style="text-align: left;">0–48 h after ICU admission</td>
-<td style="text-align: left;">log1p transformation, then Z-score</td>
+<td
+style="text-align: left;"><code>physionet-data.mimiciv_3_1_derived.chemistry</code>;
+<code>creatinine</code></td>
+<td style="text-align: left;">0.1-20 mg/dL</td>
+<td style="text-align: left;">Maximum in [0,48) h; mg/dL</td>
+<td style="text-align: left;">log1p, then Z-score</td>
 </tr>
 <tr>
-<td style="text-align: left;">Coagulation</td>
 <td style="text-align: left;"><code>inr_max_48h</code></td>
-<td style="text-align: left;">Maximum international normalized
-ratio</td>
-<td style="text-align: left;">0–48 h after ICU admission</td>
-<td style="text-align: left;">log1p transformation, then Z-score</td>
+<td style="text-align: left;"><code>hosp.labevents</code> joined to
+<code>hosp.d_labitems</code> labels containing <code>inr</code> in
+blood</td>
+<td style="text-align: left;">0.5-20</td>
+<td style="text-align: left;">Maximum in [0,48) h; dimensionless</td>
+<td style="text-align: left;">log1p, then Z-score</td>
 </tr>
 <tr>
-<td style="text-align: left;">Hematologic</td>
 <td style="text-align: left;"><code>hb_min_48h_all</code></td>
-<td style="text-align: left;">Minimum hemoglobin</td>
-<td style="text-align: left;">0–48 h after ICU admission</td>
-<td style="text-align: left;">Z-score standardization</td>
+<td
+style="text-align: left;"><code>physionet-data.mimiciv_3_1_derived.complete_blood_count</code>;
+<code>hemoglobin</code></td>
+<td style="text-align: left;">&gt;3 and &lt;25 g/dL</td>
+<td style="text-align: left;">Minimum in [0,48) h; g/dL</td>
+<td style="text-align: left;">Z-score</td>
 </tr>
 <tr>
-<td style="text-align: left;">Hematologic</td>
 <td style="text-align: left;"><code>platelet_min_48h</code></td>
-<td style="text-align: left;">Minimum platelet count</td>
-<td style="text-align: left;">0–48 h after ICU admission</td>
-<td style="text-align: left;">Z-score standardization</td>
+<td style="text-align: left;">Same <code>complete_blood_count</code>;
+<code>platelet</code></td>
+<td style="text-align: left;">10-1,000 x10^3/µL</td>
+<td style="text-align: left;">Minimum in [0,48) h; x10^3/µL</td>
+<td style="text-align: left;">Z-score</td>
 </tr>
 </tbody>
 </table>
+<h3
+id="table-s5.-eicu-to-mimic-feature-crosswalk-and-known-measurement-differences">Table
+S5. eICU-to-MIMIC feature crosswalk and known measurement
+differences</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">eICU source and field(s)</th>
+<th style="text-align: left;">eICU extraction rule</th>
+<th style="text-align: left;">Difference from MIMIC contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>gcs_motor_min_48h</code></td>
+<td
+style="text-align: left;"><code>physionet-data.eicu_crd.nursecharting</code>;
+motor numeric/text mappings, with <code>apacheapsvar.motor</code>
+fallback</td>
+<td style="text-align: left;">Minimum charted motor in [0,48) h; text
+mapped to 1-6</td>
+<td style="text-align: left;">APACHE fallback has no event offset in
+this extraction and represents first-day summary data rather than a
+directly time-stamped observation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>map_min_48h</code></td>
+<td
+style="text-align: left;"><code>physionet-data.eicu_crd.vitalperiodic</code>
+(<code>systemicmean</code>) and
+<code>physionet-data.eicu_crd.vitalaperiodic</code>
+(<code>noninvasivemean</code>)</td>
+<td style="text-align: left;">Minimum across periodic and aperiodic
+values in [0,48) h; 20-200 mmHg</td>
+<td style="text-align: left;">Lower validity bound was 20 rather than 30
+mmHg; source mix differs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>shock_index_max_48h</code></td>
+<td style="text-align: left;">Periodic heart rate plus nearest periodic
+or aperiodic systolic pressure</td>
+<td style="text-align: left;">HR 20-250/min, SBP 40-300 mmHg; nearest
+SBP within a maximum 15-min gap; maximum ratio</td>
+<td style="text-align: left;">Pairing tolerance was 15 min rather than
+the MIMIC maximum 30-min gap</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>spo2_min_48h</code></td>
+<td
+style="text-align: left;"><code>physionet-data.eicu_crd.vitalperiodic</code>
+(<code>sao2</code>)</td>
+<td style="text-align: left;">Minimum in [0,48) h; 40%-100%</td>
+<td style="text-align: left;">Lower validity bound was 40% rather than
+50%; periodic interface only</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>creatinine_max_48h</code></td>
+<td style="text-align: left;"><code>physionet-data.eicu_crd.lab</code>;
+<code>labname='creatinine'</code></td>
+<td style="text-align: left;">Maximum in [0,48) h; 0.1-20</td>
+<td style="text-align: left;">Numeric units were assumed from the named
+eICU lab interface and were not formally harmonized against MIMIC
+assay/unit metadata</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>inr_max_48h</code></td>
+<td style="text-align: left;">Same <code>lab</code>;
+<code>labname='pt - inr'</code></td>
+<td style="text-align: left;">Maximum in [0,48) h; 0.5-20</td>
+<td style="text-align: left;">High pre-eligibility missingness (49.4%)
+and site-dependent interface availability</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>hb_min_48h_all</code></td>
+<td style="text-align: left;">Same <code>lab</code>;
+<code>labname</code> equal to <code>hgb</code> or
+<code>hemoglobin</code></td>
+<td style="text-align: left;">Minimum in [0,48) h; 3-25</td>
+<td style="text-align: left;">Units were assumed to be g/dL and were not
+formally harmonized against MIMIC assay/unit metadata</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>platelet_min_48h</code></td>
+<td style="text-align: left;">Same <code>lab</code>;
+<code>platelets</code>, <code>platelet x 1000</code>, or
+<code>platelets x 1000</code></td>
+<td style="text-align: left;">Minimum in [0,48) h; 5-1,500</td>
+<td style="text-align: left;">Wider validity range than MIMIC; numeric
+units were not formally harmonized</td>
+</tr>
+</tbody>
+</table>
+<p>The crosswalk records the implemented source interfaces and range
+rules, but measurement-count distributions were not retained in the
+public aggregate artifact set. Consequently, differences in within-stay
+sampling intensity between databases or phenotypes could not be
+quantified from the preserved review artifacts and remain a source of
+measurement non-equivalence.</p>
+<p>All feature windows were anchored at ICU admission/unit admission and
+used a half-open [0,48 h) interval. MIMIC-derived imputation medians,
+means/standard deviations, log1p transformations, PCA loadings, and
+centroids were applied unchanged in eICU. Feature-level valid
+measurement counts were computed upstream, but their distributions were
+not retained in the public aggregate contract; consequently,
+measurement-frequency comparability is not reported and remains a
+limitation rather than an assumed equivalence.</p>
 <p>Missing values were imputed using MIMIC-IV derivation-cohort medians.
 Before eICU evaluation, MIMIC-IV medians, scaler parameters, PCA
 loadings, and K-means centroids were exported to a versioned
@@ -492,7 +703,7 @@ evaluation entry point loaded this bundle without fitting, tuning, or
 recalibration on eICU. The private bundle is not distributed publicly;
 its SHA-256 hash and execution provenance are recorded in the
 reproducibility metadata.</p>
-<h3 id="esm-table-5.-feature-availability-and-data-quality">ESM Table 5.
+<h3 id="table-s6.-feature-availability-and-data-quality">Table S6.
 Feature availability and data quality</h3>
 <table>
 <colgroup>
@@ -576,9 +787,8 @@ eligibility, 390 (46.3%) had missing INR and received the frozen
 MIMIC-derived median. The INR-free sensitivity expanded eligibility to
 868 patients.</p>
 <h3
-id="esm-table-6.-principal-component-loadings-for-the-standardized-feature-space">ESM
-Table 6. Principal component loadings for the standardized feature
-space</h3>
+id="table-s7.-principal-component-loadings-for-the-standardized-feature-space">Table
+S7. Principal component loadings for the standardized feature space</h3>
 <table>
 <thead>
 <tr>
@@ -641,19 +851,21 @@ space</h3>
 </table>
 <h2 id="esm-3.-extended-tables">ESM 3. Extended Tables</h2>
 <p>Cohort characteristics, physiological profiles, adjusted
-associations, external frozen-transport summaries, sensitivity analyses,
-and stability metrics are presented sequentially in ESM Tables 7-12.</p>
+associations, external frozen-assignment summaries, sensitivity
+analyses, and stability metrics are presented sequentially in Tables
+S8-S16.</p>
 <h3
-id="esm-table-7.-baseline-characteristics-of-the-mimic-iv-derivation-cohort">ESM
-Table 7. Baseline characteristics of the MIMIC-IV derivation cohort</h3>
-<table>
+id="table-s8.-mimic-iv-cohort-characteristics-early-interventions-and-outcomes">Table
+S8. MIMIC-IV cohort characteristics, early interventions, and
+outcomes</h3>
+<table style="width:100%;">
 <colgroup>
-<col style="width: 13%" />
-<col style="width: 17%" />
-<col style="width: 17%" />
-<col style="width: 17%" />
-<col style="width: 17%" />
-<col style="width: 17%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
 </colgroup>
 <thead>
 <tr>
@@ -662,7 +874,7 @@ Table 7. Baseline characteristics of the MIMIC-IV derivation cohort</h3>
 <th style="text-align: center;">P1 (n=694)</th>
 <th style="text-align: center;">P2 (n=384)</th>
 <th style="text-align: center;">P3 (n=108)</th>
-<th style="text-align: center;">Unadjusted p-value</th>
+<th style="text-align: center;">Global P value</th>
 </tr>
 </thead>
 <tbody>
@@ -858,7 +1070,7 @@ h)</strong></td>
 <td style="text-align: center;">0 (0%)</td>
 <td style="text-align: center;">&lt;10</td>
 <td style="text-align: center;">&lt;10</td>
-<td style="text-align: center;">&lt;0.001</td>
+<td style="text-align: center;">Not reported</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Outcomes</strong></td>
@@ -893,12 +1105,12 @@ h)</strong></td>
 <td style="text-align: center;">&lt;0.001</td>
 </tr>
 <tr>
-<td style="text-align: left;">RBC transfusion (0–48 h), n (%)</td>
+<td style="text-align: left;">RBC transfusion (0-48 h), n (%)</td>
 <td style="text-align: center;">24 (2.02%)</td>
 <td style="text-align: center;">&lt;10</td>
 <td style="text-align: center;">13 (3.39%)</td>
 <td style="text-align: center;">&lt;10</td>
-<td style="text-align: center;">&lt;0.001</td>
+<td style="text-align: center;">Not reported</td>
 </tr>
 <tr>
 <td style="text-align: left;">ICU LOS, median [IQR], days</td>
@@ -920,26 +1132,31 @@ h)</strong></td>
 </table>
 <p>Values are median [IQR] or n (%). Continuous variables were compared
 with the Kruskal-Wallis test. Categorical variables were compared with
-the chi-square test. P-values are two-sided, global, unadjusted for
-multiplicity, and displayed once per variable. Sparse admission and
-NSAH-evidence categories were combined. Phenotype-specific aneurysm
-cells were not shown because publishing the overall and remaining cells
-would permit recovery of a count below 10. CRRT, continuous renal
-replacement therapy; EVD, external ventricular drain; ICP, intracranial
-pressure; ICU, intensive care unit; IQR, interquartile range; LOS,
-length of stay; NSAH, non-traumatic subarachnoid hemorrhage; RBC, red
-blood cell.</p>
+the chi-square test when expected cell counts were adequate. P values
+are two-sided, global, not adjusted for multiplicity, and displayed once
+per variable. P values for CRRT and RBC transfusion are not reported
+because of sparse expected cell counts; no exact or Monte Carlo
+replacement test was performed. Sparse admission and NSAH-evidence
+categories were combined. Phenotype-specific aneurysm cells were not
+shown because publishing the overall and remaining cells would permit
+recovery of a count below 10. This is a descriptive cohort table
+spanning demographics, etiology, same-window interventions, and
+outcomes; it is not a pretreatment baseline table. CRRT, continuous
+renal replacement therapy; EVD, external ventricular drain; ICP,
+intracranial pressure; ICU, intensive care unit; IQR, interquartile
+range; LOS, length of stay; NSAH, non-traumatic subarachnoid hemorrhage;
+RBC, red blood cell.</p>
 <h3
-id="esm-table-8.-early-physiological-profiles-of-identified-phenotypes">ESM
-Table 8. Early physiological profiles of identified phenotypes</h3>
-<table>
+id="table-s9.-early-physiological-profiles-of-identified-phenotypes">Table
+S9. Early physiological profiles of identified phenotypes</h3>
+<table style="width:100%;">
 <colgroup>
-<col style="width: 13%" />
-<col style="width: 17%" />
-<col style="width: 17%" />
-<col style="width: 17%" />
-<col style="width: 17%" />
-<col style="width: 17%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
 </colgroup>
 <thead>
 <tr>
@@ -948,7 +1165,7 @@ Table 8. Early physiological profiles of identified phenotypes</h3>
 <th style="text-align: center;">P1 (n=694)</th>
 <th style="text-align: center;">P2 (n=384)</th>
 <th style="text-align: center;">P3 (n=108)</th>
-<th style="text-align: center;">Unadjusted p-value</th>
+<th style="text-align: center;">Global P value</th>
 </tr>
 </thead>
 <tbody>
@@ -1018,21 +1235,24 @@ Table 8. Early physiological profiles of identified phenotypes</h3>
 </tr>
 </tbody>
 </table>
-<p>Values are median [IQR]. P-values are two-sided Kruskal-Wallis tests,
-are global across the three phenotypes, and were not adjusted for
-multiplicity. GCS, Glasgow Coma Scale; INR, international normalized
-ratio; IQR, interquartile range; MAP, mean arterial pressure; SpO2,
-peripheral oxygen saturation.</p>
+<p>Values are available-case medians [IQR] before imputation. P values
+are two-sided Kruskal-Wallis tests, are global across the three
+phenotypes, and were not adjusted for multiplicity. Because these eight
+variables constructed the clusters, the displayed group differences are
+construct-induced descriptions of the fitted solution and are not
+independent validation. GCS, Glasgow Coma Scale; INR, international
+normalized ratio; IQR, interquartile range; MAP, mean arterial pressure;
+SpO2, peripheral oxygen saturation.</p>
 <h3
-id="esm-table-9.-implemented-exploratory-logistic-regression-for-in-hospital-mortality">ESM
-Table 9. Implemented exploratory logistic regression for in-hospital
+id="table-s10.-implemented-exploratory-logistic-regression-for-in-hospital-mortality">Table
+S10. Implemented exploratory logistic regression for in-hospital
 mortality</h3>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Variable</th>
 <th style="text-align: center;">aOR (95% CI)</th>
-<th style="text-align: center;">Unadjusted p-value</th>
+<th style="text-align: center;">Wald P value</th>
 </tr>
 </thead>
 <tbody>
@@ -1107,8 +1327,9 @@ not presented as an inferential result: it included same-window
 treatment variables, NSAH evidence level, and an aneurysm-securing
 indicator that exactly duplicated evidence level 3, leaving those
 etiology coefficients non-estimable.</p>
-<h3 id="esm-note-1.-time-to-event-analysis-boundary">ESM Note 1.
-Time-to-event analysis boundary</h3>
+<h3
+id="supplementary-note-1.-time-to-event-analysis-boundary">Supplementary
+Note 1. Time-to-event analysis boundary</h3>
 <p>Cox estimates are not reported because phenotype assignment uses
 measurements collected during 0-48 h while deaths can occur during that
 same interval. Starting follow-up at ICU admission would therefore use
@@ -1119,12 +1340,12 @@ with in-hospital mortality. A future survival analysis would require a
 fixed landmark after phenotype ascertainment and an explicitly defined
 competing-risk estimand.</p>
 <h3
-id="esm-table-10.-exploratory-eicu-frozen-transport-cohort-characteristics-and-outcomes">ESM
-Table 10. Exploratory eICU frozen-transport cohort characteristics and
+id="table-s11.-exploratory-eicu-frozen-assignment-cohort-characteristics-and-outcomes">Table
+S11. Exploratory eICU frozen-assignment cohort characteristics and
 outcomes</h3>
 <table>
 <colgroup>
-<col style="width: 16%" />
+<col style="width: 20%" />
 <col style="width: 20%" />
 <col style="width: 20%" />
 <col style="width: 20%" />
@@ -1148,11 +1369,12 @@ outcomes</h3>
 <td style="text-align: center;">60.5 [51.3–71.8]</td>
 </tr>
 <tr>
-<td style="text-align: left;">Hemoglobin min, g/dL</td>
-<td style="text-align: center;">11.4 [10.2–12.6]</td>
-<td style="text-align: center;">11.9 [10.9–13.1]</td>
-<td style="text-align: center;">10.7 [9.4–11.7]</td>
-<td style="text-align: center;">9.5 [7.9–11.3]</td>
+<td style="text-align: left;">Hemoglobin min, median [IQR], g/dL
+(available n)</td>
+<td style="text-align: center;">11.4 [10.2–12.6] (828)</td>
+<td style="text-align: center;">11.9 [10.9–13.1] (527)</td>
+<td style="text-align: center;">10.7 [9.4–11.7] (220)</td>
+<td style="text-align: center;">9.5 [7.9–11.3] (81)</td>
 </tr>
 <tr>
 <td style="text-align: left;">GCS motor min</td>
@@ -1204,68 +1426,89 @@ outcomes</h3>
 <td style="text-align: center;">146.0 [96.0–202.0]</td>
 </tr>
 <tr>
-<td style="text-align: left;">APACHE score, median [IQR]</td>
-<td style="text-align: center;">42.0 [30.0–60.0]</td>
-<td style="text-align: center;">36.0 [27.0–47.0]</td>
-<td style="text-align: center;">57.0 [39.0–87.0]</td>
-<td style="text-align: center;">79.0 [57.0–94.0]</td>
+<td style="text-align: left;">Acute physiology score, median [IQR]
+(available n)</td>
+<td style="text-align: center;">33.0 [23.0–50.5] (763)</td>
+<td style="text-align: center;">27.0 [21.0–36.0] (495)</td>
+<td style="text-align: center;">49.0 [32.0–77.0] (197)</td>
+<td style="text-align: center;">67.0 [46.0–87.0] (71)</td>
 </tr>
 <tr>
-<td style="text-align: left;">APS score, median [IQR]</td>
-<td style="text-align: center;">33.0 [23.0–50.5]</td>
-<td style="text-align: center;">27.0 [21.0–36.0]</td>
-<td style="text-align: center;">49.0 [32.0–77.0]</td>
-<td style="text-align: center;">67.0 [46.0–87.0]</td>
+<td style="text-align: left;">APACHE IVa score, median [IQR] (available
+n)</td>
+<td style="text-align: center;">42.0 [30.0–60.0] (763)</td>
+<td style="text-align: center;">36.0 [27.0–47.0] (495)</td>
+<td style="text-align: center;">57.0 [39.0–87.0] (197)</td>
+<td style="text-align: center;">79.0 [57.0–94.0] (71)</td>
 </tr>
 <tr>
-<td style="text-align: left;">Predicted hospital mortality, median
-[IQR]</td>
-<td style="text-align: center;">0.093 [0.047–0.266]</td>
-<td style="text-align: center;">0.069 [0.042–0.132]</td>
-<td style="text-align: center;">0.243 [0.092–0.555]</td>
-<td style="text-align: center;">0.426 [0.181–0.643]</td>
+<td style="text-align: left;">APACHE IVa predicted ICU mortality, %,
+median [IQR] (available n)</td>
+<td style="text-align: center;">4.60 [2.14–16.00] (763)</td>
+<td style="text-align: center;">3.29 [1.70–6.28] (495)</td>
+<td style="text-align: center;">14.43 [4.01–45.73] (197)</td>
+<td style="text-align: center;">21.83 [8.76–49.00] (71)</td>
 </tr>
 <tr>
-<td style="text-align: left;">Early anemia (0–48 h), n (%)</td>
-<td style="text-align: center;">183 (21.7%)</td>
-<td style="text-align: center;">60 (11.4%)</td>
-<td style="text-align: center;">76 (34.5%)</td>
-<td style="text-align: center;">47 (58.0%)</td>
+<td style="text-align: left;">APACHE IVa predicted hospital mortality,
+%, median [IQR] (available n)</td>
+<td style="text-align: center;">8.68 [4.40–24.80] (763)</td>
+<td style="text-align: center;">6.37 [3.75–11.96] (495)</td>
+<td style="text-align: center;">23.15 [8.39–52.76] (197)</td>
+<td style="text-align: center;">40.11 [15.93–58.73] (71)</td>
 </tr>
 <tr>
-<td style="text-align: left;">RBC transfusion (0–48 h), n (%)</td>
-<td style="text-align: center;">24 (2.8%)</td>
-<td style="text-align: center;">&lt;10</td>
-<td style="text-align: center;">13 (5.9%)</td>
-<td style="text-align: center;">&lt;10</td>
+<td style="text-align: left;">Early anemia (0-48 h), n/N (%)</td>
+<td style="text-align: center;">183/828 (22.1%)</td>
+<td style="text-align: center;">59/527 (11.2%)</td>
+<td style="text-align: center;">77/220 (35.0%)</td>
+<td style="text-align: center;">47/81 (58.0%)</td>
 </tr>
 <tr>
-<td style="text-align: left;">Hospital mortality, n (%)</td>
-<td style="text-align: center;">121 (14.35%)</td>
-<td style="text-align: center;">29 (5.38%)</td>
-<td style="text-align: center;">57 (25.68%)</td>
-<td style="text-align: center;">35 (42.68%)</td>
+<td style="text-align: left;">RBC transfusion (0-48 h), n/N (%)</td>
+<td style="text-align: center;">24/843 (2.8%)</td>
+<td style="text-align: center;">&lt;10/539 (rate suppressed)</td>
+<td style="text-align: center;">13/222 (5.9%)</td>
+<td style="text-align: center;">&lt;10/82 (rate suppressed)</td>
 </tr>
 <tr>
-<td style="text-align: left;">ICU mortality, n (%)</td>
-<td style="text-align: center;">75 (8.90%)</td>
-<td style="text-align: center;">15 (2.78%)</td>
-<td style="text-align: center;">36 (16.22%)</td>
-<td style="text-align: center;">24 (29.27%)</td>
+<td style="text-align: left;">Hospital mortality, n/N (%)</td>
+<td style="text-align: center;">121/843 (14.35%)</td>
+<td style="text-align: center;">29/539 (5.38%)</td>
+<td style="text-align: center;">57/222 (25.68%)</td>
+<td style="text-align: center;">35/82 (42.68%)</td>
+</tr>
+<tr>
+<td style="text-align: left;">ICU mortality, n/N (%)</td>
+<td style="text-align: center;">75/843 (8.90%)</td>
+<td style="text-align: center;">15/539 (2.78%)</td>
+<td style="text-align: center;">36/222 (16.22%)</td>
+<td style="text-align: center;">24/82 (29.27%)</td>
 </tr>
 </tbody>
 </table>
-<p>Continuous values are median [IQR] and categorical values are n (%).
-Summaries use available observations before frozen MIMIC-derived median
-imputation: INR was available for 453 patients, and APACHE, APS, and
-predicted mortality were available for 763 patients. Phenotype-specific
-red blood cell transfusion cells below 10 are suppressed. APACHE, Acute
-Physiology and Chronic Health Evaluation; APS, Acute Physiology Score;
-GCS, Glasgow Coma Scale; ICU, intensive care unit; INR, international
-normalized ratio; IQR, interquartile range; MAP, mean arterial pressure;
-RBC, red blood cell; SpO2, peripheral oxygen saturation.</p>
-<h3 id="esm-table-10a.-eicu-hospital-level-robustness">ESM Table 10A.
-eICU hospital-level robustness</h3>
+<p>Continuous values are available-case medians [IQR] before frozen
+MIMIC-derived median imputation. Early-anemia percentages use patients
+with an observed hemoglobin value as the denominator; 15/843 patients
+had no observed hemoglobin and were not classified for this descriptive
+anemia outcome. INR was available for 453 patients. Phenotype-specific
+RBC event counts below 10 and their rates are suppressed. APACHE-related
+rows use one APACHE IVa result per stay, selected upstream by the latest
+<code>apachepatientresultsid</code> after restricting
+<code>apacheversion = 'IVa'</code>; 763/843 assigned stays had all four
+displayed outputs. APACHE IVa score increased across P1–P3 (Spearman
+rho=0.476), as did acute physiology score (rho=0.504), predicted ICU
+mortality (rho=0.436), and predicted hospital mortality (rho=0.440); all
+Spearman and Kruskal-Wallis P values were &lt;0.001. These are
+convergent severity characterizations within the eICU assignment cohort,
+not independent evidence that phenotype boundaries replicated.
+Historical mixed-IV/IVa summaries are superseded. APACHE, Acute
+Physiology and Chronic Health Evaluation; GCS, Glasgow Coma Scale; ICU,
+intensive care unit; INR, international normalized ratio; IQR,
+interquartile range; MAP, mean arterial pressure; RBC, red blood cell;
+SpO2, peripheral oxygen saturation.</p>
+<h3 id="table-s12.-eicu-hospital-level-robustness">Table S12. eICU
+hospital-level robustness</h3>
 <table>
 <thead>
 <tr>
@@ -1279,12 +1522,12 @@ interval</th>
 <tr>
 <td style="text-align: left;">P1 hospital mortality</td>
 <td style="text-align: right;">5.38%</td>
-<td style="text-align: center;">3.68%-7.39%</td>
+<td style="text-align: center;">3.68%-7.41%</td>
 </tr>
 <tr>
 <td style="text-align: left;">P2 hospital mortality</td>
 <td style="text-align: right;">25.68%</td>
-<td style="text-align: center;">20.75%-31.43%</td>
+<td style="text-align: center;">20.66%-31.54%</td>
 </tr>
 <tr>
 <td style="text-align: left;">P3 hospital mortality</td>
@@ -1294,12 +1537,12 @@ interval</th>
 <tr>
 <td style="text-align: left;">P2-P1 risk difference</td>
 <td style="text-align: right;">20.30 percentage points</td>
-<td style="text-align: center;">15.06-25.83</td>
+<td style="text-align: center;">14.93-25.91</td>
 </tr>
 <tr>
 <td style="text-align: left;">P3-P1 risk difference</td>
 <td style="text-align: right;">37.30 percentage points</td>
-<td style="text-align: center;">26.99-47.37</td>
+<td style="text-align: center;">26.99-47.39</td>
 </tr>
 </tbody>
 </table>
@@ -1309,159 +1552,281 @@ replacement and all stays in sampled hospitals retained
 P1&lt;P2&lt;P3 mortality order was retained after every hospital
 omission (66/66); P2-P1 ranged from 19.15 to 21.53 percentage points and
 P3-P1 from 35.13 to 39.42. Only aggregate results were retained.</p>
-<h3 id="esm-table-11.-sensitivity-analysis-summary">ESM Table 11.
-Sensitivity analysis summary</h3>
+<h3
+id="table-s13.-complete-sensitivity-and-structural-replication-summary">Table
+S13. Complete sensitivity and structural-replication summary</h3>
 <table>
 <colgroup>
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 18%" />
-<col style="width: 18%" />
-<col style="width: 18%" />
-<col style="width: 14%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
 </colgroup>
 <thead>
 <tr>
 <th style="text-align: left;">Analysis</th>
 <th style="text-align: right;">N</th>
-<th style="text-align: center;">P1 mortality</th>
-<th style="text-align: center;">P2 mortality</th>
-<th style="text-align: center;">P3/P4 mortality</th>
-<th style="text-align: right;">Minimum subgroup N</th>
+<th style="text-align: left;">Hospital deaths/group n (%)</th>
+<th style="text-align: center;">ARI versus working primary
+partition</th>
+<th style="text-align: left;">Status or limitation</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">MIMIC primary log-PCA</td>
+<td style="text-align: left;">MIMIC primary log-PCA K=3</td>
 <td style="text-align: right;">1,186</td>
-<td style="text-align: center;">6.34%</td>
-<td style="text-align: center;">32.55%</td>
-<td style="text-align: center;">61.11% (P3)</td>
-<td style="text-align: right;">108</td>
+<td style="text-align: left;">P1 44/694 (6.34%); P2 125/384 (32.55%); P3
+66/108 (61.11%)</td>
+<td style="text-align: center;">Reference</td>
+<td style="text-align: left;">Working exploratory resolution</td>
 </tr>
 <tr>
-<td style="text-align: left;">eICU frozen transport</td>
-<td style="text-align: right;">843</td>
-<td style="text-align: center;">5.38%</td>
-<td style="text-align: center;">25.68%</td>
-<td style="text-align: center;">42.68% (P3)</td>
-<td style="text-align: right;">82</td>
+<td style="text-align: left;">MIMIC raw standardized 8-variable
+K-means</td>
+<td style="text-align: right;">1,186</td>
+<td style="text-align: left;">P1 49/742 (6.60%); P2 147/385 (38.18%); P3
+39/59 (66.10%)</td>
+<td style="text-align: center;">0.7407, full cohort</td>
+<td style="text-align: left;">Sensitivity pipeline without log-PCA</td>
 </tr>
 <tr>
-<td style="text-align: left;">MIMIC complete case</td>
+<td style="text-align: left;">MIMIC hierarchical clustering
+comparison</td>
+<td style="text-align: right;">1,186</td>
+<td style="text-align: left;">Not separately summarized</td>
+<td style="text-align: center;">0.6847, full cohort</td>
+<td style="text-align: left;">Agreement of primary log-PCA K-means with
+agglomerative clustering; outcome summaries were not retained
+separately</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC add-total-GCS alternative</td>
+<td style="text-align: right;">1,186</td>
+<td style="text-align: left;">P1 42/700 (6.00%); P2 154/426 (36.15%); P3
+39/60 (65.00%)</td>
+<td style="text-align: center;">0.6139, full cohort</td>
+<td style="text-align: left;">Added total GCS to motor GCS and the other
+seven variables</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC total-GCS-only alternative</td>
+<td style="text-align: right;">1,186</td>
+<td style="text-align: left;">P1 67/661 (10.14%); P2 126/459 (27.45%);
+P3 42/66 (63.64%)</td>
+<td style="text-align: center;">0.3813, full cohort</td>
+<td style="text-align: left;">Replaced motor GCS with total GCS</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC GCS-grade alternative</td>
+<td style="text-align: right;">1,186</td>
+<td style="text-align: left;">P1 80/718 (11.14%); P2 80/338 (23.67%); P3
+75/130 (57.69%)</td>
+<td style="text-align: center;">0.2631, full cohort</td>
+<td style="text-align: left;">Replaced motor GCS with the derived GCS
+grade</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC log-PCA complete case</td>
 <td style="text-align: right;">1,120</td>
-<td style="text-align: center;">6.53%</td>
-<td style="text-align: center;">38.58%</td>
-<td style="text-align: center;">65.07% (P3)</td>
-<td style="text-align: right;">63</td>
+<td style="text-align: left;">P1 43/658 (6.53%); P2 118/351 (33.62%); P3
+67/111 (60.36%)</td>
+<td style="text-align: center;">0.9415, subset</td>
+<td style="text-align: left;">Primary transform family refitted without
+median imputation</td>
 </tr>
 <tr>
-<td style="text-align: left;">MIMIC strict aneurysm</td>
+<td style="text-align: left;">MIMIC raw standardized complete case</td>
+<td style="text-align: right;">1,120</td>
+<td style="text-align: left;">P1 45/689 (6.53%); P2 142/368 (38.59%); P3
+41/63 (65.08%)</td>
+<td style="text-align: center;">0.7492, subset</td>
+<td style="text-align: left;">Raw-space sensitivity without median
+imputation</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC higher-specificity
+etiologic-evidence subgroup</td>
 <td style="text-align: right;">763</td>
-<td style="text-align: center;">5.73%</td>
-<td style="text-align: center;">30.82%</td>
-<td style="text-align: center;">50.00% (P3)</td>
-<td style="text-align: right;">48</td>
+<td style="text-align: left;">P1 25/436 (5.73%); P2 86/279 (30.82%); P3
+25/48 (52.08%)</td>
+<td style="text-align: center;">0.8235, subset</td>
+<td style="text-align: left;">Etiologic-evidence sensitivity; includes
+nonspecific ICD-9 <code>430</code> and is not a validated aSAH
+phenotype</td>
 </tr>
 <tr>
-<td style="text-align: left;">MIMIC ICU LOS ≥48 h</td>
+<td style="text-align: left;">MIMIC ICU LOS at least 48 h</td>
 <td style="text-align: right;">1,005</td>
-<td style="text-align: center;">5.96%</td>
-<td style="text-align: center;">29.23%</td>
-<td style="text-align: center;">58.06% (P3)</td>
-<td style="text-align: right;">93</td>
+<td style="text-align: left;">P1 35/587 (5.96%); P2 95/325 (29.23%); P3
+54/93 (58.06%)</td>
+<td style="text-align: center;">0.8604, subset</td>
+<td style="text-align: left;">Full preprocessing and clustering pipeline
+refitted in the subset</td>
 </tr>
 <tr>
-<td style="text-align: left;">MIMIC no RBC 0–48 h</td>
+<td style="text-align: left;">MIMIC no RBC 0-48 h</td>
 <td style="text-align: right;">1,162</td>
-<td style="text-align: center;">6.22%</td>
-<td style="text-align: center;">31.28%</td>
-<td style="text-align: center;">61.95% (P3)</td>
-<td style="text-align: right;">113</td>
+<td style="text-align: left;">P1 42/675 (6.22%); P2 117/374 (31.28%); P3
+70/113 (61.95%)</td>
+<td style="text-align: center;">0.9268, subset</td>
+<td style="text-align: left;">Full preprocessing and clustering pipeline
+refitted in the subset</td>
 </tr>
 <tr>
 <td style="text-align: left;">MIMIC include massive transfusion</td>
 <td style="text-align: right;">1,186</td>
-<td style="text-align: center;">6.34%</td>
-<td style="text-align: center;">32.55%</td>
-<td style="text-align: center;">61.11% (P3)</td>
-<td style="text-align: right;">108</td>
+<td style="text-align: left;">P1 44/694 (6.34%); P2 125/384 (32.55%); P3
+66/108 (61.11%)</td>
+<td style="text-align: center;">1.0000, subset</td>
+<td style="text-align: left;">Added no otherwise eligible stays</td>
 </tr>
 <tr>
 <td style="text-align: left;">MIMIC Hb-free clustering</td>
 <td style="text-align: right;">1,186</td>
-<td style="text-align: center;">6.85%</td>
-<td style="text-align: center;">39.52%</td>
-<td style="text-align: center;">64.10% (P3)</td>
-<td style="text-align: right;">78</td>
+<td style="text-align: left;">P1 50/772 (6.48%); P2 136/337 (40.36%); P3
+49/77 (63.64%)</td>
+<td style="text-align: center;">0.6202, full cohort</td>
+<td style="text-align: left;">Post hoc; hemoglobin became a downstream
+descriptor only</td>
 </tr>
 <tr>
 <td style="text-align: left;">MIMIC INR-free clustering</td>
 <td style="text-align: right;">1,186</td>
-<td style="text-align: center;">6.00%</td>
-<td style="text-align: center;">35.32%</td>
-<td style="text-align: center;">66.67% (P3)</td>
-<td style="text-align: right;">84</td>
+<td style="text-align: left;">P1 43/712 (6.04%); P2 136/387 (35.14%); P3
+56/87 (64.37%)</td>
+<td style="text-align: center;">0.7229, full cohort</td>
+<td style="text-align: left;">INR became a downstream descriptor
+only</td>
 </tr>
 <tr>
-<td style="text-align: left;">MIMIC K=4 resolution</td>
+<td style="text-align: left;">MIMIC 0-24 h log-PCA</td>
 <td style="text-align: right;">1,186</td>
-<td style="text-align: center;">6.17% (P1)</td>
-<td style="text-align: center;">37.99% (P2)</td>
-<td style="text-align: center;">61.54% (P3) / 56.41% (P4)</td>
-<td style="text-align: right;">39</td>
+<td style="text-align: left;">P1 49/713 (6.87%); P2 124/355 (34.93%); P3
+62/118 (52.54%)</td>
+<td style="text-align: center;">0.6974, full cohort</td>
+<td style="text-align: left;">Same domains and transform family over
+[0,24) h</td>
 </tr>
 <tr>
-<td style="text-align: left;">eICU ICU LOS ≥48 h</td>
+<td style="text-align: left;">MIMIC K=4 exploratory resolution</td>
+<td style="text-align: right;">1,186</td>
+<td style="text-align: left;">P1 45/729 (6.17%); P2 144/379 (37.99%); P3
+24/39 (61.54%); P4 22/39 (56.41%)</td>
+<td style="text-align: center;">Not directly comparable across K</td>
+<td style="text-align: left;">Exploratory higher resolution; two 39-stay
+groups</td>
+</tr>
+<tr>
+<td style="text-align: left;">MIMIC GMM/LPA approximation</td>
+<td style="text-align: right;">1,186</td>
+<td style="text-align: left;">P1 40/690 (5.80%); P2 108/327 (33.03%); P3
+87/169 (51.48%)</td>
+<td style="text-align: center;">0.6958, full cohort</td>
+<td style="text-align: left;">K=3 full-covariance GMM entropy 0.724;
+best BIC favored K=4, so the upgrade rule was not met</td>
+</tr>
+<tr>
+<td style="text-align: left;">eICU primary frozen assignment</td>
+<td style="text-align: right;">843</td>
+<td style="text-align: left;">P1 29/539 (5.38%); P2 57/222 (25.68%); P3
+35/82 (42.68%)</td>
+<td style="text-align: center;">Not an ARI comparison</td>
+<td style="text-align: left;">Pure application of frozen MIMIC
+preprocessing and centroids; no eICU fitting</td>
+</tr>
+<tr>
+<td style="text-align: left;">eICU ICU LOS at least 48 h</td>
 <td style="text-align: right;">626</td>
-<td style="text-align: center;">6.9%</td>
-<td style="text-align: center;">24.2%</td>
-<td style="text-align: center;">33.9% (P3)</td>
-<td style="text-align: right;">62</td>
+<td style="text-align: left;">P1 26/378 (6.88%); P2 45/186 (24.19%); P3
+21/62 (33.87%)</td>
+<td style="text-align: center;">Not an ARI comparison</td>
+<td style="text-align: left;">Frozen transport restricted to ICU stays
+observed for at least 48 h</td>
 </tr>
 <tr>
-<td style="text-align: left;">eICU no RBC 0–48 h</td>
+<td style="text-align: left;">eICU no recorded RBC 0-48 h</td>
 <td style="text-align: right;">819</td>
-<td style="text-align: center;">5.4%</td>
-<td style="text-align: center;">25.8%</td>
-<td style="text-align: center;">39.7% (P3)</td>
-<td style="text-align: right;">73</td>
+<td style="text-align: left;">P1 29/537 (5.40%); P2 54/209 (25.84%); P3
+29/73 (39.73%)</td>
+<td style="text-align: center;">Not an ARI comparison</td>
+<td style="text-align: left;">Frozen transport excluding recorded 0-48 h
+RBC exposure</td>
 </tr>
 <tr>
 <td style="text-align: left;">eICU strict SAH</td>
 <td style="text-align: right;">605</td>
-<td style="text-align: center;">6.6%</td>
-<td style="text-align: center;">30.5%</td>
-<td style="text-align: center;">45.6% (P3)</td>
-<td style="text-align: right;">68</td>
+<td style="text-align: left;">P1 24/363 (6.61%); P2 53/174 (30.46%); P3
+31/68 (45.59%)</td>
+<td style="text-align: center;">Not an ARI comparison</td>
+<td style="text-align: left;">Requires diagnosis ICD/text evidence
+rather than admission-diagnosis text alone</td>
 </tr>
 <tr>
-<td style="text-align: left;">eICU INR-free transport</td>
+<td style="text-align: left;">eICU INR-free frozen assignment</td>
 <td style="text-align: right;">868</td>
-<td style="text-align: center;">4.6%</td>
-<td style="text-align: center;">24.4%</td>
-<td style="text-align: center;">38.7% (P3)</td>
-<td style="text-align: right;">124</td>
+<td style="text-align: left;">P1 25/539 (4.64%); P2 50/205 (24.39%); P3
+48/124 (38.71%)</td>
+<td style="text-align: center;">Not an ARI comparison</td>
+<td style="text-align: left;">Used the separate frozen MIMIC INR-free
+transform</td>
+</tr>
+<tr>
+<td style="text-align: left;">eICU low-missing frozen assignment</td>
+<td style="text-align: right;">819</td>
+<td style="text-align: left;">P1 28/520 (5.38%); P2 57/220 (25.91%); P3
+32/79 (40.51%)</td>
+<td style="text-align: center;">Not an ARI comparison</td>
+<td style="text-align: left;">Eight-feature frozen transport restricted
+to ≤1 missing feature</td>
+</tr>
+<tr>
+<td style="text-align: left;">eICU complete-case frozen assignment</td>
+<td style="text-align: right;">428</td>
+<td style="text-align: left;">P1 18/250 (7.20%); P2 40/120 (33.33%); P3
+25/58 (43.10%)</td>
+<td style="text-align: center;">Not an ARI comparison</td>
+<td style="text-align: left;">Eight-feature frozen transport restricted
+to complete cases</td>
+</tr>
+<tr>
+<td style="text-align: left;">eICU de novo K-means structural
+sensitivity</td>
+<td style="text-align: right;">843</td>
+<td style="text-align: left;">P1 26/455 (5.71%); P2 53/288 (18.40%); P3
+42/100 (42.00%)</td>
+<td style="text-align: center;">0.6053, full eICU cohort</td>
+<td style="text-align: left;">Moderate partition concordance with frozen
+assignments (NMI 0.5449; same ordered label 85.5%); not exact boundary
+replication and not a replacement for frozen transport</td>
 </tr>
 </tbody>
 </table>
+<p>ARI is the adjusted Rand index and is invariant to label
+permutations. “Full cohort” compares partitions across all 1,186 MIMIC
+stays; “subset” compares only overlapping eligible stays. The eICU de
+novo comparison was joined by <code>patientunitstayid</code> before
+ARI/NMI calculation; mortality was not used to select K, fit clusters,
+or order labels. LOS, length of stay; NMI, normalized mutual
+information; RBC, red blood cell.</p>
 <h3
-id="esm-table-11a.-sensitivity-of-the-adjusted-anemia-mortality-association-to-phenotype-specification">ESM
-Table 11A. Sensitivity of the adjusted anemia-mortality association to
+id="table-s14.-sensitivity-of-the-adjusted-anemia-mortality-association-to-phenotype-specification">Table
+S14. Sensitivity of the adjusted anemia-mortality association to
 phenotype specification</h3>
 <table>
 <colgroup>
-<col style="width: 22%" />
-<col style="width: 27%" />
-<col style="width: 27%" />
-<col style="width: 22%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
 </colgroup>
 <thead>
 <tr>
 <th style="text-align: left;">Phenotype specification used for
 adjustment</th>
 <th style="text-align: center;">Early-anemia aOR (95% CI)</th>
-<th style="text-align: center;">Unadjusted p-value</th>
+<th style="text-align: center;">Wald P value</th>
 <th style="text-align: left;">Interpretation</th>
 </tr>
 </thead>
@@ -1491,79 +1856,229 @@ post-outcome exploratory estimates used stay-level model covariance, and
 p-values were not adjusted for multiplicity. The differing estimates
 indicate sensitivity to phenotype specification and do not establish an
 independent prognostic or causal effect of anemia.</p>
-<h3 id="esm-table-12.-bootstrap-overall-partition-stability">ESM Table
-12. Bootstrap overall partition stability</h3>
-<table>
+<h3
+id="table-s15.-outcome-masked-structural-reassessment-across-candidate-k">Table
+S15. Outcome-masked structural reassessment across candidate K</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+</colgroup>
 <thead>
 <tr>
-<th style="text-align: left;">Metric</th>
-<th style="text-align: right;">Mean</th>
-<th style="text-align: right;">Standard deviation</th>
-<th style="text-align: right;">Minimum</th>
-<th style="text-align: right;">Maximum</th>
+<th style="text-align: right;">K</th>
+<th style="text-align: right;">Silhouette</th>
+<th style="text-align: right;">Smallest cluster, n (%)</th>
+<th style="text-align: right;">Bootstrap ARI, median</th>
+<th style="text-align: left;">Aligned cluster Jaccard medians</th>
+<th style="text-align: right;">Minimum ARI across 100 alternative
+seeds</th>
+<th style="text-align: center;">Structurally admissible under frozen
+rules</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Adjusted Rand Index (ARI)</td>
-<td style="text-align: right;">0.8554</td>
-<td style="text-align: right;">0.0695</td>
-<td style="text-align: right;">0.6015</td>
-<td style="text-align: right;">0.9692</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.446</td>
+<td style="text-align: right;">257 (21.7%)</td>
+<td style="text-align: right;">0.925</td>
+<td style="text-align: left;">0.979, 0.924</td>
+<td style="text-align: right;">0.989</td>
+<td style="text-align: center;">Yes</td>
 </tr>
 <tr>
-<td style="text-align: left;">Same ordered label rate</td>
-<td style="text-align: right;">94.93%</td>
-<td style="text-align: right;">2.54%</td>
-<td style="text-align: right;">85.67%</td>
-<td style="text-align: right;">98.74%</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.333</td>
+<td style="text-align: right;">108 (9.1%)</td>
+<td style="text-align: right;">0.866</td>
+<td style="text-align: left;">0.947, 0.870, 0.864</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: center;">Yes</td>
 </tr>
 <tr>
-<td style="text-align: left;">Minimum cluster size, N</td>
-<td style="text-align: right;">110.7</td>
-<td style="text-align: right;">16.3</td>
-<td style="text-align: right;">51.0</td>
-<td style="text-align: right;">147.0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.341</td>
+<td style="text-align: right;">57 (4.8%)</td>
+<td style="text-align: right;">0.826</td>
+<td style="text-align: left;">0.927, 0.817, 0.669, 0.791</td>
+<td style="text-align: right;">0.976</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.252</td>
+<td style="text-align: right;">44 (3.7%)</td>
+<td style="text-align: right;">0.482</td>
+<td style="text-align: left;">0.651, 0.127, 0.647, 0.595, 0.704</td>
+<td style="text-align: right;">0.994</td>
+<td style="text-align: center;">No</td>
 </tr>
 </tbody>
 </table>
-<p>Cluster-specific Jaccard values, assignment-uncertainty
-distributions, and a multiple-seed summary were not preserved in the
-public frozen result and are therefore not assessed for this release.
-The reported ARI supports overall partition stability only.</p>
+<p>The reassessment was frozen before execution and restricted its input
+to <code>subject_id</code> and the eight clustering features. Each K
+used 200 patient-grouped full-pipeline bootstrap resamples. Structural
+admissibility required a smallest reference cluster of at least 5%,
+median bootstrap ARI ≥0.70, and median aligned Jaccard ≥0.75 for every
+cluster. These were diagnostic rules, not an automatic selector. K=2 and
+K=3 both passed; K=2 had the higher silhouette and bootstrap ARI,
+whereas K=3 provided the working clinically interpretable resolution
+reported in the manuscript. Because the analysis team had accessed
+outcomes before this outcome-masked rerun, it does not restore
+prospective outcome blinding and is not an independent reassessment.</p>
+<h3
+id="table-s16.-detailed-stability-and-assignment-diagnostics-for-the-working-k3-resolution">Table
+S16. Detailed stability and assignment diagnostics for the working K=3
+resolution</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: right;">Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Bootstrap ARI, mean</td>
+<td style="text-align: right;">0.856</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bootstrap ARI, median (Q1–Q3)</td>
+<td style="text-align: right;">0.866 (0.813–0.907)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Out-of-bootstrap ARI, mean</td>
+<td style="text-align: right;">0.858</td>
+</tr>
+<tr>
+<td style="text-align: left;">Aligned label agreement, mean</td>
+<td style="text-align: right;">94.94%</td>
+</tr>
+<tr>
+<td style="text-align: left;">P1 aligned Jaccard, median (Q1–Q3)</td>
+<td style="text-align: right;">0.947 (0.924–0.965)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P2 aligned Jaccard, median (Q1–Q3)</td>
+<td style="text-align: right;">0.870 (0.819–0.907)</td>
+</tr>
+<tr>
+<td style="text-align: left;">P3 aligned Jaccard, median (Q1–Q3)</td>
+<td style="text-align: right;">0.864 (0.804–0.904)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Minimum cluster size across bootstrap
+resamples</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td style="text-align: left;">ARI across 100 alternative seeds, mean
+(minimum)</td>
+<td style="text-align: right;">1.000 (1.000)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Nearest-versus-second-centroid distance
+margin, median (Q1–Q3)</td>
+<td style="text-align: right;">1.188 (0.653–1.687)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Assignment margin &lt;0.25</td>
+<td style="text-align: right;">9.36%</td>
+</tr>
+</tbody>
+</table>
+<p>ARI denotes adjusted Rand Index. Cluster labels in bootstrap samples
+were aligned to the reference solution by maximum overlap before
+cluster-specific Jaccard calculation. Assignment margins are distances
+in the three-component PCA space and are descriptive rather than
+calibrated probabilities.</p>
 <h2 id="esm-4.-supplementary-figures">ESM 4. Supplementary Figures</h2>
-<p>Diagnostic and sensitivity illustrations are cited in sequence as ESM
-Figs 1-5.</p>
-<p><img src="figures/fig_s1_k_selection.png"
-alt="K-selection metrics" /> <strong>ESM Fig. 1</strong> Cluster-quality
-metrics across K=2 to K=5 for raw standardized and primary log-PCA
-pipelines. The vertical marker identifies the selected K=3 solution. K=3
-was retained by balancing silhouette, minimum phenotype size, stability,
-and clinical interpretability rather than by maximizing silhouette
-alone</p>
-<p><img src="figures/fig_s2_bootstrap.png"
-alt="Bootstrap ARI distribution" /> <strong>ESM Fig. 2</strong>
-Subject-grouped full-pipeline bootstrap stability across 200 resamples.
-Panel (a) shows the adjusted Rand Index against the primary K-means K=3
-partition; panel (b) shows the minimum phenotype size in each resample.
-ARI, adjusted Rand Index</p>
-<p><img src="figures/fig_s3_sensitivity_summary.png"
-alt="Sensitivity summaries" /> <strong>ESM Fig. 3</strong>
-Sensitivity-analysis assignment similarity between the primary log-PCA
-partition and prespecified or exploratory partitions. Bars show the
-adjusted Rand Index or subset adjusted Rand Index, as applicable. ARI,
-adjusted Rand Index; Hb, hemoglobin; INR, international normalized
+<p>Diagnostic and sensitivity illustrations are cited in sequence as
+Figs. S1-S5.</p>
+<figure>
+<img src="figures/fig_s1_k_selection.png" alt="K-selection metrics" />
+<figcaption aria-hidden="true">K-selection metrics</figcaption>
+</figure>
+<p><strong>Fig. S1</strong> Silhouette coefficients across K=2 to K=5 in
+N=1,186 MIMIC ICU stays for the raw standardized and primary
+log1p-plus-PCA pipelines; higher values indicate greater within-cluster
+cohesion relative to between-cluster separation. The vertical marker
+identifies the working K=3 resolution. The later frozen composite
+structural rules (minimum reference-cluster size, grouped-bootstrap ARI,
+and aligned Jaccard) were evaluated for the primary log1p-plus-PCA
+pipeline, not inferred from the raw-pipeline silhouette line. K=2 and
+K=3 passed those rules; K=3 was retained as a clinically interpretable
+working resolution, not because it uniquely optimized silhouette</p>
+<figure>
+<img src="figures/fig_s2_bootstrap.png"
+alt="Bootstrap ARI distribution" />
+<figcaption aria-hidden="true">Bootstrap ARI distribution</figcaption>
+</figure>
+<p><strong>Fig. S2</strong> Frozen aggregate stability diagnostics for
+the working K=3 solution in N=1,186 MIMIC ICU stays. The underlying
+analysis used 200 subject-grouped resamples; within each resample,
+imputation, transformation, scaling, PCA, and K-means were refitted.
+Panel (a) reports the bootstrap adjusted Rand index (ARI) median with
+interquartile range, bootstrap mean, and mean out-of-bootstrap ARI; the
+dotted line marks the prespecified 0.70 diagnostic threshold. Panel (b)
+reports phenotype-specific median Jaccard indices after maximum-overlap
+label alignment; the dotted line marks the prespecified 0.75 threshold.
+Higher values indicate greater assignment stability. Resample-level
+values were not retained in the public aggregate contract, so the figure
+does not display a distribution histogram</p>
+<figure>
+<img src="figures/fig_s3_sensitivity_summary.png"
+alt="Sensitivity summaries" />
+<figcaption aria-hidden="true">Sensitivity summaries</figcaption>
+</figure>
+<p><strong>Fig. S3</strong> Selected MIMIC sensitivity-analysis
+assignment similarities to the working primary log-PCA K=3 partition;
+the complete set, including unfavorable GCS, hierarchical, GMM/LPA, and
+eICU de novo results, is reported in Table S13. Bars for raw K-means
+(N=1,186), Hb-free (N=1,186), INR-free (N=1,186), and 0-24 h (N=1,186)
+show full-cohort ARI. Bars for complete case (N=1,120), no RBC
+(N=1,162), and ICU LOS at least 48 h (N=1,005) show subset ARI on
+overlapping stays after maximum-overlap label alignment for display; ARI
+itself is invariant to label permutation. Higher values indicate closer
+assignment agreement. Hb, hemoglobin; INR, international normalized
 ratio; LOS, length of stay; RBC, red blood cell</p>
-<p><img src="figures/fig_s4_k4_refinement.png"
-alt="K3 to K4 refinement crosstab" /> <strong>ESM Fig. 4</strong>
-ICU-stay counts cross-classified between the primary K=3 and
-high-resolution K=4 solutions. Cells with counts below 10 and additional
-cells required for complementary suppression are masked in both labels
-and color encoding; the figure therefore does not permit recovery of
-suppressed values</p>
-<p><img src="figures/fig_s5_pca_loadings.png" alt="PCA loadings" />
-<strong>ESM Fig. 5</strong> Loadings of the eight physiological
-variables on the first three principal components. Hb, hemoglobin; GCS,
+<figure>
+<img src="figures/fig_s4_k4_refinement.png"
+alt="K3 to K4 refinement crosstab" />
+<figcaption aria-hidden="true">K3 to K4 refinement crosstab</figcaption>
+</figure>
+<p><strong>Fig. S4</strong> Outcome-masked structural admissibility
+diagnostics for the exploratory K=4 solution in N=1,186 MIMIC ICU stays.
+Panel (a) shows the smallest K=4 group, 57/1,186 stays (4.8%); the
+dotted line marks the frozen 5% minimum-size rule. Panel (b) shows the
+four aligned cluster Jaccard medians (0.927, 0.817, 0.669, and 0.791);
+the dotted line marks the frozen 0.75 threshold, with higher values
+indicating greater membership stability. K=4 failed the minimum-size
+rule and one cluster-specific Jaccard rule. Because a final K=3-by-K=4
+cell matrix was not retained in the canonical public aggregate contract,
+the legacy cross-tabulation is not displayed</p>
+<figure>
+<img src="figures/fig_s5_pca_loadings.png" alt="PCA loadings" />
+<figcaption aria-hidden="true">PCA loadings</figcaption>
+</figure>
+<p><strong>Fig. S5</strong> Loadings of the eight standardized MIMIC
+physiological variables on the first three principal components
+(N=1,186); creatinine and INR were log1p transformed before
+standardization and PCA. Percentages in the row labels are
+component-specific explained-variance ratios (PC1 30.3%, PC2 13.8%, PC3
+12.4%; total 56.4%). PCA loading signs are arbitrary, so direction
+should be interpreted jointly within each component rather than as an
+intrinsic positive/negative clinical effect. Hb, hemoglobin; GCS,
 Glasgow Coma Scale; MAP, mean arterial pressure; SpO2, peripheral oxygen
 saturation; INR, international normalized ratio; PC, principal
 component</p>
@@ -1586,24 +2101,48 @@ component</p>
 <tr>
 <td style="text-align: left;">Cohort SQL execution</td>
 <td
-style="text-align: left;"><code>scripts/12_run_non_traumatic_sah_cohort_sql.py</code></td>
+style="text-align: left;"><code>scripts/10_run_non_traumatic_sah_cohort_sql.py</code></td>
 <td style="text-align: left;">Runs
 <code>10_create_non_traumatic_sah_cohort.sql</code> in BigQuery</td>
 </tr>
 <tr>
 <td style="text-align: left;">Phenotype analysis</td>
 <td
-style="text-align: left;"><code>scripts/13_run_non_traumatic_sah_analysis.py</code></td>
+style="text-align: left;"><code>scripts/11_run_non_traumatic_sah_analysis.py</code></td>
 <td style="text-align: left;">Executes
 <code>11_bigquery_notebook_non_traumatic_sah_analysis.py</code>
 locally</td>
+</tr>
+<tr>
+<td style="text-align: left;">eICU cohort extraction</td>
+<td
+style="text-align: left;"><code>14_create_eicu_external_validation_cohort.sql</code></td>
+<td style="text-align: left;">Builds the eICU cohort, version-specific
+APACHE IVa table, features, and eligibility flags</td>
+</tr>
+<tr>
+<td style="text-align: left;">eICU frozen transport</td>
+<td
+style="text-align: left;"><code>scripts/15_run_eicu_external_validation.py</code></td>
+<td style="text-align: left;">Applies the private frozen MIMIC
+transform, evaluates hospital robustness and APACHE IVa severity
+ordering, and runs de novo structural sensitivity</td>
+</tr>
+<tr>
+<td style="text-align: left;">Outcome-masked K robustness</td>
+<td
+style="text-align: left;"><code>scripts/17_run_outcome_masked_k_robustness.py</code></td>
+<td style="text-align: left;">Compares K=2–5 using only
+<code>subject_id</code> and the eight clustering features; emits
+aggregate diagnostics only</td>
 </tr>
 <tr>
 <td style="text-align: left;">Figure generation</td>
 <td
 style="text-align: left;"><code>scripts/generate_manuscript_figures.py</code></td>
 <td style="text-align: left;">Regenerates 600 dpi PNG, vector PDF, and
-editable EPS versions of all main and supplementary figures</td>
+editable EPS versions of the submitted main and ESM figures; excluded
+development figures remain outside the ESM sequence</td>
 </tr>
 <tr>
 <td style="text-align: left;">PDF rendering</td>
@@ -1671,7 +2210,8 @@ standard deviation</td>
 </tr>
 <tr>
 <td style="text-align: left;">K-means K</td>
-<td style="text-align: left;">3</td>
+<td style="text-align: left;">3 as the working resolution; K=2 also
+structurally admissible</td>
 </tr>
 <tr>
 <td style="text-align: left;">K-means random state</td>
@@ -1686,6 +2226,11 @@ standard deviation</td>
 <td style="text-align: left;">200</td>
 </tr>
 <tr>
+<td style="text-align: left;">K-robustness seed repeats</td>
+<td style="text-align: left;">100 per K in addition to reference seed
+42</td>
+</tr>
+<tr>
 <td style="text-align: left;">External transport assessment</td>
 <td style="text-align: left;">Pure frozen evaluation from a versioned,
 privately hashed <code>DERIVED_SENSITIVE</code> transform bundle; no
@@ -1695,14 +2240,26 @@ eICU fitting, tuning, or recalibration</td>
 </table>
 <h3 id="bigquery-provenance">BigQuery provenance</h3>
 <p>The project-level BigQuery dataset for the current non-traumatic SAH
-study is <code>mimic-study-498508.non_traumatic_sah_study</code>; eICU
+study is <code>mimic-study-505103.non_traumatic_sah_study</code>; eICU
 outputs were written to
-<code>mimic-study-498508.eicu_sah_validation</code>. MIMIC-IV source
+<code>mimic-study-505103.eicu_sah_validation</code>. MIMIC-IV source
 tables were drawn from PhysioNet MIMIC-IV 3.1 datasets, and eICU
-validation used PhysioNet eICU-CRD 2.0 source tables. The authorized
-frozen-transport rerun completed on 2026-07-24. Because the project
-operates under BigQuery sandbox expiration constraints, these working
-tables are temporary; the public aggregate result contract, bundle hash,
-and job identifiers provide the persistent audit record.</p>
+evaluation used PhysioNet eICU-CRD 2.0 source tables. On 2026-08-10, the
+corrected cohort SQL passed a BigQuery dry run, the current APACHE table
+passed aggregate version/uniqueness QC, and the frozen-transport outputs
+were rerun. The deterministic private transform bundle used for that
+execution had SHA-256
+<code>2c66f0542876ddcced9f233c8c03c98d40f204b7993a2e6d766b63333e80d959</code>;
+the bundle remains <code>DERIVED_SENSITIVE</code> and is not published.
+The outcome-masked K reassessment read job
+<code>b0f4cecf-253f-4454-900f-dec92f8c5348</code> completed on
+2026-07-25 in the exact locked environment. Its aggregate BigQuery
+writes were rejected because billing was disabled and the dataset did
+not satisfy sandbox default-expiration requirements; the successful
+no-write run retained no patient-level local export, and its aggregate
+results are preserved in
+<code>reproducibility/k-robustness-results.yaml</code>. The public
+aggregate result contract, private-bundle hash, and job identifiers
+provide the persistent audit record.</p>
 </body>
 </html>

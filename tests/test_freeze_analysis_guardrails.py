@@ -22,7 +22,7 @@ def test_terminal_analysis_entrypoint_can_import_repository_helpers(tmp_path: Pa
     completed = subprocess.run(
         [
             sys.executable,
-            str(ROOT / "scripts/13_run_non_traumatic_sah_analysis.py"),
+            str(ROOT / "scripts/11_run_non_traumatic_sah_analysis.py"),
             "--analysis-file",
             str(analysis),
         ],
@@ -151,7 +151,7 @@ def test_prediction_increment_uses_subject_grouped_cross_validation() -> None:
 def test_cohort_sql_does_not_emit_patient_level_preview_rows() -> None:
     sql = (ROOT / "10_create_non_traumatic_sah_cohort.sql").read_text()
 
-    assert "SELECT *\nFROM `mimic-study-498508.non_traumatic_sah_study.aneurysm_procedure_flags`" not in sql
+    assert "SELECT *\nFROM `mimic-study-505103.non_traumatic_sah_study.aneurysm_procedure_flags`" not in sql
 
 
 def test_analysis_logs_bigquery_job_provenance_without_rows() -> None:
@@ -180,7 +180,6 @@ def test_freeze_qc_sql_covers_grain_repeats_and_time_contract() -> None:
 def test_result_figures_use_frozen_aggregate_tables_not_simulated_values() -> None:
     figures = (ROOT / "scripts/generate_manuscript_figures.py").read_text()
 
-    assert "phenotype_log_pca_kmeans_bootstrap_stability" in figures
     assert "phenotype_sensitivity_cohort_summary" in figures
     assert "eicu_external_outcome_summary_by_phenotype" in figures
     assert "phenotype_cluster_centers_zscore" in figures
@@ -188,7 +187,7 @@ def test_result_figures_use_frozen_aggregate_tables_not_simulated_values() -> No
     assert "phenotype_external_severity_validation" in figures
     assert "phenotype_prediction_metrics" in figures
     assert "phenotype_k_selection_metrics" in figures
-    assert "phenotype_k3_k4_refinement_crosstab" in figures
+    assert 'k_robustness_path = "reproducibility/k-robustness-results.yaml"' in figures
     assert "phenotype_log_pca_kmeans_loadings" in figures
     assert "phenotype_severity_score_adjusted_models" in figures
     bootstrap_start = figures.index("def fig_s2_bootstrap")
@@ -202,4 +201,3 @@ def test_public_figures_suppress_small_nonzero_cells() -> None:
     assert 'return "<10" if 0 < value < 10' in figures
     assert "_redact_small_transition_rows" in figures
     assert "_complementary_suppression_mask" in figures
-    assert "np.ma.masked_where" in figures

@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 
 
-DEFAULT_PROJECT_ID = "mimic-study-498508"
+DEFAULT_PROJECT_ID = "mimic-study-505103"
 DEFAULT_LOCATION = "US"
 DEFAULT_SQL_FILE = "10_create_non_traumatic_sah_cohort.sql"
 

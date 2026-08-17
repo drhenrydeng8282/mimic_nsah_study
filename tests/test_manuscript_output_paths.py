@@ -89,7 +89,7 @@ def test_reviewed_english_abstract_and_frozen_results_are_consistent() -> None:
         "K=2 to K=5",
         "0.856",
         "539 patients in P1, 222 in P2, and 82 in P3",
-        "-0.0017",
+        "0.605",
         "post hoc exploratory sensitivity analysis",
     ):
         assert expected in english
@@ -124,15 +124,15 @@ def test_reviewed_english_abstract_and_frozen_results_are_consistent() -> None:
     assert "—" not in english
     assert "–" not in english
 
-    assert "ESM Note 1. Time-to-event analysis boundary" in supplement
-    assert "ESM Table 10. Exploratory eICU frozen-transport" in supplement
-    assert "ESM Table 10. Cox" not in supplement
+    assert "Supplementary Note 1. Time-to-event analysis boundary" in supplement
+    assert "Table S11. Exploratory eICU frozen-assignment" in supplement
+    assert "Table S11. Cox" not in supplement
     assert "fig4_external_severity_validation" not in english
     assert "fig_s7_eicu_external_validation" not in supplement
     assert "**Fig. 1** Cohort selection and analysis design" in english
     assert "figures/fig1_cohort_flowchart.png" in english
     assert "figures/fig1_cohort_flowchart.png" not in supplement
-    assert "**ESM Fig. 6**" not in supplement
+    assert "**Fig. S6**" not in supplement
 
 
 def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> None:
@@ -151,7 +151,7 @@ def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> N
         "K=2 至 K=5",
         "0.856",
         "冻结分配将 539 例归入 P1，222 例归入 P2，82 例归入 P3",
-        "-0.0017",
+        "0.605",
         "1.54（1.06-2.22）",
         "事后、探索性敏感性分析",
         "**图 1** 队列筛选和分析设计",
@@ -197,7 +197,7 @@ def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> N
 def test_supplement_does_not_present_rank_deficient_process_model_as_inference() -> None:
     supplement = read_text("dist/electronic_supplementary_material.md")
 
-    assert "ESM Table 9. Implemented exploratory logistic regression" in supplement
+    assert "Table S10. Implemented exploratory logistic regression" in supplement
     assert "Model 2 aOR" not in supplement
     assert "0.000–inf" not in supplement
     assert "is not presented as an inferential result" in supplement
@@ -215,10 +215,22 @@ def test_icm_figure_captions_and_disclosure_language_are_complete() -> None:
     assert "**Fig. 1.**" not in english
     assert "**Fig. 2.**" not in english
     assert "**Fig. 3.**" not in english
-    assert "95% Wilson confidence intervals" in english
+    assert "black error bars show 95% Wilson confidence intervals" in english
     assert "Hb, hemoglobin" in english
     assert "GCS, Glasgow Coma Scale" in english
-    assert "Raw medians and interquartile ranges are reported in ESM Table 8" in english
+    assert "Raw medians and interquartile ranges are reported in Table S9" in english
+    assert (
+        "MIMIC hospital mortality (a), ICU mortality (c), early anemia (e), "
+        "and 0-48 h RBC transfusion (g)" in english
+    )
+    assert (
+        "exploratory eICU frozen-assignment hospital mortality (b), ICU mortality (d), "
+        "early anemia (f), and 0-48 h RBC transfusion (h)" in english
+    )
+    assert "Reportable proportions (a-f; g-h, P2 only)" in english
+    assert "Early-anemia denominators are patients with observed hemoglobin" in english
+    assert "Frozen assignment placed 539 patients in P1, 222 in P2, and 82 in P3 (Fig. 3)" in english
+    assert len(re.findall(r"\]\(figures/fig[1-3]_[^)]+\.png\)", english)) == 3
 
     assert "**图 1**" in chinese
     assert "**图 2**" in chinese
@@ -226,18 +238,24 @@ def test_icm_figure_captions_and_disclosure_language_are_complete() -> None:
     assert "**图 1.**" not in chinese
     assert "**图 2.**" not in chinese
     assert "**图 3.**" not in chinese
-    assert "95% Wilson 置信区间" in chinese
-    assert "原始中位数和四分位距见 ESM 表 8" in chinese
+    assert "黑色误差线表示 95% Wilson 置信区间" in chinese
+    assert "原始中位数和四分位距见表 S9" in chinese
+    assert "MIMIC 住院死亡率（a）、ICU 死亡率（c）、早期贫血（e）和 0-48 小时红细胞输注（g）" in chinese
+    assert "探索性 eICU 冻结分配住院死亡率（b）、ICU 死亡率（d）、早期贫血（f）和 0-48 小时红细胞输注（h）" in chinese
+    assert "可报告的比例（a-f；g-h 仅 P2）" in chinese
+    assert "早期贫血的分母为有实测血红蛋白的患者" in chinese
+    assert "冻结分配将 539 例归入 P1，222 例归入 P2，82 例归入 P3（图 3）" in chinese
+    assert len(re.findall(r"\]\(figures/fig[1-3]_[^)]+\.png\)", chinese)) == 3
 
-    assert "**ESM Fig. 1**" in supplement
-    assert "**ESM Fig. 5**" in supplement
-    assert "**ESM Fig. 6**" not in supplement
+    assert "**Fig. S1**" in supplement
+    assert "**Fig. S5**" in supplement
+    assert "**Fig. S6**" not in supplement
     assert "figures/fig1_cohort_flowchart.png" not in supplement
-    assert "**ESM Fig. 1.**" not in supplement
-    assert "assignment similarity" in supplement
+    assert "**Fig. S1.**" not in supplement
+    assert "assignment similarities" in supplement
     assert "standardized cluster centers for sensitivity partitions" not in supplement.lower()
-    assert "ICU-stay counts" in supplement
-    assert "complementary suppression" in supplement
+    assert "structural admissibility diagnostics" in supplement
+    assert "legacy cross-tabulation is not displayed" in supplement
     assert "not confirmatory external validation" in english
 
 
@@ -249,10 +267,10 @@ def test_esm_tables_define_statistics_references_and_safe_disclosure() -> None:
     assert "| Aneurysm diagnosis, n (%) | 87 (7.3%) | Not shown | Not shown | Not shown |" in supplement
     assert "| Aneurysm-securing procedure, n (%) | 234 (19.7%) | Not shown | Not shown | Not shown |" in supplement
     assert "Continuous variables were compared with the Kruskal-Wallis test" in supplement
-    assert "Categorical variables were compared with the chi-square test" in supplement
+    assert "Categorical variables were compared with the chi-square test when expected cell counts were adequate" in supplement
     assert "Reference categories were P1, female sex, elective or surgical admission" in supplement
-    assert "median [IQR]" in supplement.split("### ESM Table 10.", 1)[1].split(
-        "### ESM Table 10A.", 1
+    assert "median [IQR]" in supplement.split("### Table S11.", 1)[1].split(
+        "### Table S12.", 1
     )[0]
 
 

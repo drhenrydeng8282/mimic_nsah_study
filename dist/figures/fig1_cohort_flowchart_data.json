@@ -122,5 +122,22 @@
       "step": "11_complete_case_sensitivity",
       "unit_stays": "428"
     }
-  ]
+  ],
+  "figure_exclusions": {
+    "mimic": [
+      "Age <18 years: n=0",
+      "Traumatic SAH: n<10",
+      "Non-first ICU stay: n=257",
+      "ICU LOS <24 h: n=105",
+      ">2 missing core variables: n=26",
+      "Massive transfusion <24 h: n=0"
+    ],
+    "eicu": [
+      "Age <18 years: n=17",
+      "Traumatic SAH: n=1,549",
+      "Non-first ICU stay: n=161",
+      "ICU LOS <24 h: n=250",
+      ">2 missing core variables: n=60"
+    ]
+  }
 }

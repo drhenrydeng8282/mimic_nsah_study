@@ -20,11 +20,11 @@
   - `physionet-data.mimiciv_3_1_derived`
   - `physionet-data.mimiciv_note`
   - `physionet-data.mimiciv_ed`
-- 本研究使用的 BigQuery 项目名：`mimic-study-498508`。
+- 本研究使用的 BigQuery 项目名：`mimic-study-505103`。
 - 既往 aSAH 研究数据集名：`asah_study`。
 - 当前 non-traumatic SAH 主研究数据集名：`non_traumatic_sah_study`。
-- `mimic-study-498508.asah_study` 用于保留上次 aSAH cohort 构建过程中的中间结果表和最终分析表。
-- `mimic-study-498508.non_traumatic_sah_study` 用于当前 non-traumatic SAH cohort 中间结果、最终宽表和分析结果。
+- `mimic-study-505103.asah_study` 用于保留上次 aSAH cohort 构建过程中的中间结果表和最终分析表。
+- `mimic-study-505103.non_traumatic_sah_study` 用于当前 non-traumatic SAH cohort 中间结果、最终宽表和分析结果。
 - 当前研究队列：成年 non-traumatic SAH 重症患者，需有 ICU 住院记录；不要求动脉瘤诊断或动脉瘤处置证据。
 - 动脉瘤诊断和动脉瘤处置证据应保留为分层或敏感性分析变量。
 - 核心暴露/分层因素：早期贫血、红细胞输血、循环/呼吸/神经/肾功能等早期生理表型。
@@ -60,8 +60,8 @@
 - 所有基线协变量必须在索引时间点 `T0` 之前提取。
 - 时间戳逻辑是因果设计的一部分；不要随意移动暴露、协变量或结局窗口。如需调整，必须记录理由。
 - 对生命体征和实验室指标应用临床合理范围过滤。
-- 旧 aSAH 脚本默认使用 `mimic-study-498508.asah_study`。
-- 新 non-traumatic SAH 脚本默认使用 `mimic-study-498508.non_traumatic_sah_study`。
+- 旧 aSAH 脚本默认使用 `mimic-study-505103.asah_study`。
+- 新 non-traumatic SAH 脚本默认使用 `mimic-study-505103.non_traumatic_sah_study`。
 - 如果需要保留旧 `ash_study` 结果，先运行 `00_migrate_ash_study_to_asah_study.sql` 复制到 `asah_study`，确认无误前不要删除旧 dataset。
 - 不要将其他私人 BigQuery 项目 ID 硬编码到代码中，除非用户明确提供。
 

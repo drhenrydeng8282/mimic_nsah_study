@@ -1,13 +1,13 @@
 # Citation update and final audit report / 引文更新与最终审计报告
 
-**Status / 状态:** Static citation validation passed; actual citeproc rendering was not run. A multidisciplinary manuscript review was completed on 2026-07-16 and returned **REVISE**; the package is therefore **not frozen or submission-ready**. / 静态引文验证已通过，但未执行实际 citeproc 渲染；2026-07-16 完成多学科稿件审查，结论为 **REVISE**，因此本稿**未冻结，也未达到投稿就绪状态**。
+**Status / 状态:** Citation claims and identities were re-audited on 2026-08-04. A current 2026 aSAH guideline was added for the narrow contemporaneity claim, one mismatched platform citation was replaced by exact dataset-version records, and APACHE/SOFA wording was narrowed to the scope of the original sources. The package remains subject to the manuscript's other unresolved submission gates. / 2026-08-04 已重新审计引文论断与文献身份；为狭义“当代仍使用”主张补入 2026 年 aSAH 指南，将一处不匹配的平台论文替换为精确数据库版本记录，并将 APACHE/SOFA 表述收窄至原始文献可支持的范围。稿件仍须通过其他未解决的投稿门槛。
 
 ## Scope and target / 范围与目标
 
 - Target journal: **Intensive Care Medicine (ICM), Original Paper**. / 目标期刊：**Intensive Care Medicine（ICM），Original Paper**。
 - This was a targeted citation update and rapid evidence verification, **not a systematic review**. / 本工作是定向引文更新与快速证据核验，**不是系统综述**。
 - The verified citation-aware text was promoted to the canonical English and Chinese manuscripts; synchronized `_cited.md` copies are retained for traceability. / 经核验的引文版已提升为中英文规范稿；同步的 `_cited.md` 副本用于溯源。
-- Literature search date: 2026-07-15; audit rerun: 2026-07-16; evidence coverage ended 2026-07-15. PubMed/MEDLINE was the only bibliographic database searched. / 文献检索日期为 2026-07-15，审计复跑日期为 2026-07-16，证据覆盖截至 2026-07-15；书目检索仅使用 PubMed/MEDLINE。
+- Literature search date: 2026-07-15; audit rerun: 2026-07-16; focused current-guideline update: 2026-08-04. PubMed/MEDLINE was the only bibliographic database searched. / 文献检索日期为 2026-07-15，审计复跑日期为 2026-07-16，并于 2026-08-04 定向更新近期指南；书目检索仅使用 PubMed/MEDLINE。
 - Search limits were English, publication dates 1800-01-01 through 2026-07-15, and the first 20 relevance-ranked results per query, supplemented by legacy-reference and known-item checks. / 检索限于英文、发表日期 1800-01-01 至 2026-07-15、每条检索式相关性排序前 20 条，并辅以旧引文和已知文献核验。
 
 ## Search summary / 检索摘要
@@ -19,8 +19,9 @@
 | Q3 critical-care unsupervised phenotyping / 重症无监督表型 | 777 |
 | Q4 MIMIC-IV/eICU/PhysioNet database provenance / 数据库来源 | 4,236 |
 | Q5 SAH/ICU severity scales and reporting statements / SAH、ICU 严重度量表及报告规范 | 17,977 |
+| Q6 current English SAH practice guidelines, 2020-2026 / 2020-2026 年英文 SAH 近期指南 | 6 |
 
-The non-unique raw aggregate was 24,052. One hundred candidate slots (20/query) yielded 100 unique PMIDs; 13 legacy strings were checked separately. Twenty-two authoritative records were retained. These counts are not a PRISMA flow and do not establish exhaustive novelty. Exact queries, literal E-utilities parameters, ordered PMIDs, and screening decisions are in `literature_search_log.md`. / 五条检索式原始结果非去重合计 24,052 条；每条前 20 条共 100 个候选位点，对应 100 个唯一 PMID；另单独核验 13 条旧引文。最终保留 22 条权威记录。上述计数不是 PRISMA 流程，也不能证明创新性检索穷尽。完整检索式、E-utilities 参数、PMID 顺序及筛选决定见 `literature_search_log.md`。
+The non-unique raw aggregate for the original Q1-Q5 search was 24,052. One hundred candidate slots (20/query) yielded 100 unique PMIDs; 13 legacy strings were checked separately. The focused Q6 update returned 6 records and added one new authoritative guideline, bringing the evidence package to 23 retained records. These counts are not a PRISMA flow and do not establish exhaustive novelty. Exact queries, literal E-utilities parameters, ordered PMIDs, and screening decisions are in `literature_search_log.md`. / 原 Q1-Q5 检索的非去重合计为 24,052 条；每条前 20 条共 100 个候选位点，对应 100 个唯一 PMID；另单独核验 13 条旧引文。定向 Q6 更新返回 6 条记录并新增 1 篇权威指南，使证据包增至 23 条。上述计数不是 PRISMA 流程，也不能证明创新性检索穷尽。完整检索式、E-utilities 参数、PMID 顺序及筛选决定见 `literature_search_log.md`。
 
 ## Legacy references / 13 条旧引文处置
 
@@ -44,9 +45,9 @@ The non-unique raw aggregate was 24,052. One hundred candidate slots (20/query) 
 
 ## Eligible, cited, and intentionally uncited records / 合格、已引与有意未引记录
 
-- The evidence package contains 22 bibliography-eligible records and `references.bib` contains the same 22 stable keys. / 证据包含 22 条书目合格记录，`references.bib` 含相同的 22 个稳定键。
-- Both manuscripts use the same 18 unique keys in the same 18 citation clusters. All cited keys resolve in the bibliography, key map, evidence table, and verification table. / 中英文稿使用相同的 18 个唯一键及顺序一致的 18 个引文簇；所有已引键均可在书目、键映射、证据表和核验表中解析。
-- Four eligible records are intentionally uncited: / 4 条合格记录有意未引用：
+- The evidence package contains 23 bibliography-eligible records and `references.bib` contains the same 23 stable keys. / 证据包含 23 条书目合格记录，`references.bib` 含相同的 23 个稳定键。
+- Both manuscripts use the same 18 unique keys in the same 19 citation clusters. All cited keys resolve in the bibliography, key map, evidence table, and verification table. / 中英文稿使用相同的 18 个唯一键及顺序一致的 19 个引文簇；所有已引键均可在书目、键映射、证据表和核验表中解析。
+- Five eligible records are intentionally uncited: / 5 条合格记录有意未引用：
 
 | Record / 记录 | Reason / 理由 |
 |---|---|
@@ -54,10 +55,11 @@ The non-unique raw aggregate was 24,052. One hundred candidate slots (20/query) 
 | `naidech2007hemoglobin` (EV-004) | Separately verified related anemia study, but not an inferred repair for legacy 5; Rosenberg 2013 more directly supports the retained anemia wording. / 是独立核验的相关贫血研究，但不能推断为旧引文 5 的修复；Rosenberg 2013 更直接支持保留表述。 |
 | `naidech2010hemoglobingoal` (EV-006) | Earlier small randomized hemoglobin-goal study is not needed for the narrowly worded SAHARA-era statement. / 较早的小样本随机血红蛋白目标研究并非当前谨慎 SAHARA 表述所必需。 |
 | `zimmerman2006apacheiv` (EV-019) | APACHE IV background cannot establish the extracted eICU APACHE version or independent NSAH criterion validity; citing it would overstate CLM-016 support. / APACHE IV 背景不能证明 eICU 实际提取版本或独立 NSAH 效标效度，引用将夸大对 CLM-016 的支持。 |
+| `goldberger2000physionet` (EV-015) | The platform article verifies PhysioNet's historical infrastructure, but cannot establish the later exact MIMIC-IV 3.1 and eICU-CRD 2.0 releases; the manuscripts now cite the official version records for that claim. / 该平台论文可证明 PhysioNet 的历史基础设施，但不能证明此后发布的 MIMIC-IV 3.1 和 eICU-CRD 2.0 精确版本；稿件现以官方版本记录支持该主张。 |
 
 ## Claim provenance and bilingual synchronization / 主张溯源与中英同步
 
-- The claim audit contains 31 synchronized English/Chinese material-claim rows. External citations were assigned only to supported background, scale, database-provenance, reporting-guideline, and randomized-evidence claims. / 主张审计含 31 条中英同步的重要主张；外部引文仅用于有证据支持的背景、量表、数据库来源、报告规范及随机证据主张。
+- The current claim audit contains 16 synchronized English/Chinese citation-bearing claim rows and covers every external citation cluster in the manuscripts. External citations were assigned only to supported background, scale, database-provenance, reporting-guideline, and randomized-evidence claims. / 当前主张审计含 16 条中英同步的引文论断，覆盖稿件全部外部引文簇；外部引文仅用于有证据支持的背景、量表、数据库来源、报告规范及随机证据主张。
 - Study-generated cohort counts, estimates, phenotype results, sensitivity analyses, and study-specific conclusions remain traced to current internal result artifacts rather than external literature. / 队列计数、效应估计、表型结果、敏感性分析及本研究特定结论仍溯源于当前内部结果工件，而非外部文献。
 - Unsupported broad claims were narrowed or explicitly framed as study motivation, operational choices, interpretations, limitations, or recommendations requiring prospective evaluation. / 缺乏完整证据的宽泛主张已收窄，或明确表述为研究动机、操作性选择、解释、局限或需前瞻验证的建议。
 - The Structured Abstracts contain no citations. The Chinese manuscript retains Chinese body text and mirrors the English citation identities, membership, and order. / 两个结构式摘要均无引文；中文稿保留中文正文，并与英文稿在引文身份、成员及顺序上同步。
@@ -91,9 +93,9 @@ This section fulfills the CSL provenance sidecar deferred from Task 3. / 本节�
 
 ## Rendering and static verification / 渲染与静态验证
 
-- `pandoc`, standalone `citeproc`, `bibtex`, `biber`, and `bibtool` executables were unavailable. Python `bibtexparser`, `pybtex`, and `citeproc` modules were also unavailable. No dependency was added. / 环境中无 `pandoc`、独立 `citeproc`、`bibtex`、`biber`、`bibtool`，亦无 Python `bibtexparser`、`pybtex`、`citeproc` 模块；未新增依赖。
-- Therefore, **actual Pandoc/citeproc rendering was not run**. Rendered citation order, bibliography de-duplication, DOI/URL display, and final reference-section typography were not visually inspected. No synthetic render was generated. / 因此，**未运行实际 Pandoc/citeproc 渲染**；未能目视检查渲染后的引文顺序、书目去重、DOI/URL 显示及参考文献版式，也未生成伪渲染。
-- Static validation passed for key resolution and unused records; 18 synchronized keys and 18 synchronized clusters; 22 evidence rows × 31 columns and 35 verification rows × 17 columns; BibTeX entry types, balanced braces, authors, DOI/PMID identities and uniqueness; CSL XML and checksum; YAML metadata; and absence of hand-numbered references. / 静态验证通过项目包括：键解析及未用记录、18 个同步键与 18 个同步引文簇、22×31 证据表与 35×17 核验表、BibTeX 类型/花括号/作者/DOI/PMID 身份与唯一性、CSL XML 与校验和、YAML 及无手工编号参考文献。
+- On 2026-08-04, both manuscripts were processed with Pandoc 3.10 citeproc and the pinned CSL/BibTeX inputs using `--fail-if-warnings`; no citation warning occurred. The resolved HTML, two PDFs, and editable English DOCX were regenerated. / 2026-08-04 使用 Pandoc 3.10 citeproc、固定 CSL 与 BibTeX 输入并启用 `--fail-if-warnings` 处理两份稿件；未出现引文警告，已重建解析后 HTML、两份 PDF 及英文可编辑 DOCX。
+- All 12 pages of each manuscript PDF and all 12 LibreOffice-rendered DOCX pages were visually inspected. The 2026 guideline is present as reference 5, Goldberger 2000 is absent, numbering is synchronized, and no clipping, overlap, missing glyph, or unresolved citation token was observed. / 已逐页检查两份手稿 PDF 各 12 页及 LibreOffice 渲染的 DOCX 全部 12 页；2026 指南为参考文献 5，Goldberger 2000 已移除，编号同步，未见截断、重叠、缺字或未解析引文标记。
+- Static validation passed for key resolution and unused records; 18 synchronized keys and 19 synchronized clusters; 23 evidence rows × 31 columns and 36 verification rows × 17 columns; BibTeX entry types, balanced braces, authors, DOI/PMID identities and uniqueness; CSL XML and checksum; YAML metadata; and absence of hand-numbered references. / 静态验证通过项目包括：键解析及未用记录、18 个同步键与 19 个同步引文簇、23×31 证据表与 36×17 核验表、BibTeX 类型/花括号/作者/DOI/PMID 身份与唯一性、CSL XML 与校验和、YAML 及无手工编号参考文献。
 
 ## Canonical manuscript promotion / 规范稿提升
 

@@ -44,4 +44,4 @@
 
 ## Freeze verdict
 
-The analysis is frozen as retrospective and exploratory. Changes to cohort logic, preprocessing, outcomes, models, reported values, or interpretation require a new version and deviation entry. This verdict does not mean submission-ready: author/ethics/declaration metadata, final institutional disclosure approval, editable source and final rendered documents remain open under REV-007.
+The analysis is frozen as retrospective and exploratory. Changes to cohort logic, preprocessing, outcomes, models, reported values, or interpretation require a new version and deviation entry. This verdict does not mean submission-ready: the current local-review PDFs were rebuilt and inspected on 2026-08-17, but author/ethics/declaration metadata, final institutional disclosure approval, the journal-preferred editable DOCX, and independent rereview remain open under REV-007.

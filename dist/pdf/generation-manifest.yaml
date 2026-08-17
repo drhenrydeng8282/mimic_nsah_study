@@ -1,59 +1,107 @@
-manifest_version: "1.1"
-generated_on: "2026-07-25"
-status: "STALE_AFTER_K_ROBUSTNESS_REASSESSMENT"
-stale_against_current_sources: true
+manifest_version: "1.4"
+generated_on: "2026-08-17"
+source_revision_on: "2026-08-10"
+status: "CURRENT_LOCAL_QA_PASS_NON_SUBMISSION"
+stale_against_current_sources: false
+target:
+  journal: "Intensive Care Medicine"
+  article_type: "Original Paper"
+  requirements_url: "https://link.springer.com/journal/134/submission-guidelines"
+  requirements_verified_on: "2026-08-17"
+  notes:
+    - "The journal requests editable Word or LaTeX source for the manuscript; the English PDF is a local review render, not the primary editable submission file."
+    - "Text-based supplementary information is accepted in PDF format and is published as supplied."
 toolchain:
   citation_engine: "pandoc 3.10 citeproc"
   renderer: "WeasyPrint 69.0"
+  markdown: "Python-Markdown 3.10.2"
+  pdf_inspection: "Poppler pdfinfo/pdftoppm 26.05.0; pdfplumber 0.11.9; pypdf 6.10.0"
   render_script: scripts/convert_manuscript_to_pdf.py
+  render_script_sha256: "6268e413b233419d2688e92414fdd3c556259f5f5d49627a311e0ba61fc649ad"
+  render_command: "uv run --offline --python 3.12.9 --with-requirements reproducibility/requirements-bigquery.lock python scripts/convert_manuscript_to_pdf.py"
   citation_warnings: none
+data_and_governance:
+  decision: "PROCEED_LOCAL"
+  data_classes: [PUBLIC, AGGREGATE_REVIEW]
+  patient_level_data_accessed: false
+  bigquery_executed_for_pdf_rendering: false
+  source_note: "PDF rendering used the current disclosure-reviewed Markdown, frozen aggregate contracts, and referenced figure files already present in the workspace."
+figure_sources:
+  - path: dist/figures/fig1_cohort_flowchart.png
+    sha256: "b48547f1ec8bb426058e2c4b5e871205bffd142d0920e5e44cb808445563688a"
+  - path: dist/figures/fig2_primary_log_pca_heatmap.png
+    sha256: "05d96c5e2c722281a62ae6dcebc34eb5f59c95815f4098955b792cb329d5f517"
+  - path: dist/figures/fig3_outcomes_anemia.png
+    sha256: "a44a49726671859d4e338c0ad45583d3ee088bd3701d0c80ad7798ad6a266019"
+  - path: dist/figures/fig_s1_k_selection.png
+    sha256: "dd3db770d1ceb260f2716358f01b783499e0220920750e1f87ac84ee5f7c02a7"
+  - path: dist/figures/fig_s2_bootstrap.png
+    sha256: "0cccf0fd78a346143c5ce36535d4f0f40685e68a93e42d23859993506cc6cab1"
+  - path: dist/figures/fig_s3_sensitivity_summary.png
+    sha256: "2d846c62369fc0ee563db81db23e6182e6606d2abdca97261a88fea232cde855"
+  - path: dist/figures/fig_s4_k4_refinement.png
+    sha256: "8137b1759e0d5fa3f5d53bfb22039ae32361f21efdf7d9ec697e02bc52c5f493"
+  - path: dist/figures/fig_s5_pca_loadings.png
+    sha256: "fe2bba3c53399e11e115bfcbcff2e0c6e37c5789f9fb38bf6b767fd138f60699"
 sources:
   - path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
-    sha256: "4be67f3619f016ba2679317d5a68609e6a60157472b8c7c1df3493ecbf86909e"
+    sha256: "ce10460b6c87bf8053aaa5184e79c3eb1f88bcd89bcd27b81984b12e85d74003"
   - path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
-    sha256: "a9a89841dcbb19095d4da727070ebe8d9ea55747db6d8df4fe29e4a52c807739"
+    sha256: "f3b7ebaebbff327894dc90abb8856c9cd2cbca6b7d5ce146be97f49cd6ae766a"
   - path: dist/electronic_supplementary_material.md
-    sha256: "87e5b5103ef67d93a1fc0b997e63c0ed918a6dc6ab88084dbf6fa8e6d3f82ed9"
+    sha256: "15bb473d59abfa39993ce3dcdb5a6df282ff620443c303b3f346f5566e8a48c5"
   - path: dist/strobe_checklist.md
-    sha256: "3cffe0ee2971e10d29c0b64272b878cee54d09f20835245c20cf4538cae67df7"
+    sha256: "228ec3cc02d74f817db54239713bb7ad0541754f73afddf3d34105394f3e0382"
   - path: dist/references.bib
-    sha256: "207f4b04e345868d0595572f937f7829014a62278a8889b270182724312ac583"
+    sha256: "098dfb1f386de8c5d25b85fe43d3b47b9db74473f09cb34ccc477d6471273466"
   - path: dist/journal.csl
     sha256: "2f39b2c93cf7a90cb41c72a2945700c4d227ad233682d7fe843c77364a11ba82"
 resolved_intermediates:
   - path: dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_en.html
-    sha256: "fd12de792dedd7c8b5633227f5ee2715315480fa7bc5ad8772ecafc66f835c32"
+    sha256: "0e86eec9db661063f90e9996629b2ff14b9795ba781eb144738c21ee5e410069"
   - path: dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_cn.html
-    sha256: "70774d87555770c7b7e5b8a6490efb013526da26683e0df19fd0a8272cc61748"
+    sha256: "742ae759fa364236a24953a4c71f0d3203b2a8b406fdb95ff069cbb4496718da"
   - path: dist/pdf/resolved/electronic_supplementary_material.html
-    sha256: "53272c9749e98fda6d0b44b532f38e695dd3655678b689e7d548f6ff25c33757"
+    sha256: "593c1e19e79452331c88ba4b2ae8ed34a2fd6aa612ae43ae6d7a4a850c62869a"
   - path: dist/pdf/resolved/strobe_checklist.html
-    sha256: "d179ddc987130369c381474b671e0e139b4d7c8d4f42061bf7da8f1bb6400356"
+    sha256: "e94695ca5c289065cc5e33689235f9a1e230dcf713ad14f896a8bfa89af40bad"
 outputs:
   - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
-    sha256: "a4f278ff3a837ff5052ed4a0cf3bc47290b0f47c31ec3ebdee37d406bf38924a"
-    pages: 14
-  - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
-    sha256: "00b3a8ec57708cdd1fcdf7d2442671b3014ec2229cebb6786efa718b6f3c4bc5"
+    sha256: "ce865827ca40829e594ccee0e3c0efe4d4ed5ad6b60284317637e44518446737"
     pages: 12
+    status: "current_local_review_render_non_submission"
+  - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
+    sha256: "2dac4cda05ed283e89942e8ca76967784ef252f4c18d796610181cdf55bade09"
+    pages: 13
+    status: "current_local_reference_render"
   - path: dist/pdf/electronic_supplementary_material.pdf
-    sha256: "033f3442bdd7aa52e43c8f61fcc0a46c8f15f9ec7a1ac14b4a9323bd7441ae38"
-    pages: 18
+    sha256: "2e55dd12127d9cd85233ab361c2d6e99fbff2acd02f8854b9f81d54acd30df56"
+    pages: 23
+    status: "current_local_review_render_non_submission"
   - path: dist/pdf/strobe_checklist.pdf
-    sha256: "8f0e82e33b530ad28905a3de5bdc3c43122d070bec35f1d251973eb4bfc618e0"
+    sha256: "4e975abe1a7ae92ec2aa93d96743178a052368327fb244c57c31d9c860064133"
     pages: 3
+    status: "current_local_review_render"
 visual_qa:
-  method: "Poppler all-page rendering at 100 dpi plus direct figure PNG inspection"
-  status: passed
+  method: "All pages rendered with Poppler at 110 dpi; all-page contact sheets plus full-resolution title, figure, wide-table, reference, ESM, and checklist pages inspected; text and font checks used pdfplumber and pypdf."
+  status: "PASS"
   inspected_pages:
-    manuscript_non_traumatic_sah_phenotypes_en.pdf: "all 14 pages"
-    manuscript_non_traumatic_sah_phenotypes_cn.pdf: "all 12 pages"
-    electronic_supplementary_material.pdf: "all 18 pages"
+    manuscript_non_traumatic_sah_phenotypes_en.pdf: "all 12 pages"
+    manuscript_non_traumatic_sah_phenotypes_cn.pdf: "all 13 pages"
+    electronic_supplementary_material.pdf: "all 23 pages"
     strobe_checklist.pdf: "all 3 pages"
-  findings: "Referenced figures remain with their captions; Table 7 rows no longer split across pages; Table 10 fits one page; no clipping, overlap, missing glyphs, or unreadable figure labels were observed."
+  checks:
+    empty_pages: none
+    unresolved_citations: none
+    stale_result_markers: none
+    clipping_overlap_or_missing_glyphs: none_observed
+    fonts_embedded: true
+    page_size: "A4"
+    encrypted: false
+    tagged_pdf: false
 submission_blockers:
-  - "PDFs must be regenerated after the 2026-07-25 K-robustness manuscript and ESM revisions."
   - "Author/title-page and declaration fields remain incomplete."
-  - "Author/institution aggregate disclosure approval is not recorded."
-  - "Editable DOCX submission source remains incomplete."
-  - "Fresh independent manuscript_review verdict is required after remediation."
+  - "Author/institution aggregate-disclosure approval is not recorded."
+  - "Fresh independent manuscript-review verdict is required after remediation."
+  - "The journal-preferred editable English DOCX remains stale and must be regenerated after author metadata are supplied."
+  - "The ESM PDF visibly retains pending author, affiliation, corresponding-author, and email placeholders until authors confirm them."

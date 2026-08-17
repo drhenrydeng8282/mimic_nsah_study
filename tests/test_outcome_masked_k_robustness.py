@@ -33,7 +33,7 @@ def synthetic_frame() -> pd.DataFrame:
 
 def test_query_selects_only_subject_and_frozen_features() -> None:
     query = MODULE.build_outcome_masked_query(
-        "mimic-study-498508.non_traumatic_sah_study.physiology_features_48h"
+        "mimic-study-505103.non_traumatic_sah_study.physiology_features_48h"
     )
     lowered = query.lower()
     assert "select *" not in lowered

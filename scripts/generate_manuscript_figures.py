@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 if __package__:
     from .artifact_cli import accept_legacy_date_arg
@@ -23,12 +24,16 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import yaml
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import FancyBboxPatch
 from PIL import Image
 
 
 figures_dir = "dist/figures"
+flow_data_path = "dist/figures/fig1_cohort_flowchart_data.json"
+fig3_data_path = "dist/figures/fig3_outcomes_anemia_data.json"
+k_robustness_path = "reproducibility/k-robustness-results.yaml"
 
 P1_COLOR = "#4477AA"
 P2_COLOR = "#EE7733"
@@ -41,58 +46,48 @@ HATCHES = ["///", "\\\\\\", "..."]
 
 MIMIC_FLOW_SQL = """
 SELECT step, rows_count, patients, admissions
-FROM `mimic-study-498508.non_traumatic_sah_study.cohort_flowchart_counts`
+FROM `mimic-study-505103.non_traumatic_sah_study.cohort_flowchart_counts`
 ORDER BY step
 """
 
 EICU_FLOW_SQL = """
 SELECT step, unit_stays, patients, definition
-FROM `mimic-study-498508.eicu_sah_validation.eicu_cohort_flowchart_counts`
+FROM `mimic-study-505103.eicu_sah_validation.eicu_cohort_flowchart_counts`
 ORDER BY step
-"""
-
-BOOTSTRAP_SQL = """
-SELECT adjusted_rand_index_vs_primary, min_cluster_n
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_kmeans_bootstrap_stability`
-ORDER BY iteration
 """
 
 SENSITIVITY_ARI_SQL = """
 SELECT 1 AS display_order, 'Raw K-means' AS label, MAX(ari_vs_raw_8d_kmeans_reference) AS ari
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_kmeans_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_log_pca_kmeans_sensitivity`
 UNION ALL
 SELECT 2, 'Complete case', MAX(ari_vs_primary_log_pca_subset)
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_complete_case_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_log_pca_complete_case_sensitivity`
 UNION ALL
 SELECT 3, 'Hb-free', MAX(ari_vs_primary_log_pca)
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_hb_free_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_hb_free_sensitivity`
 UNION ALL
 SELECT 4, 'INR-free', MAX(ari_vs_primary_log_pca)
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_inr_free_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_inr_free_sensitivity`
 UNION ALL
 SELECT 5, 'No RBC', MAX(ari_vs_primary_subset)
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_sensitivity_cohort_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_sensitivity_cohort_summary`
 WHERE analysis = 'no_rbc_48h'
 UNION ALL
 SELECT 6, 'ICU LOS >=48 h', MAX(ari_vs_primary_subset)
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_sensitivity_cohort_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_sensitivity_cohort_summary`
 WHERE analysis = 'icu_los_ge_48h'
 UNION ALL
 SELECT 7, '0-24 h', MAX(ari_vs_primary_log_pca)
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_24h_window_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_24h_window_sensitivity`
 ORDER BY display_order
 """
 
 EICU_OUTCOME_SQL = """
-SELECT phenotype, hospital_mortality_rate, icu_mortality_rate, early_anemia_rate
-FROM `mimic-study-498508.eicu_sah_validation.eicu_external_outcome_summary_by_phenotype`
-ORDER BY phenotype
-"""
-
-EICU_PREDICTED_MORTALITY_SQL = """
-SELECT phenotype, median
-FROM `mimic-study-498508.eicu_sah_validation.eicu_external_severity_validation`
-WHERE severity_feature = 'predictedhospitalmortality'
+SELECT phenotype, n, hospital_deaths, hospital_mortality_rate,
+       icu_deaths, icu_mortality_rate,
+       early_anemia_n, early_anemia_denominator, early_anemia_rate,
+       any_rbc_transfusion_48h_n, any_rbc_transfusion_48h_rate
+FROM `mimic-study-505103.eicu_sah_validation.eicu_external_outcome_summary_by_phenotype`
 ORDER BY phenotype
 """
 
@@ -100,43 +95,37 @@ MIMIC_CENTERS_SQL = """
 SELECT phenotype, hb_min_48h_all, gcs_motor_min_48h, map_min_48h,
        shock_index_max_48h, spo2_min_48h, creatinine_max_48h,
        inr_max_48h, platelet_min_48h
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_cluster_centers_zscore`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_cluster_centers_zscore`
 ORDER BY phenotype
 """
 
 MIMIC_OUTCOME_SQL = """
 SELECT phenotype, n, hospital_mortality_rate, icu_mortality_rate,
        early_anemia_rate, any_rbc_transfusion_48h_rate
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_outcome_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_outcome_summary`
 ORDER BY phenotype
 """
 
 MIMIC_SEVERITY_SQL = """
 SELECT validation_score, phenotype, median
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_external_severity_validation`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_external_severity_validation`
 ORDER BY validation_score, phenotype
 """
 
 PREDICTION_SQL = """
 SELECT model, auroc, brier_score
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_prediction_metrics`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_prediction_metrics`
 """
 
 K_SELECTION_SQL = """
 SELECT analysis, k, silhouette
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_k_selection_metrics`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_k_selection_metrics`
 ORDER BY analysis, k
-"""
-
-K4_CROSSTAB_SQL = """
-SELECT phenotype_k3, phenotype_k4, n
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_k3_k4_refinement_crosstab`
-ORDER BY phenotype_k3, phenotype_k4
 """
 
 PCA_LOADINGS_SQL = """
 SELECT principal_component, feature, loading, explained_variance_ratio
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_kmeans_loadings`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_log_pca_kmeans_loadings`
 ORDER BY principal_component, feature
 """
 
@@ -144,20 +133,20 @@ FOREST_SQL = """
 SELECT 1 AS display_order,
        CASE term WHEN 'C(phenotype)[T.2.0]' THEN 'P2 vs P1' WHEN 'C(phenotype)[T.3.0]' THEN 'P3 vs P1' ELSE 'Early anemia' END AS label,
        odds_ratio, ci_lower, ci_upper
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_regression_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_regression_models`
 WHERE model = 'adjusted_main_effect'
   AND term IN ('C(phenotype)[T.2.0]', 'C(phenotype)[T.3.0]', 'early_anemia_all')
 UNION ALL
 SELECT 2,
        CASE term WHEN 'C(phenotype)[T.2.0]' THEN 'P2 vs P1 + SOFA' ELSE 'P3 vs P1 + SOFA' END,
        odds_ratio, ci_lower, ci_upper
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_severity_score_adjusted_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_severity_score_adjusted_models`
 WHERE model = 'phenotype_plus_sofa' AND term LIKE 'C(phenotype)%'
 UNION ALL
 SELECT 3,
        CASE term WHEN 'C(phenotype)[T.2.0]' THEN 'P2 vs P1 + SOFA + clinical' ELSE 'P3 vs P1 + SOFA + clinical' END,
        odds_ratio, ci_lower, ci_upper
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_severity_score_adjusted_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_severity_score_adjusted_models`
 WHERE model = 'phenotype_plus_sofa_clinical' AND term LIKE 'C(phenotype)%'
 ORDER BY display_order, label
 """
@@ -226,7 +215,11 @@ def _as_float(value: object) -> float:
     return float(value) if value is not None else float("nan")
 
 
-def _load_cohort_flow_data() -> dict[str, list[dict[str, object]]]:
+def _load_cohort_flow_data() -> dict[str, object]:
+    """Load disclosure-safe flow aggregates, querying only when no artifact exists."""
+    if os.path.isfile(flow_data_path):
+        with open(flow_data_path, encoding="utf-8") as handle:
+            return json.load(handle)
     mimic_rows = _run_bq_json(MIMIC_FLOW_SQL)
     eicu_rows = _run_bq_json(EICU_FLOW_SQL)
     data = {"mimic": mimic_rows, "eicu": eicu_rows}
@@ -234,9 +227,20 @@ def _load_cohort_flow_data() -> dict[str, list[dict[str, object]]]:
         "mimic": _redact_small_transition_rows(mimic_rows, ("rows_count", "patients", "admissions")),
         "eicu": _redact_small_transition_rows(eicu_rows, ("unit_stays", "patients")),
     }
-    with open(f"{figures_dir}/fig1_cohort_flowchart_data.json", "w", encoding="utf-8") as handle:
+    with open(flow_data_path, "w", encoding="utf-8") as handle:
         json.dump(public_data, handle, ensure_ascii=False, indent=2)
     return data
+
+
+def _load_fig3_data() -> dict[str, list[dict[str, object]]]:
+    """Load the disclosure-safe frozen aggregate used by the submission figure."""
+    if os.path.isfile(fig3_data_path):
+        with open(fig3_data_path, encoding="utf-8") as handle:
+            return json.load(handle)
+    return {
+        "mimic": _run_bq_json(MIMIC_OUTCOME_SQL),
+        "eicu": _run_bq_json(EICU_OUTCOME_SQL),
+    }
 
 
 def _format_n(value: int) -> str:
@@ -288,7 +292,7 @@ def _complementary_suppression_mask(data: np.ndarray) -> np.ndarray:
 
 def _add_panel_label(ax: plt.Axes, label: str) -> None:
     ax.text(
-        -0.14,
+        -0.10,
         1.03,
         label,
         transform=ax.transAxes,
@@ -297,6 +301,70 @@ def _add_panel_label(ax: plt.Axes, label: str) -> None:
         fontsize=10,
         fontweight="bold",
     )
+
+
+def _draw_binomial_panel(
+    ax: plt.Axes,
+    *,
+    rates: np.ndarray,
+    events: np.ndarray,
+    totals: np.ndarray,
+    panel_label: str,
+    y_limit: float,
+    suppress_small_cells: bool = False,
+    forced_suppressed: np.ndarray | None = None,
+) -> None:
+    values = 100 * rates
+    suppressed = suppress_small_cells & (events > 0) & (events < 10)
+    if forced_suppressed is not None:
+        suppressed = suppressed | forced_suppressed
+    bars = ax.bar(
+        ["P1", "P2", "P3"],
+        np.where(suppressed, 0, values),
+        color=COLORS,
+        edgecolor="black",
+        linewidth=0.7,
+    )
+    for bar, hatch in zip(bars, HATCHES):
+        bar.set_hatch(hatch)
+    ax.set_ylim(0, y_limit)
+    ax.grid(axis="y", alpha=0.2, linewidth=0.6)
+    _add_panel_label(ax, panel_label)
+    for index, (bar, value, event_count, total, is_suppressed) in enumerate(
+        zip(bars, values, events, totals, suppressed)
+    ):
+        x_position = bar.get_x() + bar.get_width() / 2
+        if is_suppressed:
+            bar.set_facecolor("#D9D9D9")
+            bar.set_height(0.04 * y_limit)
+            ax.text(
+                x_position,
+                0.08 * y_limit,
+                f"<10/{total}\nrate suppressed",
+                ha="center",
+                va="bottom",
+                fontsize=8,
+            )
+            continue
+        lower, upper = _wilson_interval_percent(int(event_count), int(total))
+        ax.errorbar(
+            index,
+            value,
+            yerr=[[value - lower], [upper - value]],
+            fmt="none",
+            ecolor="black",
+            elinewidth=0.8,
+            capsize=2.5,
+            zorder=3,
+        )
+        ax.text(
+            x_position,
+            min(upper + 0.035 * y_limit, 0.95 * y_limit),
+            f"{event_count}/{total} ({value:.1f}%)",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
 
 
 def _redact_small_transition_rows(
@@ -431,27 +499,34 @@ def fig1_cohort_flowchart() -> None:
     eicu_start_patients = _as_int(eicu_by_step["01_sah_candidate_unit_stays"]["patients"])
     eicu_final = _as_int(eicu_by_step["06_core_features_le_2_missing"]["unit_stays"])
 
-    mimic_exclusions = [
-        ("Age <18 years", 0),
-        ("Traumatic SAH", _as_int(mimic_by_step["02_adult_source_sah"]["admissions"]) - _as_int(mimic_by_step["03_adult_nontraumatic_sah_no_extra_aneurysm_required"]["admissions"])),
-        ("Non-first ICU stay", _as_int(mimic_by_step["03_adult_nontraumatic_sah_no_extra_aneurysm_required"]["admissions"]) - _as_int(mimic_by_step["04_first_icu_nsah_stays"]["admissions"])),
-        ("ICU LOS <24 h", _as_int(mimic_by_step["04_first_icu_nsah_stays"]["admissions"]) - _as_int(mimic_by_step["05_icu_los_ge_24h"]["admissions"])),
-        (">2 missing core variables", _as_int(mimic_by_step["05_icu_los_ge_24h"]["admissions"]) - _as_int(mimic_by_step["06_core_missing_le_2"]["admissions"])),
-        ("Massive transfusion <24 h", _as_int(mimic_by_step["06_core_missing_le_2"]["admissions"]) - mimic_final),
-    ]
-    eicu_exclusions = [
-        ("Age <18 years", eicu_start - _as_int(eicu_by_step["02_adult"]["unit_stays"])),
-        ("Traumatic SAH", _as_int(eicu_by_step["02_adult"]["unit_stays"]) - _as_int(eicu_by_step["03_non_traumatic"]["unit_stays"])),
-        ("Non-first ICU stay", _as_int(eicu_by_step["03_non_traumatic"]["unit_stays"]) - _as_int(eicu_by_step["04_first_icu_stay"]["unit_stays"])),
-        ("ICU LOS <24 h", _as_int(eicu_by_step["04_first_icu_stay"]["unit_stays"]) - _as_int(eicu_by_step["05_icu_los_ge_24h"]["unit_stays"])),
-        (">2 missing core variables", _as_int(eicu_by_step["05_icu_los_ge_24h"]["unit_stays"]) - eicu_final),
-    ]
-
     def exclusion_text(items: list[tuple[str, int]]) -> str:
         return "\n".join(
             f"{label}: n<10" if 0 < n < 10 else f"{label}: n={_format_public_count(n)}"
             for label, n in items
         )
+
+    stored_exclusions = flow_data.get("figure_exclusions")
+    if stored_exclusions:
+        mimic_exclusion_text = "\n".join(str(line) for line in stored_exclusions["mimic"])
+        eicu_exclusion_text = "\n".join(str(line) for line in stored_exclusions["eicu"])
+    else:
+        mimic_exclusions = [
+            ("Age <18 years", 0),
+            ("Traumatic SAH", _as_int(mimic_by_step["02_adult_source_sah"]["admissions"]) - _as_int(mimic_by_step["03_adult_nontraumatic_sah_no_extra_aneurysm_required"]["admissions"])),
+            ("Non-first ICU stay", _as_int(mimic_by_step["03_adult_nontraumatic_sah_no_extra_aneurysm_required"]["admissions"]) - _as_int(mimic_by_step["04_first_icu_nsah_stays"]["admissions"])),
+            ("ICU LOS <24 h", _as_int(mimic_by_step["04_first_icu_nsah_stays"]["admissions"]) - _as_int(mimic_by_step["05_icu_los_ge_24h"]["admissions"])),
+            (">2 missing core variables", _as_int(mimic_by_step["05_icu_los_ge_24h"]["admissions"]) - _as_int(mimic_by_step["06_core_missing_le_2"]["admissions"])),
+            ("Massive transfusion <24 h", _as_int(mimic_by_step["06_core_missing_le_2"]["admissions"]) - mimic_final),
+        ]
+        eicu_exclusions = [
+            ("Age <18 years", eicu_start - _as_int(eicu_by_step["02_adult"]["unit_stays"])),
+            ("Traumatic SAH", _as_int(eicu_by_step["02_adult"]["unit_stays"]) - _as_int(eicu_by_step["03_non_traumatic"]["unit_stays"])),
+            ("Non-first ICU stay", _as_int(eicu_by_step["03_non_traumatic"]["unit_stays"]) - _as_int(eicu_by_step["04_first_icu_stay"]["unit_stays"])),
+            ("ICU LOS <24 h", _as_int(eicu_by_step["04_first_icu_stay"]["unit_stays"]) - _as_int(eicu_by_step["05_icu_los_ge_24h"]["unit_stays"])),
+            (">2 missing core variables", _as_int(eicu_by_step["05_icu_los_ge_24h"]["unit_stays"]) - eicu_final),
+        ]
+        mimic_exclusion_text = exclusion_text(mimic_exclusions)
+        eicu_exclusion_text = exclusion_text(eicu_exclusions)
 
     left_x, right_x = 2.65, 7.35
     y_top, y_mid, y_final = 5.98, 4.65, 3.43
@@ -496,7 +571,7 @@ def fig1_cohort_flowchart() -> None:
         cohort_w,
         1.34,
         "Combined exclusions",
-        exclusion_text(mimic_exclusions),
+        mimic_exclusion_text,
         mimic_color,
         "#FFFFFF",
         body_size=8.0,
@@ -510,7 +585,7 @@ def fig1_cohort_flowchart() -> None:
         cohort_w,
         1.34,
         "Combined exclusions",
-        exclusion_text(eicu_exclusions),
+        eicu_exclusion_text,
         eicu_color,
         "#FFFFFF",
         body_size=8.0,
@@ -588,7 +663,7 @@ def fig1_cohort_flowchart() -> None:
         a_w,
         0.86,
         "Frozen transport",
-        "exploratory eICU assignment\nAPACHE + sensitivity checks",
+        "exploratory eICU assignment\nmortality + robustness checks",
         eicu_color,
         light_purple,
         title_size=8.2,
@@ -629,70 +704,83 @@ def fig2_primary_log_pca_heatmap() -> None:
 
 
 def fig3_outcomes_anemia() -> None:
-    phenotype_ticks = ["P1", "P2", "P3"]
-    rows = _run_bq_json(MIMIC_OUTCOME_SQL)
-    metrics = [
-        ("Hospital mortality (%)", "hospital_mortality_rate"),
-        ("ICU mortality (%)", "icu_mortality_rate"),
-        ("Early anemia (%)", "early_anemia_rate"),
-        ("RBC transfusion, 0-48 h (%)", "any_rbc_transfusion_48h_rate"),
+    figure_data = _load_fig3_data()
+    mimic_rows = figure_data["mimic"]
+    eicu_rows = figure_data["eicu"]
+    mimic_totals = np.array([_as_int(row["n"]) for row in mimic_rows])
+    eicu_totals = np.array([_as_int(row["n"]) for row in eicu_rows])
+    metric_rows = [
+        ("Hospital mortality (%)", "hospital_mortality_rate", "hospital_deaths", "n"),
+        ("ICU mortality (%)", "icu_mortality_rate", "icu_deaths", "n"),
+        ("Early anemia (%)", "early_anemia_rate", "early_anemia_n", "early_anemia_denominator"),
     ]
-    fig, axes = plt.subplots(2, 2, figsize=(6.85, 5.8), sharey=True)
-    totals = np.array([_as_int(row["n"]) for row in rows])
-    for panel_label, ax, (ylabel, rate_key) in zip("abcd", axes.flat, metrics):
-        rates = np.array([_as_float(row[rate_key]) for row in rows])
-        values = 100 * rates
-        events = np.rint(rates * totals).astype(int)
-        suppressed = (events > 0) & (events < 10)
-        bars = ax.bar(
-            phenotype_ticks,
-            np.where(suppressed, 0, values),
-            color=COLORS,
-            edgecolor="black",
-            linewidth=0.8,
+    fig, axes = plt.subplots(4, 2, figsize=(6.85, 8.35))
+    fig.text(0.27, 0.995, "MIMIC derivation", ha="center", va="top", fontsize=10, fontweight="bold")
+    fig.text(0.76, 0.995, "eICU frozen assignment", ha="center", va="top", fontsize=10, fontweight="bold")
+
+    for row_index, (label, rate_key, eicu_event_key, eicu_total_key) in enumerate(metric_rows):
+        mimic_rates = np.array([_as_float(row[rate_key]) for row in mimic_rows])
+        mimic_events = np.rint(mimic_rates * mimic_totals).astype(int)
+        _draw_binomial_panel(
+            axes[row_index, 0],
+            rates=mimic_rates,
+            events=mimic_events,
+            totals=mimic_totals,
+            panel_label="abcdefgh"[2 * row_index],
+            y_limit=85 if row_index == 2 else 80,
         )
-        for bar, hatch in zip(bars, HATCHES):
-            bar.set_hatch(hatch)
-        ax.set_ylim(0, 80)
-        ax.set_ylabel(ylabel)
-        ax.grid(axis="y", alpha=0.2, linewidth=0.6)
-        _add_panel_label(ax, panel_label)
-        for index, (bar, value, event_count, total, is_suppressed) in enumerate(
-            zip(bars, values, events, totals, suppressed)
-        ):
-            x_position = bar.get_x() + bar.get_width() / 2
-            if is_suppressed:
-                bar.set_facecolor("#D9D9D9")
-                bar.set_height(3)
-                ax.text(
-                    x_position,
-                    5.2,
-                    f"<10/{total}\nrate suppressed",
-                    ha="center",
-                    va="bottom",
-                    fontsize=7,
-                )
-                continue
-            lower, upper = _wilson_interval_percent(event_count, int(total))
-            ax.errorbar(
-                index,
-                value,
-                yerr=[[value - lower], [upper - value]],
-                fmt="none",
-                ecolor="black",
-                elinewidth=0.8,
-                capsize=2.5,
-                zorder=3,
-            )
-            ax.text(
-                x_position,
-                min(upper + 2.2, 76),
-                f"{event_count}/{total}\n({value:.1f}%)",
-                ha="center",
-                va="bottom",
-                fontsize=7,
-            )
-    fig.tight_layout()
+        eicu_rates = np.array([_as_float(row[rate_key]) for row in eicu_rows])
+        eicu_events = np.array([_as_int(row[eicu_event_key]) for row in eicu_rows])
+        metric_eicu_totals = np.array([_as_int(row[eicu_total_key]) for row in eicu_rows])
+        _draw_binomial_panel(
+            axes[row_index, 1],
+            rates=eicu_rates,
+            events=eicu_events,
+            totals=metric_eicu_totals,
+            panel_label="abcdefgh"[2 * row_index + 1],
+            y_limit=85 if row_index == 2 else 80,
+        )
+        axes[row_index, 0].set_ylabel(label)
+
+    mimic_rbc_rates = np.array(
+        [_as_float(row["any_rbc_transfusion_48h_rate"]) for row in mimic_rows]
+    )
+    mimic_rbc_forced_suppressed = np.isnan(mimic_rbc_rates)
+    mimic_rbc_events = np.where(
+        mimic_rbc_forced_suppressed,
+        0,
+        np.rint(mimic_rbc_rates * mimic_totals),
+    ).astype(int)
+    _draw_binomial_panel(
+        axes[3, 0],
+        rates=mimic_rbc_rates,
+        events=mimic_rbc_events,
+        totals=mimic_totals,
+        panel_label="g",
+        y_limit=12,
+        suppress_small_cells=True,
+        forced_suppressed=mimic_rbc_forced_suppressed,
+    )
+    axes[3, 0].set_ylabel("RBC transfusion (%)")
+
+    eicu_rbc_rates = np.array(
+        [_as_float(row["any_rbc_transfusion_48h_rate"]) for row in eicu_rows]
+    )
+    eicu_rbc_forced_suppressed = np.isnan(eicu_rbc_rates)
+    eicu_rbc_events = np.array(
+        [_as_int(row["any_rbc_transfusion_48h_n"]) for row in eicu_rows]
+    )
+    _draw_binomial_panel(
+        axes[3, 1],
+        rates=eicu_rbc_rates,
+        events=eicu_rbc_events,
+        totals=eicu_totals,
+        panel_label="h",
+        y_limit=12,
+        suppress_small_cells=True,
+        forced_suppressed=eicu_rbc_forced_suppressed,
+    )
+    fig.tight_layout(rect=(0.02, 0.01, 1, 0.975), h_pad=1.25, w_pad=1.6)
     savefig("fig3_outcomes_anemia.png")
 
 
@@ -759,22 +847,53 @@ def fig_s1_k_selection() -> None:
 
 
 def fig_s2_bootstrap() -> None:
-    rows = _run_bq_json(BOOTSTRAP_SQL)
-    ari = np.array([_as_float(row["adjusted_rand_index_vs_primary"]) for row in rows])
-    min_n = np.array([_as_int(row["min_cluster_n"]) for row in rows])
-    median_ari = float(np.median(ari))
-    median_min_n = int(np.median(min_n))
+    with Path(k_robustness_path).open(encoding="utf-8") as handle:
+        results = yaml.safe_load(handle)
+    k3 = results["candidate_results"]["K3"]
+    bootstrap = k3["bootstrap_ari"]
+    jaccard = np.asarray(k3["aligned_cluster_jaccard_medians"], dtype=float)
+
     fig, axes = plt.subplots(1, 2, figsize=(6.85, 3.5))
-    axes[0].hist(ari, bins=18, color="#92C5DE", edgecolor="black", linewidth=0.5)
-    axes[0].axvline(median_ari, color=P3_COLOR, linestyle="--", linewidth=2, label=f"Median {median_ari:.3f}")
-    axes[0].set_xlabel("ARI vs primary assignment")
-    axes[0].set_ylabel("Bootstrap resamples")
-    axes[0].legend(frameon=False, fontsize=8)
+    median = float(bootstrap["median"])
+    q1 = float(bootstrap["q1"])
+    q3 = float(bootstrap["q3"])
+    axes[0].errorbar(
+        median,
+        0,
+        xerr=[[median - q1], [q3 - median]],
+        fmt="o",
+        color=P1_COLOR,
+        capsize=4,
+        label="Bootstrap median (IQR)",
+    )
+    axes[0].scatter(
+        [float(bootstrap["mean"]), float(bootstrap["mean_oob"])],
+        [1, 2],
+        marker="s",
+        color=[P2_COLOR, P3_COLOR],
+        zorder=3,
+    )
+    axes[0].set_yticks([0, 1, 2])
+    axes[0].set_yticklabels(["Bootstrap median", "Bootstrap mean", "Mean out-of-bootstrap"])
+    axes[0].axvline(0.70, color="#555555", linestyle=":", linewidth=1.2)
+    axes[0].set_xlim(0.55, 1.01)
+    axes[0].set_xlabel("Adjusted Rand index")
+    axes[0].text(
+        0.03,
+        0.96,
+        "200 grouped resamples",
+        transform=axes[0].transAxes,
+        fontsize=8,
+        va="top",
+    )
     _add_panel_label(axes[0], "a")
-    axes[1].hist(min_n, bins=18, color="#F4A582", edgecolor="black", linewidth=0.5)
-    axes[1].axvline(median_min_n, color=P3_COLOR, linestyle="--", linewidth=2, label=f"Median {median_min_n}")
-    axes[1].set_xlabel("Minimum cluster size")
-    axes[1].legend(frameon=False, fontsize=8)
+
+    axes[1].barh(["P1", "P2", "P3"], jaccard, color=COLORS, edgecolor="black", linewidth=0.5)
+    axes[1].axvline(0.75, color="#555555", linestyle=":", linewidth=1.2)
+    axes[1].set_xlim(0.55, 1.01)
+    axes[1].set_xlabel("Aligned cluster Jaccard")
+    for index, value in enumerate(jaccard):
+        axes[1].text(value - 0.01, index, f"{value:.3f}", ha="right", va="center", color="white", fontsize=8)
     _add_panel_label(axes[1], "b")
     fig.tight_layout()
     savefig("fig_s2_bootstrap.png")
@@ -802,40 +921,37 @@ def fig_s3_sensitivity_summary() -> None:
 
 
 def fig_s4_k4_refinement() -> None:
-    rows = _run_bq_json(K4_CROSSTAB_SQL)
-    data = np.zeros((3, 4), dtype=int)
-    for row in rows:
-        data[_as_int(row["phenotype_k3"]) - 1, _as_int(row["phenotype_k4"]) - 1] = _as_int(row["n"])
-    mask = _complementary_suppression_mask(data)
-    primary_mask = (data > 0) & (data < 10)
-    display_data = np.ma.masked_where(mask, data.astype(float))
-    cmap = plt.get_cmap("Blues").copy()
-    cmap.set_bad("#D9D9D9")
-    fig, ax = plt.subplots(figsize=(6.5, 4.0))
-    im = ax.imshow(display_data, cmap=cmap)
-    for i in range(data.shape[0]):
-        for j in range(data.shape[1]):
-            if primary_mask[i, j]:
-                label = "<10"
-            elif mask[i, j]:
-                label = "suppressed"
-            else:
-                label = _format_n(int(data[i, j]))
-            ax.text(
-                j,
-                i,
-                label,
-                ha="center",
-                va="center",
-                color="white" if not mask[i, j] and data[i, j] > 250 else "black",
-                fontsize=8,
-                fontweight="bold",
-            )
-    ax.set_xticks(range(4))
-    ax.set_xticklabels(["K4-P1", "K4-P2", "K4-P3", "K4-P4"])
-    ax.set_yticks(range(3))
-    ax.set_yticklabels(["K3-P1", "K3-P2", "K3-P3"])
-    fig.colorbar(im, ax=ax, shrink=0.82, label="ICU stays (visible cells)")
+    with Path(k_robustness_path).open(encoding="utf-8") as handle:
+        results = yaml.safe_load(handle)
+    k4 = results["candidate_results"]["K4"]
+    minimum_cluster = k4["minimum_cluster"]
+    jaccard = np.asarray(k4["aligned_cluster_jaccard_medians"], dtype=float)
+
+    fig, axes = plt.subplots(1, 2, figsize=(6.85, 3.5))
+    cluster_percent = 100 * float(minimum_cluster["fraction"])
+    axes[0].bar(["Smallest K=4\ncluster"], [cluster_percent], color=P4_COLOR, edgecolor="black", linewidth=0.6)
+    axes[0].axhline(5.0, color="#555555", linestyle=":", linewidth=1.2)
+    axes[0].set_ylim(0, 6.5)
+    axes[0].set_ylabel("Cluster size (%)")
+    axes[0].text(0, cluster_percent + 0.2, f"{int(minimum_cluster['n'])} ({cluster_percent:.1f}%)", ha="center", fontsize=8)
+    _add_panel_label(axes[0], "a")
+
+    axes[1].barh(["K4-P1", "K4-P2", "K4-P3", "K4-P4"], jaccard, color=P4_COLOR, edgecolor="black", linewidth=0.5)
+    axes[1].axvline(0.75, color="#555555", linestyle=":", linewidth=1.2)
+    axes[1].set_xlim(0.60, 1.01)
+    axes[1].set_xlabel("Aligned cluster Jaccard median")
+    for index, value in enumerate(jaccard):
+        axes[1].text(value - 0.01, index, f"{value:.3f}", ha="right", va="center", color="white", fontsize=8)
+    axes[1].text(
+        0.03,
+        0.04,
+        "Failed frozen rules:\nsize <5%; one Jaccard <0.75",
+        transform=axes[1].transAxes,
+        fontsize=7.5,
+        va="bottom",
+        bbox={"facecolor": "white", "edgecolor": "none", "pad": 1.5},
+    )
+    _add_panel_label(axes[1], "b")
     fig.tight_layout()
     savefig("fig_s4_k4_refinement.png")
 
@@ -885,22 +1001,27 @@ def fig_s6_forest_plot() -> None:
 
 def fig_s7_eicu_external_validation() -> None:
     phenotype_ticks = ["P1", "P2", "P3"]
-    outcome_rows = _run_bq_json(EICU_OUTCOME_SQL)
-    predicted_rows = _run_bq_json(EICU_PREDICTED_MORTALITY_SQL)
+    outcome_rows = _load_fig3_data()["eicu"]
     metrics = [
         ("Hospital mortality", [100 * _as_float(row["hospital_mortality_rate"]) for row in outcome_rows], "%"),
         ("ICU mortality", [100 * _as_float(row["icu_mortality_rate"]) for row in outcome_rows], "%"),
         ("Early anemia", [100 * _as_float(row["early_anemia_rate"]) for row in outcome_rows], "%"),
-        ("APACHE predicted\nhospital mortality", [100 * _as_float(row["median"]) for row in predicted_rows], "%"),
+        ("Recorded RBC\ntransfusion", [100 * _as_float(row["any_rbc_transfusion_48h_rate"]) for row in outcome_rows], "%"),
     ]
     fig, axes = plt.subplots(1, 4, figsize=(13, 3.9))
     for ax, (title, values, suffix) in zip(axes, metrics):
-        bars = ax.bar(phenotype_ticks, values, color=COLORS, edgecolor="black", linewidth=0.7)
+        finite_values = np.asarray(values, dtype=float)
+        suppressed = ~np.isfinite(finite_values)
+        plotted_values = np.where(suppressed, 0.0, finite_values)
+        bars = ax.bar(phenotype_ticks, plotted_values, color=COLORS, edgecolor="black", linewidth=0.7)
         ax.set_title(title, fontweight="bold", fontsize=10)
-        ax.set_ylim(0, max(values) * 1.25 + 2)
+        finite_max = float(np.nanmax(finite_values)) if np.any(~suppressed) else 0.0
+        ax.set_ylim(0, finite_max * 1.25 + 2)
         ax.set_ylabel("Percent")
-        for bar, val in zip(bars, values):
-            ax.text(bar.get_x() + bar.get_width() / 2, val + 1, f"{val:.1f}{suffix}", ha="center", fontsize=8.5, fontweight="bold")
+        for bar, val, is_suppressed in zip(bars, finite_values, suppressed):
+            label = "<10 events" if is_suppressed else f"{val:.1f}{suffix}"
+            label_y = 1.0 if is_suppressed else float(val) + 1
+            ax.text(bar.get_x() + bar.get_width() / 2, label_y, label, ha="center", fontsize=8.5, fontweight="bold")
     fig.suptitle("eICU exploratory fixed transport", fontweight="bold", x=0.01, ha="left")
     fig.tight_layout()
     savefig("fig_s7_eicu_external_validation.png", include_eps=False)
@@ -945,7 +1066,8 @@ def main(argv: list[str] | None = None) -> None:
     fig_s4_k4_refinement()
     fig_s5_pca_loadings()
     fig_s6_forest_plot()
-    fig_s7_eicu_external_validation()
+    # Figures S6-S7 are retained as exploratory development artifacts only and
+    # are intentionally excluded from the submitted five-figure ESM sequence.
     print(f"\nAll figures saved to {figures_dir}/")
 
 

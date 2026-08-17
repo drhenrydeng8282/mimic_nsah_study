@@ -1,20 +1,24 @@
-bundle_version: "1.2"
+bundle_version: "1.5"
 stage: manuscript_review
 gate_status: "pending_independent_rereview"
 artifacts:
   - role: superseded_independent_review_report
     path: dist/manuscript_review_report.md
     version: "2026-07-25-historical-ready-superseded-annotated"
-    sha256: "c1f8cf769a1f72f37f90bb4a25ffac5ef86b7995df2abe74892c09062cce0a44"
+    sha256: "def54860ff6e03cd2c45f4c6552f50d77e8bd73eda3fd25bd6d25b4f658c4ec8"
   - role: author_and_authorized_reanalysis_actions
     path: dist/author_completion_checklist.md
-    version: "2026-07-24"
-    sha256: "f3f4f2d77ae0d5e3da83973ebffcda3e6c6c7d1b7681888e55e718d7f07e2d53"
+    version: "2026-08-17-pdf-refresh"
+    sha256: "dd940f8d783c933a03a3a19ed86a76454d7cd2197c7e3d08a5b36b1923164819"
+  - role: current_esm_review_target
+    path: dist/electronic_supplementary_material.md
+    version: "2026-08-10"
+    sha256: "15bb473d59abfa39993ce3dcdb5a6df282ff620443c303b3f346f5566e8a48c5"
   - role: review_input
     path: reproducibility/reviews/MR-20260724T120911+0800-418f7e0/review-input.yaml
     version: "MR-20260724T120911+0800-418f7e0"
     sha256: "b7d47efc3241b4770768ad08fee64edff7f3c832ebb1c89d6ed9403680cd10d3"
   - role: current_issue_register
     path: reproducibility/issue-register.yaml
-    version: "2026-07-25"
-    sha256: "e39a99e80e07c776d2641c4ebc20cb1f43792d65a677ae7709a8d0ecdc6ffab0"
+    version: "2026-08-17-pdf-issue-closed"
+    sha256: "ec9577d747c544fcbbc13a471c8aecbd1287a50e39db5b9cda9c91da37ea721d"

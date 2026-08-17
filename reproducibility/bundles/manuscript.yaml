@@ -1,52 +1,61 @@
-bundle_version: "1.4"
+bundle_version: "2.1"
 stage: manuscript
 artifact_status: "NON_SUBMISSION_PENDING_UPSTREAM_GATES"
 artifacts:
   - role: reviewed_english_submission_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
-    version: "2026-07-25"
-    sha256: "b60534ad48dd92496c07a73249cb61c3ca1b3cb67e6091cb26775d12abd611b6"
+    version: "2026-08-10"
+    sha256: "ce10460b6c87bf8053aaa5184e79c3eb1f88bcd89bcd27b81984b12e85d74003"
   - role: aligned_chinese_reference_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
-    version: "2026-07-25"
-    sha256: "b910d0b4aee39d485a4a9d1e38667183bf9f2a11d931e5e49ec86c23abed08b2"
+    version: "2026-08-10"
+    sha256: "f3b7ebaebbff327894dc90abb8856c9cd2cbca6b7d5ce146be97f49cd6ae766a"
   - role: electronic_supplementary_material
     path: dist/electronic_supplementary_material.md
-    version: "2026-07-25"
-    sha256: "79ec4e8b5e05379883644084c02d9ac522711b65517770d0861cd457061198db"
+    version: "2026-08-10"
+    sha256: "15bb473d59abfa39993ce3dcdb5a6df282ff620443c303b3f346f5566e8a48c5"
   - role: bibliography
     path: dist/references.bib
-    version: "2026-07-16"
-    sha256: "207f4b04e345868d0595572f937f7829014a62278a8889b270182724312ac583"
+    version: "2026-08-04"
+    sha256: "098dfb1f386de8c5d25b85fe43d3b47b9db74473f09cb34ccc477d6471273466"
   - role: citation_style
     path: dist/journal.csl
     version: "2026-07-16"
     sha256: "2f39b2c93cf7a90cb41c72a2945700c4d227ad233682d7fe843c77364a11ba82"
   - role: strobe_mapping
     path: dist/strobe_checklist.md
-    version: "2026-07-24"
-    sha256: "bcc363e3d1abc55229ea82660ca7a1f15f28b5bc1ca623b2ec634a3e346d99cb"
+    version: "2026-08-10"
+    sha256: "228ec3cc02d74f817db54239713bb7ad0541754f73afddf3d34105394f3e0382"
   - role: record_mapping
     path: dist/record_checklist.md
-    version: "2026-07-24"
-    sha256: "1fd76f3f2cfbd19353a9c43e6ff53fc2d1d0f21f378dd89826e265773d80b318"
+    version: "2026-08-10"
+    sha256: "0bb3bbeb42642843cf7cc3ec205ab5dde6be0c1af5b7abc81fcc1bb80894d4e2"
   - role: pdf_generation_manifest
     path: dist/pdf/generation-manifest.yaml
-    version: "2026-07-25"
-    sha256: "e28ee3e7531e880c7e948f5ca100abdd9939bec2d77516c0231de83f956c1178"
+    version: "2026-08-17-current-pdf-record"
+    sha256: "ce894e7f98906966c010a7264822efc18cfba1788be82fd82b87084874a9a8a2"
+  - role: editable_english_docx
+    path: dist/docx/manuscript_non_traumatic_sah_phenotypes_en.docx
+    version: "2026-08-04"
+    sha256: "06192cb10201b4002b0bffaba8633febb78abb86748ce2b966ef5f6618af221f"
+    status: "stale_against_current_markdown_rebuild_before_upload"
   - role: english_non_submission_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
-    version: "2026-07-25"
-    sha256: "a4f278ff3a837ff5052ed4a0cf3bc47290b0f47c31ec3ebdee37d406bf38924a"
+    version: "2026-08-17"
+    sha256: "ce865827ca40829e594ccee0e3c0efe4d4ed5ad6b60284317637e44518446737"
+    status: "current_local_review_render_visual_pass_non_submission"
   - role: chinese_reference_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
-    version: "2026-07-25"
-    sha256: "00b3a8ec57708cdd1fcdf7d2442671b3014ec2229cebb6786efa718b6f3c4bc5"
+    version: "2026-08-17"
+    sha256: "2dac4cda05ed283e89942e8ca76967784ef252f4c18d796610181cdf55bade09"
+    status: "current_local_reference_render_visual_pass"
   - role: esm_non_submission_pdf
     path: dist/pdf/electronic_supplementary_material.pdf
-    version: "2026-07-25"
-    sha256: "033f3442bdd7aa52e43c8f61fcc0a46c8f15f9ec7a1ac14b4a9323bd7441ae38"
+    version: "2026-08-17"
+    sha256: "2e55dd12127d9cd85233ab361c2d6e99fbff2acd02f8854b9f81d54acd30df56"
+    status: "current_local_review_render_visual_pass_non_submission"
   - role: strobe_pdf
     path: dist/pdf/strobe_checklist.pdf
-    version: "2026-07-25"
-    sha256: "8f0e82e33b530ad28905a3de5bdc3c43122d070bec35f1d251973eb4bfc618e0"
+    version: "2026-08-17"
+    sha256: "4e975abe1a7ae92ec2aa93d96743178a052368327fb244c57c31d9c860064133"
+    status: "current_local_review_render_visual_pass"

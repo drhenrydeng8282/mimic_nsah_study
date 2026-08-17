@@ -114,7 +114,7 @@ next_review_date: null
 - `physionet-data.mimiciv_3_1_icu`
 - `physionet-data.mimiciv_3_1_derived`
 
-研究衍生表写入 `mimic-study-498508.non_traumatic_sah_study`。MIMIC-Note 和 MIMIC-ED 不属于主队列实现。数据版本、访问日期、关键 BigQuery job ID 和聚合 QC 已登记于 `reproducibility/run-manifest.yaml` 与 `reproducibility/freeze-validation.md`。社区 derived 表直接使用 PhysioNet 发布的 MIMIC-IV 3.1 BigQuery 版本；本仓库未检出独立的本地 MIMIC-Code checkout，因此不存在可登记的本地 commit。
+研究衍生表写入 `mimic-study-505103.non_traumatic_sah_study`。MIMIC-Note 和 MIMIC-ED 不属于主队列实现。数据版本、访问日期、关键 BigQuery job ID 和聚合 QC 已登记于 `reproducibility/run-manifest.yaml` 与 `reproducibility/freeze-validation.md`。社区 derived 表直接使用 PhysioNet 发布的 MIMIC-IV 3.1 BigQuery 版本；本仓库未检出独立的本地 MIMIC-Code checkout，因此不存在可登记的本地 commit。
 
 主要可执行来源：
 

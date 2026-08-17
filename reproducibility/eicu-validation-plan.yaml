@@ -1,5 +1,5 @@
-plan_version: "1.2"
-status: "AUTHORIZED_RERUN_COMPLETED_2026-07-24"
+plan_version: "1.4"
+status: "AUTHORIZED_FROZEN_TRANSPORT_AND_APACHE_IVA_RERUN_COMPLETED_2026-08-10"
 validation_type: "different-setting exploratory assignment transport"
 evaluation_mode: pure_evaluation
 development_source: "MIMIC-IV 3.1"
@@ -18,16 +18,17 @@ primary_outputs:
   - cohort flow and assignment counts
   - assignment distance and margin distributions
   - hospital and ICU mortality by assigned phenotype
-  - external APACHE severity ordering
+  - corrected APACHE IVa severity ordering from one version-specific result per stay; historical mixed-version summaries remain superseded
   - hospital-cluster bootstrap intervals and leave-one-hospital-out influence analysis
 execution:
-  completed_at: "2026-07-24"
+  completed_at: "2026-08-10"
   mode: "pure frozen evaluation"
-  private_bundle_sha256: "63042d68a74643da9c902e4d1f6cd9d774e77d55b5f6e1269851bceb3371dd41"
+  private_bundle_sha256: "2c66f0542876ddcced9f233c8c03c98d40f204b7993a2e6d766b63333e80d959"
+  historical_private_bundle_sha256: "63042d68a74643da9c902e4d1f6cd9d774e77d55b5f6e1269851bceb3371dd41"
   source_commit: "0c837e0bdededebae58241df28a930f50c373d9f"
   source_run_id: "MIMIC-NSAH-PHENO-01-freeze-20260716"
   cohort_job_id: "ae05186f-1c43-4598-8e05-c2ce5ad852f0"
   hospital_cluster_bootstrap_iterations: 2000
   hospital_cluster_bootstrap_seed: 42
   leave_one_hospital_out_iterations: 66
-current_boundary: "The 2026-07-24 execution is reproducible for authorized users holding the exact private bundle; the public repository contains its hash and provenance, not the derived-sensitive parameters. The analysis remains exploratory and does not establish cluster-boundary replication."
+current_boundary: "The 2026-08-10 frozen assignment is reproducible for authorized users holding the exact private bundle; the public repository contains its hash and provenance, not the derived-sensitive parameters. Crude mortality ordering is reportable as exploratory assignment evaluation. Corrected APACHE IVa outputs provide convergent severity characterization, and stay-aligned de novo clustering provides a structural sensitivity analysis. Neither establishes exact cluster-boundary replication or confirmatory external validation."

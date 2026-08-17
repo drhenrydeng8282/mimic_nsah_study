@@ -99,10 +99,10 @@ issues:
     recommended_action: "Rebuild all PDFs from current sources, bind their hashes to source hashes, and visually inspect every page."
     owner: submission manager
     verification: "Generation manifest hashes match current sources/outputs and visual inspection records no rendering defect."
-    status: open
-    closure_evidence: "The prior PDFs passed visual inspection, but the 2026-07-24 authorized eICU rerun changed their source text; generation-manifest now marks them stale and prevents submission use."
-    closed_by: null
-    closed_at: null
+    status: resolved
+    closure_evidence: "All four PDFs were rebuilt from the current 2026-08-10 Markdown and figure sources on 2026-08-17. The generation manifest binds current source, resolved-intermediate, and output hashes; all 51 pages passed visual inspection, citation/text checks, and embedded-font checks."
+    closed_by: codex
+    closed_at: "2026-08-17"
   - id: "REV-20260725-007"
     severity: major
     gate_effect: blocks_ready

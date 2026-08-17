@@ -40,7 +40,7 @@ from scripts.phenotype_stability import (
 
 
 PLAN_PATH = REPOSITORY_ROOT / "reproducibility" / "k-robustness-outcome-masked-plan.md"
-DEFAULT_PROJECT = "mimic-study-498508"
+DEFAULT_PROJECT = "mimic-study-505103"
 DEFAULT_DATASET = "non_traumatic_sah_study"
 DEFAULT_INPUT_TABLE = f"{DEFAULT_PROJECT}.{DEFAULT_DATASET}.physiology_features_48h"
 COHORT_PREDICATE = "eligible_primary_analysis = 1"

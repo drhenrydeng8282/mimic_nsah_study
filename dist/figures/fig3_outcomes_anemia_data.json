@@ -1,0 +1,69 @@
+{
+  "mimic": [
+    {
+      "phenotype": 1,
+      "n": 694,
+      "hospital_mortality_rate": 0.0634005764,
+      "icu_mortality_rate": 0.0360230548,
+      "early_anemia_rate": 0.1210374640,
+      "any_rbc_transfusion_48h_rate": null
+    },
+    {
+      "phenotype": 2,
+      "n": 384,
+      "hospital_mortality_rate": 0.3255208333,
+      "icu_mortality_rate": 0.265625,
+      "early_anemia_rate": 0.4140625,
+      "any_rbc_transfusion_48h_rate": 0.0338541667
+    },
+    {
+      "phenotype": 3,
+      "n": 108,
+      "hospital_mortality_rate": 0.6111111111,
+      "icu_mortality_rate": 0.5092592593,
+      "early_anemia_rate": 0.6666666667,
+      "any_rbc_transfusion_48h_rate": null
+    }
+  ],
+  "eicu": [
+    {
+      "phenotype": 1,
+      "n": 539,
+      "hospital_deaths": 29,
+      "hospital_mortality_rate": 0.0538033395,
+      "icu_deaths": 15,
+      "icu_mortality_rate": 0.0278293135,
+      "early_anemia_n": 59,
+      "early_anemia_denominator": 527,
+      "early_anemia_rate": 0.1119544592,
+      "any_rbc_transfusion_48h_n": null,
+      "any_rbc_transfusion_48h_rate": null
+    },
+    {
+      "phenotype": 2,
+      "n": 222,
+      "hospital_deaths": 57,
+      "hospital_mortality_rate": 0.2567567568,
+      "icu_deaths": 36,
+      "icu_mortality_rate": 0.1621621622,
+      "early_anemia_n": 77,
+      "early_anemia_denominator": 220,
+      "early_anemia_rate": 0.35,
+      "any_rbc_transfusion_48h_n": 13,
+      "any_rbc_transfusion_48h_rate": 0.0585585586
+    },
+    {
+      "phenotype": 3,
+      "n": 82,
+      "hospital_deaths": 35,
+      "hospital_mortality_rate": 0.4268292683,
+      "icu_deaths": 24,
+      "icu_mortality_rate": 0.2926829268,
+      "early_anemia_n": 47,
+      "early_anemia_denominator": 81,
+      "early_anemia_rate": 0.5802469136,
+      "any_rbc_transfusion_48h_n": null,
+      "any_rbc_transfusion_48h_rate": null
+    }
+  ]
+}

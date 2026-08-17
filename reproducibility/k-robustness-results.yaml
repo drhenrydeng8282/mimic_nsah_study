@@ -8,7 +8,7 @@ interpretive_boundary: >-
   accessed outcomes previously. This reassessment cannot restore prospective
   outcome blinding and must not be described as independent.
 input:
-  table: "mimic-study-498508.non_traumatic_sah_study.physiology_features_48h"
+  table: "mimic-study-505103.non_traumatic_sah_study.physiology_features_48h"
   cohort_predicate: "eligible_primary_analysis = 1"
   rows: 1186
   unique_subjects: 1173

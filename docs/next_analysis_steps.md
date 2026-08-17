@@ -21,7 +21,7 @@ SQL 已生成 cohort 中间表后，下一步不要马上写结论。先按以�
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.cohort_flowchart_counts`
+FROM `mimic-study-505103.non_traumatic_sah_study.cohort_flowchart_counts`
 ORDER BY step;
 ```
 
@@ -35,7 +35,7 @@ ORDER BY step;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.feature_missingness_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.feature_missingness_summary`
 ORDER BY missing_rate DESC;
 ```
 
@@ -57,7 +57,7 @@ ORDER BY missing_rate DESC;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.oxygenation_source_missingness_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.oxygenation_source_missingness_summary`
 ORDER BY missing_rate DESC;
 ```
 
@@ -74,7 +74,7 @@ SELECT
     MIN(troponin_value) AS min_value,
     APPROX_QUANTILES(troponin_value, 4)[OFFSET(2)] AS median_value,
     MAX(troponin_value) AS max_value
-FROM `mimic-study-498508.non_traumatic_sah_study.troponin_0_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.troponin_0_48h`
 GROUP BY troponin_label, valueuom
 ORDER BY stays_covered DESC;
 ```
@@ -83,7 +83,7 @@ ORDER BY stays_covered DESC;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.pre_clustering_feasibility_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.pre_clustering_feasibility_summary`
 ORDER BY eligible_primary_analysis DESC;
 ```
 
@@ -106,7 +106,7 @@ SELECT
     AVG(CASE WHEN eligible_primary_analysis = 1 THEN CAST(hospital_mortality AS FLOAT64) END) AS mortality_primary,
     AVG(CASE WHEN eligible_primary_analysis = 1 THEN CAST(early_anemia_all AS FLOAT64) END) AS anemia_primary,
     AVG(CASE WHEN eligible_primary_analysis = 1 THEN CAST(any_rbc_transfusion_48h AS FLOAT64) END) AS rbc_primary
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`;
 ```
 
 ## 2. 导出最终宽表
@@ -115,7 +115,7 @@ FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`;
 ```
 
 保存为本地 CSV，例如：
@@ -249,7 +249,7 @@ K=4 作为高分辨率敏感性分析的条件：
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_baseline_characteristics`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_baseline_characteristics`
 ORDER BY variable_type, variable, level, phenotype;
 ```
 
@@ -265,11 +265,11 @@ ORDER BY variable_type, variable, level, phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_gcs_motor_distribution`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_gcs_motor_distribution`
 ORDER BY phenotype, gcs_motor_min_48h;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_gcs_sensitivity_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_gcs_sensitivity_summary`
 ORDER BY feature_set, phenotype;
 ```
 
@@ -290,7 +290,7 @@ SELECT
     MIN(adjusted_rand_index_vs_primary) AS min_ari,
     AVG(same_ordered_label_rate) AS mean_same_label_rate,
     MIN(min_cluster_n) AS min_cluster_n_any_bootstrap
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_bootstrap_stability`;
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_bootstrap_stability`;
 ```
 
 判断：
@@ -304,7 +304,7 @@ FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_bootstrap_stability`;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_prediction_metrics`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_prediction_metrics`
 ORDER BY model;
 ```
 
@@ -320,11 +320,11 @@ ORDER BY model;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_shap_feature_importance`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_shap_feature_importance`
 ORDER BY rank_by_mean_abs;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_shap_phenotype_contributions`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_shap_phenotype_contributions`
 ORDER BY phenotype, mean_abs_shap_log_odds DESC;
 ```
 
@@ -340,15 +340,15 @@ ORDER BY phenotype, mean_abs_shap_log_odds DESC;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_survival_km_curve`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_survival_km_curve`
 ORDER BY phenotype, time_days;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_survival_logrank`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_survival_logrank`
 ORDER BY phenotype_a, phenotype_b;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_survival_cox_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_survival_cox_models`
 ORDER BY model, term;
 ```
 
@@ -364,7 +364,7 @@ ORDER BY model, term;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_feature_heatmap`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_feature_heatmap`
 ORDER BY phenotype, feature;
 ```
 
@@ -379,7 +379,7 @@ ORDER BY phenotype, feature;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_process_of_care_audit`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_process_of_care_audit`
 ORDER BY variable_type, variable, group;
 
 SELECT
@@ -392,7 +392,7 @@ SELECT
     n,
     events,
     note
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_process_of_care_adjusted_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_process_of_care_adjusted_models`
 WHERE term LIKE 'C(phenotype)%'
 ORDER BY model, term;
 
@@ -405,7 +405,7 @@ SELECT
     p_value,
     n,
     events
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_survival_cox_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_survival_cox_models`
 WHERE model = 'cox_phenotype_process_of_care_exploratory'
   AND term LIKE 'phenotype%'
 ORDER BY term;
@@ -424,7 +424,7 @@ ORDER BY term;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_regression_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_regression_models`
 ORDER BY model, term;
 ```
 
@@ -439,7 +439,7 @@ ORDER BY model, term;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_severity_score_adjusted_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_severity_score_adjusted_models`
 ORDER BY model, term;
 ```
 
@@ -455,7 +455,7 @@ SELECT
     p_value,
     n,
     events
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_severity_score_adjusted_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_severity_score_adjusted_models`
 WHERE term LIKE 'C(phenotype)%'
 ORDER BY model, term;
 ```
@@ -472,7 +472,7 @@ ORDER BY model, term;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_anemia_stratified_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_anemia_stratified_models`
 ORDER BY phenotype;
 ```
 
@@ -489,7 +489,7 @@ ORDER BY phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_sensitivity_cohort_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_sensitivity_cohort_summary`
 ORDER BY analysis, phenotype;
 ```
 
@@ -505,7 +505,7 @@ ORDER BY analysis, phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_epvs_sensitivity_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_epvs_sensitivity_summary`
 ORDER BY feature_set, phenotype;
 ```
 
@@ -520,11 +520,11 @@ ORDER BY feature_set, phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_hb_free_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_hb_free_sensitivity`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_hb_free_centers_zscore`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_hb_free_centers_zscore`
 ORDER BY phenotype;
 ```
 
@@ -540,11 +540,11 @@ ORDER BY phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_inr_free_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_inr_free_sensitivity`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_inr_free_centers_zscore`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_inr_free_centers_zscore`
 ORDER BY phenotype;
 ```
 
@@ -560,11 +560,11 @@ ORDER BY phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_complete_case_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_complete_case_sensitivity`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_complete_case_centers_zscore`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_complete_case_centers_zscore`
 ORDER BY phenotype;
 ```
 
@@ -580,11 +580,11 @@ ORDER BY phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_complete_case_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_log_pca_complete_case_sensitivity`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_complete_case_centers_zscore`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_log_pca_complete_case_centers_zscore`
 ORDER BY phenotype;
 ```
 
@@ -599,11 +599,11 @@ ORDER BY phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_24h_window_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_24h_window_sensitivity`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_24h_window_centers_zscore`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_24h_window_centers_zscore`
 ORDER BY phenotype;
 ```
 
@@ -619,23 +619,23 @@ ORDER BY phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_summary`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_outcomes`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_outcomes`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_severity_validation`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_severity_validation`
 ORDER BY variable, phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_regression`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_regression`
 ORDER BY model, term;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_severity_score_adjusted_models`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_strict_aneurysm_subgroup_severity_score_adjusted_models`
 ORDER BY model, term;
 ```
 
@@ -652,7 +652,7 @@ ORDER BY model, term;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_external_severity_validation`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_external_severity_validation`
 ORDER BY variable, phenotype;
 ```
 
@@ -667,19 +667,19 @@ ORDER BY variable, phenotype;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_lpa_fit_indices`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_lpa_fit_indices`
 ORDER BY covariance_type, k;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_lpa_outcome_summary_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_lpa_outcome_summary_sensitivity`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_lpa_centers_zscore_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_lpa_centers_zscore_sensitivity`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_lpa_severity_validation_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_lpa_severity_validation_sensitivity`
 ORDER BY variable, phenotype;
 ```
 
@@ -699,7 +699,7 @@ SELECT
     best_bic_model,
     selected_k3_model,
     upgrade_to_primary_candidate
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_lpa_fit_indices`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_lpa_fit_indices`
 ORDER BY bic;
 ```
 
@@ -718,11 +718,11 @@ ORDER BY bic;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_kmeans_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_log_pca_kmeans_sensitivity`
 ORDER BY phenotype;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_kmeans_loadings`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_log_pca_kmeans_loadings`
 ORDER BY principal_component, feature;
 
 SELECT
@@ -731,7 +731,7 @@ SELECT
     MIN(adjusted_rand_index_vs_log_pca) AS min_ari,
     AVG(same_ordered_label_rate) AS mean_same_label_rate,
     MIN(min_cluster_n) AS min_cluster_n_any_bootstrap
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_kmeans_bootstrap_stability`;
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_log_pca_kmeans_bootstrap_stability`;
 ```
 
 判断：
@@ -747,7 +747,7 @@ FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_log_pca_kmeans_bootst
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_raw_kmeans_outcome_summary_sensitivity`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_raw_kmeans_outcome_summary_sensitivity`
 ORDER BY phenotype;
 
 SELECT
@@ -756,7 +756,7 @@ SELECT
     MIN(adjusted_rand_index_vs_primary) AS min_ari,
     AVG(same_ordered_label_rate) AS mean_same_label_rate,
     MIN(min_cluster_n) AS min_cluster_n_any_bootstrap
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_raw_kmeans_bootstrap_stability_sensitivity`;
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_raw_kmeans_bootstrap_stability_sensitivity`;
 ```
 
 判断：
@@ -775,7 +775,7 @@ SELECT
     COUNTIF(has_aneurysm_procedure = 1) AS aneurysm_proc_n,
     COUNTIF(nsah_evidence_level = 2) AS evidence2_n,
     COUNTIF(nsah_evidence_level = 3) AS evidence3_n
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
 WHERE eligible_primary_analysis = 1;
 
 SELECT
@@ -799,7 +799,7 @@ ORDER BY icd_version, icd_code;
 
 ```sql
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.phenotype_candidate_feature_audit`
+FROM `mimic-study-505103.non_traumatic_sah_study.phenotype_candidate_feature_audit`
 ORDER BY missing_rate DESC;
 ```
 

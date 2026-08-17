@@ -27,9 +27,9 @@
   - `physionet-data.mimiciv_3_1_icu`
   - `physionet-data.mimiciv_3_1_derived`
 - 项目中间表与最终表位置：
-  - `mimic-study-498508.non_traumatic_sah_study`
+  - `mimic-study-505103.non_traumatic_sah_study`
 
-建议所有当前主研究中间表使用 `CREATE OR REPLACE TABLE mimic-study-498508.non_traumatic_sah_study.<table_name>`。既往 `asah_study` 结果应保留为历史 aSAH 分析或敏感性资料，不作为当前 non-traumatic SAH 主结果位置。
+建议所有当前主研究中间表使用 `CREATE OR REPLACE TABLE mimic-study-505103.non_traumatic_sah_study.<table_name>`。既往 `asah_study` 结果应保留为历史 aSAH 分析或敏感性资料，不作为当前 non-traumatic SAH 主结果位置。
 
 ## 3. Cohort 定义
 

@@ -387,9 +387,23 @@ def md_to_html(md_content):
 
 def wrap_figures(html):
     """Wrap <img> + caption into <figure> containers for proper layout."""
+    caption_label = r"(?:Supplementary\s+Figure|Figure|Fig\.|附图|图)"
+    pandoc_figure_pattern = (
+        r'<figure>\s*(<img\b[\s\S]*?/>)\s*'
+        r'(?:<figcaption\b[^>]*>[\s\S]*?</figcaption>)?\s*</figure>\s*'
+        rf'<p>(<(?:strong|b)>({caption_label}\s*[^<]+)</(?:strong|b)>[\s\S]*?)</p>'
+    )
+    pandoc_replacement = (
+        r'<figure>\n'
+        r'  \1\n'
+        r'  <figcaption>\2</figcaption>\n'
+        r'</figure>'
+    )
+    html = re.sub(pandoc_figure_pattern, pandoc_replacement, html)
+
     pattern = (
-        r'<p><img (.*?)/?></p>\s*\n?\s*'
-        r'<p>(<(?:strong|b)>((?:Supplementary\s+Figure|Figure|附图|图)\s*[^<]+)</(?:strong|b)>.*?)</p>'
+        r'<p><img ([\s\S]*?)/?></p>\s*'
+        rf'<p>(<(?:strong|b)>({caption_label}\s*[^<]+)</(?:strong|b)>[\s\S]*?)</p>'
     )
     replacement = (
         r'<figure>\n'
@@ -442,6 +456,7 @@ def convert_resolved_html(
         full_html = resolved_file.read()
     if re.search(r"\[@[A-Za-z0-9_:-]+", full_html):
         raise RuntimeError("Resolved HTML still contains unresolved Pandoc citation keys.")
+    full_html = wrap_figures(full_html)
     full_html = full_html.replace("</head>", f"<style>{css}</style>\n</head>", 1)
     pdf_dir = os.path.dirname(pdf_path)
     if pdf_dir:

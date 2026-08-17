@@ -200,13 +200,13 @@ id="early-physiological-phenotypes-and-outcomes-in-critically-ill-adults-with-no
 physiological phenotypes and outcomes in critically ill adults with
 non-traumatic subarachnoid hemorrhage</h1>
 <h2 id="take-home-message">Take-home message</h2>
-<p>Among eligible ICU stays for non-traumatic subarachnoid hemorrhage,
-clustering eight routine physiological measures during the first 48 h
-yielded three early-course groups with stepwise increases in observed
-hospital mortality. Applying the frozen MIMIC assignment rule to eICU
-preserved the crude mortality ordering, but de novo clustering did not
-reproduce the same boundaries. The adjusted anemia-mortality association
-was sensitive to whether clustering included hemoglobin.</p>
+<p>Among eligible ICU stays with non-traumatic subarachnoid hemorrhage,
+a stable working three-cluster resolution of eight 0-48 h physiological
+measures yielded groups with stepwise observed hospital mortality.
+Frozen MIMIC assignment in eICU preserved crude mortality ordering; de
+novo eICU clustering showed moderate, not exact, partition agreement.
+The adjusted anemia-mortality association depended on whether clustering
+included hemoglobin.</p>
 <h2 id="structured-abstract">Structured abstract</h2>
 <h3 id="purpose">Purpose</h3>
 <p>To derive data-driven 0-48 h neuro-systemic physiological phenotypes
@@ -216,34 +216,33 @@ anemia-estimate sensitivity to phenotype specification, and explore
 frozen eICU assignment.</p>
 <h3 id="methods">Methods</h3>
 <p>This post-outcome exploratory analysis included 1,186 MIMIC-IV 3.1
-ICU stays from 1,173 patients and 843 eICU-CRD 2.0 patients. Creatinine
-and INR were log-transformed; eight variables were median-imputed,
-standardized, PCA-reduced, and K-means-clustered. K=3 was frozen after
-outcome review. K=2-5 comparisons used internal metrics and minimum
-cluster size; K=3 patient-grouped stability and clinical
-interpretability were assessed. Mortality informed neither K selection,
-fitting, nor label ordering. Stay-level logistic regression estimated
-associations; P values were unadjusted for multiplicity. Deaths during
-ascertainment precluded landmark prediction. Post hoc exploratory
-hemoglobin-free re-derivation assessed anemia. Frozen MIMIC transforms
-and centroids assigned eICU phenotypes.</p>
+ICU stays from 1,173 patients and 843 eICU-CRD 2.0 patients. Eight 0-48
+h variables underwent transformation, imputation, standardization, PCA,
+and K-means. A post-outcome-access, outcome-masked reassessment compared
+K=2-5 using internal metrics, cluster size, grouped bootstrap, and seed
+stability. K=3 was retained as a working, not uniquely optimal,
+resolution; mortality was neither an input nor a label-ordering
+variable. Logistic associations and hemoglobin-free re-derivation were
+exploratory. Deaths during ascertainment precluded landmark prediction.
+Frozen MIMIC transforms and centroids assigned eICU phenotypes.</p>
 <h3 id="results">Results</h3>
 <p>P1 (n=694) was relatively preserved, P2 (n=384) had severe
 neurological dysfunction, and P3 (n=108) had neurological and
 multisystem dysfunction. Hospital mortality was 6.34%, 32.55%, and
-61.11%. Adjusted odds ratios versus P1 were 7.59 (95% CI 5.07-11.36) for
-P2 and 21.21 (12.08-37.26) for P3. Mean patient-grouped bootstrap
-adjusted Rand index was 0.8554. Adjusted anemia odds ratios were 0.99
-(0.68-1.44) with hemoglobin-containing phenotypes and 1.54 (1.06-2.22)
-after hemoglobin-free re-derivation. Frozen eICU assignment gave
-P1/P2/P3 counts of 539, 222, and 82; mortality was 5.4%/25.7%/42.7%.</p>
+61.11%. Adjusted odds ratios versus P1 were 7.59 (95% CI 5.07-11.36) and
+21.21 (12.08-37.26). K=2 and K=3 met frozen structural rules; K=3
+bootstrap ARI was 0.856 mean and 0.866 median. Adjusted anemia odds
+ratios were 0.99 (0.68-1.44) with hemoglobin-containing phenotypes and
+1.54 (1.06-2.22) after hemoglobin-free re-derivation. Frozen eICU
+assignment gave mortality of 5.4%/25.7%/42.7%; de novo agreement was
+moderate (ARI=0.605).</p>
 <h3 id="conclusion">Conclusion</h3>
-<p>Eligible ICU stays formed three groups with stepwise observed
-mortality. Frozen eICU assignment preserved crude ordering, not cluster
-boundaries. Anemia-mortality estimates were specification-sensitive.
-Independent prospective validation with a prespecified time anchor is
-needed; these data support neither bedside prediction nor
-treatment-effect estimation.</p>
+<p>The working K=3 resolution formed groups with stepwise observed
+mortality; K=2 remained admissible. Frozen eICU assignment preserved
+crude ordering, with moderate but incomplete de novo partition
+agreement. Anemia-mortality estimates were specification-sensitive.
+Prospective time-anchored validation is needed; these data support
+neither bedside prediction nor treatment-effect estimation.</p>
 <p><strong>Keywords:</strong> subarachnoid hemorrhage; critical care;
 phenotyping; unsupervised learning; transportability.</p>
 <h2 id="introduction">Introduction</h2>
@@ -257,28 +256,33 @@ consciousness <span class="citation"
 data-cites="hunt1968surgicalrisk teasdale1988wfns teasdale1974gcs">[<a
 href="#ref-hunt1968surgicalrisk" role="doc-biblioref">2</a>–<a
 href="#ref-teasdale1974gcs" role="doc-biblioref">4</a>]</span>. These
-tools primarily capture neurological severity but do not incorporate the
-range of systemic measurements routinely collected in the ICU.</p>
+long-established scales remain represented in contemporary aneurysmal
+SAH guidance <span class="citation"
+data-cites="vergouwen2026esoeansesmint">[<a
+href="#ref-vergouwen2026esoeansesmint"
+role="doc-biblioref">5</a>]</span>, but they primarily describe clinical
+neurological status rather than the broader systemic physiology
+routinely measured in the ICU.</p>
 <p>Studies of aneurysmal SAH describe systemic inflammation that may
 contribute to intracranial and extracranial injury <span
 class="citation" data-cites="chai2023inflammation">[<a
-href="#ref-chai2023inflammation" role="doc-biblioref">5</a>]</span> and
+href="#ref-chai2023inflammation" role="doc-biblioref">6</a>]</span> and
 frequent anemia during acute care <span class="citation"
 data-cites="rosenberg2013anemia">[<a href="#ref-rosenberg2013anemia"
-role="doc-biblioref">6</a>]</span>. We therefore examined neurological
+role="doc-biblioref">7</a>]</span>. We therefore examined neurological
 measurements together with renal, hematologic, circulatory, respiratory,
-and coagulation variables in NSAH. APACHE and SOFA summarize general
-illness severity and organ dysfunction, respectively, but were not
-developed to identify NSAH-specific physiological patterns <span
+and coagulation variables in NSAH. APACHE and SOFA were developed as
+general critical-care severity and organ-dysfunction scores,
+respectively, rather than as NSAH-specific phenotyping tools <span
 class="citation" data-cites="knaus1985apacheii vincent1996sofa">[<a
-href="#ref-knaus1985apacheii" role="doc-biblioref">7</a>, <a
-href="#ref-vincent1996sofa" role="doc-biblioref">8</a>]</span>.</p>
+href="#ref-knaus1985apacheii" role="doc-biblioref">8</a>, <a
+href="#ref-vincent1996sofa" role="doc-biblioref">9</a>]</span>.</p>
 <p>Unsupervised analyses have identified clinically distinct subgroups
 in sepsis and acute respiratory distress syndrome <span class="citation"
 data-cites="seymour2019sepsisphenotypes calfee2014ardssubphenotypes">[<a
-href="#ref-seymour2019sepsisphenotypes" role="doc-biblioref">9</a>, <a
+href="#ref-seymour2019sepsisphenotypes" role="doc-biblioref">10</a>, <a
 href="#ref-calfee2014ardssubphenotypes"
-role="doc-biblioref">10</a>]</span>. We applied this approach to early
+role="doc-biblioref">11</a>]</span>. We applied this approach to early
 multimodal physiology in neurocritical care. We examined whether
 data-driven early physiological phenotypes in NSAH differed in observed
 in-hospital mortality and explored whether applying the frozen MIMIC-IV
@@ -293,15 +297,16 @@ sources</h3>
 credentialed-access ICU databases: MIMIC-IV version 3.1, covering
 admissions during 2008-2022 <span class="citation"
 data-cites="johnson2023mimiciv johnson2024mimiciv31">[<a
-href="#ref-johnson2023mimiciv" role="doc-biblioref">11</a>, <a
-href="#ref-johnson2024mimiciv31" role="doc-biblioref">12</a>]</span>,
+href="#ref-johnson2023mimiciv" role="doc-biblioref">12</a>, <a
+href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>]</span>,
 and eICU-CRD version 2.0, covering 2014-2015 <span class="citation"
 data-cites="pollard2018eicu pollard2019eicu20">[<a
-href="#ref-pollard2018eicu" role="doc-biblioref">13</a>, <a
-href="#ref-pollard2019eicu20" role="doc-biblioref">14</a>]</span>. Both
-resources are distributed through PhysioNet <span class="citation"
-data-cites="goldberger2000physionet">[<a
-href="#ref-goldberger2000physionet" role="doc-biblioref">15</a>]</span>.
+href="#ref-pollard2018eicu" role="doc-biblioref">14</a>, <a
+href="#ref-pollard2019eicu20" role="doc-biblioref">15</a>]</span>. Both
+versioned resources are distributed through PhysioNet <span
+class="citation" data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
+href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
+href="#ref-pollard2019eicu20" role="doc-biblioref">15</a>]</span>.
 MIMIC-IV was the derivation cohort; eICU-CRD was used for exploratory
 frozen transport of the MIMIC-derived phenotype-assignment rule.
 Database access followed the required training and data-use agreements.
@@ -320,18 +325,18 @@ stay was at least 24 h and no more than two of eight core physiological
 variables were missing. In MIMIC, the analysis unit was one ICU stay per
 hospital admission; a patient could contribute more than one admission,
 and resampling was grouped by <code>subject_id</code>. MIMIC patients
-were identified using ICD-9 code 430 or ICD-10 I60.x codes. Admissions
-with traumatic subarachnoid hemorrhage evidence, multiple ICU stays, or
-at least 5 units of red blood cells recorded within 24 h of ICU
-admission were excluded. The transfusion threshold was study specific
-rather than a validated definition; an include-all MIMIC sensitivity
-analysis added no otherwise eligible cases. In eICU, ICD-9 code 430,
-admission diagnosis text, or diagnosis table entries identified
-candidate NSAH, and only the first ICU stay per unique patient was
-retained. Traumatic cases were excluded, but no red-cell threshold was
-applied because eICU transfusion units were heterogeneous. Neither
-database-specific identification algorithm was formally validated
-against manual chart review.</p>
+were identified using ICD-9 code 430 or ICD-10 I60.x codes. For each
+eligible admission, only the first ICU stay was retained. Admissions
+with traumatic subarachnoid hemorrhage evidence or at least 5 units of
+red blood cells recorded within 24 h of ICU admission were excluded. The
+transfusion threshold was study specific rather than a validated
+definition; an include-all MIMIC sensitivity analysis added no otherwise
+eligible cases. In eICU, ICD-9 code 430, admission diagnosis text, or
+diagnosis table entries identified candidate NSAH, and only the first
+ICU stay per unique patient was retained. Traumatic cases were excluded,
+but no red-cell threshold was applied because eICU transfusion units
+were heterogeneous. Neither database-specific identification algorithm
+was formally validated against manual chart review.</p>
 <h3 id="variables-and-preprocessing">Variables and preprocessing</h3>
 <p>The final feature set comprised minimum GCS motor score, minimum mean
 arterial pressure, maximum shock index, minimum oxygen saturation,
@@ -350,15 +355,28 @@ derivation and transport assessment</h3>
 <p>Principal component analysis reduced the standardized feature space
 before K-means clustering. Three retained components explained 56.41% of
 total variance. K-means used <code>random_state = 42</code> and
-<code>n_init = 100</code> in this three-component space. The frozen
-rerun compared K=2 to K=5 using silhouette, Calinski-Harabasz, and
-Davies-Bouldin indices, minimum cluster size, subject-grouped bootstrap
-stability, and clinical interpretation. K=3 was retained as the
-exploratory main specification, not as a prespecified choice. After
+<code>n_init = 100</code> in this three-component space. After outcome
+access, a computational reassessment restricted its input to
+<code>subject_id</code> and the eight clustering features; mortality,
+other outcomes, treatments, and severity scores were unavailable to that
+run. Before execution, the comparison was frozen for K=2 to K=5:
+silhouette, Calinski-Harabasz and Davies-Bouldin indices; a 5%
+minimum-cluster warning threshold; 200 patient-grouped full-pipeline
+bootstrap resamples with overall ARI and aligned cluster Jaccard; 100
+seed repeats; and assignment margins. Median ARI &lt;0.70 or any cluster
+median Jaccard &lt;0.75 precluded a structural-stability claim. These
+criteria were diagnostic rather than an automatic selection rule. K=3
+was retained post hoc as the exploratory working resolution because it
+met the size and stability criteria and separated neurologically
+predominant from multisystem-abnormal profiles, while avoiding the small
+clusters at K=4-5. K=2 was also structurally admissible and had better
+silhouette and bootstrap stability, so K=3 is not presented as uniquely
+optimal. Restricting the reassessment inputs does not restore
+prospective outcome blinding or make it an independent analysis. After
 clustering, a direction-weighted physiological severity score calculated
 from standardized cluster centers ordered the labels P1 to P3. Mortality
-was not used to fit the clusters or order the labels. Original variables
-were used to describe the groups.</p>
+was not included in PCA or K-means and was not used to order the labels.
+Original variables were used to describe the groups.</p>
 <p>The exploratory eICU assessment followed a frozen-transport design.
 MIMIC-derived imputation medians, transformations, scaling parameters,
 PCA projection, and phenotype centroids were exported to a versioned,
@@ -369,10 +387,16 @@ not distributed publicly, but its SHA-256 hash, source commit, run
 identifier, and BigQuery job provenance were recorded to support
 authorized audit and exact replay of this execution. Because
 unsupervised clusters are data-dependent, interpretation focused on
-mortality and severity ordering rather than replication of patient-level
-cluster membership. Assigned groups were evaluated against mortality and
-eICU-provided severity variables not used for assignment. De novo eICU
-clustering was only a structural sensitivity analysis.</p>
+crude outcome and descriptive ordering rather than exact replication of
+patient-level cluster membership. De novo eICU clustering was only a
+structural sensitivity analysis; labels were joined to frozen
+assignments by <code>patientunitstayid</code> before partition metrics
+were calculated. For convergent severity characterization, one APACHE
+IVa result per stay was selected after version restriction, and acute
+physiology score, APACHE IVa score, and predicted ICU and hospital
+mortality were summarized across assigned phenotypes. These APACHE
+outputs were not clustering inputs and were not treated as independent
+validation of phenotype boundaries.</p>
 <h3 id="outcomes-and-statistical-analysis">Outcomes and statistical
 analysis</h3>
 <p>The primary outcome was in-hospital mortality. Secondary outcomes
@@ -393,9 +417,11 @@ repeated the anemia model. Tests were two-sided and P values were
 unadjusted for multiplicity; interpretation emphasized estimates and
 confidence intervals. Regression confidence intervals used stay-level
 model covariance and were not clustered by <code>subject_id</code>.
-Other sensitivity analyses included complete-case, strict aneurysm, ICU
-stay &gt;=48 h, 0-24 h, INR-free, K=4, and 200 subject-grouped bootstrap
-analyses. Hospital dependence in eICU was assessed with a
+Other sensitivity analyses included complete-case, a higher-specificity
+etiologic-evidence subgroup, ICU stay &gt;=48 h, 0-24 h, INR-free, K=4,
+and 200 subject-grouped bootstrap analyses. The etiologic-evidence
+subgroup included nonspecific ICD-9 code 430 and was not a validated
+aSAH phenotype. Hospital dependence in eICU was assessed with a
 2,000-replicate cluster bootstrap and leave-one-hospital-out
 analysis.</p>
 <h2 id="results-1">Results</h2>
@@ -410,90 +436,115 @@ the derivation cohort: maximum INR was missing in 5.48%, and all other
 core features were missing in &lt;=0.08%.</p>
 <p>The derivation and transport cohort flows are shown in Fig. 1.</p>
 <p><img src="figures/fig1_cohort_flowchart.png"
-alt="Cohort flowchart and analysis design" /> <strong>Fig. 1</strong>
-Cohort selection and analysis design. Counts were derived from BigQuery
-intermediate cohort-flow tables. The lower panel summarizes MIMIC
-phenotype derivation, descriptive association analyses, and exploratory
-eICU frozen transport. The eICU analysis assessed severity and mortality
-ordering after frozen assignment; it did not reproduce cluster
-boundaries and is not confirmatory external validation. APACHE, Acute
-Physiology and Chronic Health Evaluation; ICU, intensive care unit; LOS,
-length of stay; RBC, red blood cell; SAH, subarachnoid hemorrhage</p>
+alt="Cohort flowchart and analysis design" /><br />
+<strong>Fig. 1</strong> Cohort selection and analysis design. Counts
+were derived from BigQuery intermediate cohort-flow tables. The lower
+panel summarizes MIMIC phenotype derivation, descriptive association
+analyses, and exploratory eICU frozen transport. The eICU analysis
+assessed crude outcome ordering after frozen assignment and structural
+concordance in a de novo sensitivity analysis; it is not confirmatory
+external validation and does not establish exact boundary replication.
+ICU, intensive care unit; LOS, length of stay; RBC, red blood cell; SAH,
+subarachnoid hemorrhage</p>
 <p>The three retained principal components explained 56.41% of total
-variance. The K=3 solution identified three clinically interpretable
+variance. Internal indices did not identify a unique K. K=2 had the
+highest silhouette (0.446) and Calinski-Harabasz value (592.4). Compared
+with K=3, K=4 had a slightly higher silhouette (0.341 vs 0.333) and
+lower Davies-Bouldin value (1.126 vs 1.155), but its smallest cluster
+contained 57 stays (4.8%), below the frozen 5% warning threshold; K=5
+had a lower silhouette (0.252) and a smallest cluster of 44 stays
+(3.7%). K=3 retained a smallest group of 108 stays (9.1%). Under the
+frozen composite structural rules, only K=2 and K=3 were admissible; K=4
+failed the minimum-size and cluster-Jaccard criteria, and K=5 failed
+size, ARI, and Jaccard criteria.</p>
+<p>The working K=3 solution identified three clinically interpretable
 phenotypes (Fig. 2). P1 included 694 stays (58.5%) and had mild
 neurological and systemic impairment. P2 included 384 stays (32.4%) and
 had severe neurological impairment with relatively preserved systemic
 physiology. P3 included 108 stays (9.1%) and combined severe
 neurological impairment with hypotension, elevated shock index,
 hypoxemia, renal dysfunction, coagulopathy, thrombocytopenia, and lower
-hemoglobin. A 200-iteration, patient-grouped full-pipeline bootstrap
-supported good overall partition stability (mean adjusted Rand index,
-0.8554).</p>
+hemoglobin. In 200 patient-grouped full-pipeline bootstrap resamples,
+mean and median ARI were 0.856 and 0.866; median aligned Jaccard values
+were 0.947, 0.870, and 0.864 for P1-P3. All 100 alternative seeds
+reproduced the reference K=3 partition (ARI=1.000).</p>
 <p><img src="figures/fig2_primary_log_pca_heatmap.png"
-alt="Phenotype heatmap" /> <strong>Fig. 2</strong> Early physiological
-profiles of the three MIMIC-derived phenotypes. Cell values are
-standardized cluster centers; negative and positive values indicate
-measurements below and above the MIMIC derivation-cohort mean,
-respectively. Raw medians and interquartile ranges are reported in ESM
-Table 8. Hb, hemoglobin; GCS, Glasgow Coma Scale; MAP, mean arterial
-pressure; SpO2, peripheral oxygen saturation; INR, international
-normalized ratio; P, phenotype</p>
+alt="Phenotype heatmap" /><br />
+<strong>Fig. 2</strong> Early physiological profiles of the three
+MIMIC-derived phenotypes. Cell values are standardized cluster centers;
+negative and positive values indicate measurements below and above the
+MIMIC derivation-cohort mean, respectively. Raw medians and
+interquartile ranges are reported in Table S9. Hb, hemoglobin; GCS,
+Glasgow Coma Scale; MAP, mean arterial pressure; SpO2, peripheral oxygen
+saturation; INR, international normalized ratio; P, phenotype</p>
 <h3 id="outcomes-and-anemia">Outcomes and anemia</h3>
 <p>Mortality increased across phenotypes (Fig. 3). In-hospital mortality
 was 6.34% in P1, 32.55% in P2, and 61.11% in P3. ICU mortality followed
 the same order: 3.60%, 26.56%, and 50.93%, respectively.</p>
 <p><img src="figures/fig3_outcomes_anemia.png"
-alt="Outcome and anemia patterns" /> <strong>Fig. 3</strong> Outcome,
-anemia, and early red blood cell transfusion patterns across
-MIMIC-derived phenotypes. Panels show (a) in-hospital mortality, (b) ICU
-mortality, (c) early anemia, and (d) red blood cell transfusion during
-0-48 h. Bars show n/N (%) with 95% Wilson confidence intervals; colors,
-hatches, and direct labels identify phenotypes. Phenotype-specific red
-blood cell transfusion rates based on fewer than 10 events are
-suppressed. Red blood cell transfusion is a descriptive process variable
-and should not be interpreted as a treatment-effect estimate. ICU,
-intensive care unit; P, phenotype</p>
+alt="MIMIC and eICU outcome and anemia patterns" /><br />
+<strong>Fig. 3</strong> MIMIC/eICU phenotype patterns. Left panels show
+MIMIC hospital mortality (a), ICU mortality (c), early anemia (e), and
+0-48 h RBC transfusion (g); right panels show exploratory eICU
+frozen-assignment hospital mortality (b), ICU mortality (d), early
+anemia (f), and 0-48 h RBC transfusion (h). Reportable proportions (a-f;
+g-h, P2 only) are n/N (%); black error bars show 95% Wilson confidence
+intervals. Early-anemia denominators are patients with observed
+hemoglobin; RBC counts and rates in P1 and P3 are suppressed in both
+databases (&lt;10 events). RBC is descriptive; eICU shows crude
+ordering, not confirmatory validation or cluster-boundary replication.
+ICU, intensive care unit; RBC, red blood cell</p>
 <p>In the implemented exploratory logistic model, the adjusted odds
 ratios versus P1 were 7.59 (95% CI 5.07-11.36) for P2 and 21.21 (95% CI
 12.08-37.26) for P3. Early anemia was more frequent in P2 and P3. The
-anemia odds ratio was 0.99 (95% CI 0.68-1.44; unadjusted P = 0.955) when
-the model included the hemoglobin-containing phenotypes. After
-phenotypes were re-derived without hemoglobin, the anemia odds ratio was
-1.54 (95% CI 1.06-2.22; unadjusted P = 0.022). The process-of-care model
-was rank deficient and was not interpreted.</p>
+anemia odds ratio was 0.99 (95% CI 0.68-1.44; Wald P = 0.955) when the
+model included the hemoglobin-containing phenotypes. After phenotypes
+were re-derived without hemoglobin, the anemia odds ratio was 1.54 (95%
+CI 1.06-2.22; Wald P = 0.022). P values were not adjusted for
+multiplicity. The process-of-care model was rank deficient and was not
+interpreted.</p>
 <h3 id="exploratory-external-transport-assessment">Exploratory external
 transport assessment</h3>
 <p>The eICU transport cohort included 843 patients from 66 hospitals.
-Frozen assignment placed 539 patients in P1, 222 in P2, and 82 in P3.
-Observed hospital mortality was 5.4%, 25.7%, and 42.7%, respectively.
-Before feature-completeness eligibility, INR was missing in 446 of 903
-patients (49.4%); 390 of 843 transported patients (46.3%) required a
-MIMIC-derived median. ICU mortality, early anemia, and red blood cell
-transfusion followed the same crude order.</p>
-<p>The assigned groups also had ordered eICU severity measures that were
-not used for assignment. Median APACHE scores were 36, 57, and 79 across
-P1, P2, and P3; Spearman rho was 0.480. Acute Physiology Score and
-predicted hospital mortality showed the same direction.</p>
+Frozen assignment placed 539 patients in P1, 222 in P2, and 82 in P3
+(Fig. 3). Observed hospital mortality was 5.4%, 25.7%, and 42.7%,
+respectively. Before feature-completeness eligibility, INR was missing
+in 446 of 903 patients (49.4%); 390 of 843 transported patients (46.3%)
+required a MIMIC-derived median. ICU mortality, early anemia, and
+recorded red blood cell transfusion followed the same crude order. Early
+anemia was evaluable in 828 patients and occurred in 59/527 (11.2%),
+77/220 (35.0%), and 47/81 (58.0%) across P1-P3.</p>
 <p>Hospital-clustered 95% intervals preserved separation (P2-P1 risk
-difference, 20.3 percentage points [15.1-25.8]; P3-P1, 37.3
+difference, 20.3 percentage points [14.9-25.9]; P3-P1, 37.3
 [27.0-47.4]), and mortality ordering remained in all 66
-leave-one-hospital-out analyses (ESM Table 10A).</p>
+leave-one-hospital-out analyses (Table S12). Among 763 assigned patients
+with complete APACHE IVa outputs, median APACHE IVa score increased from
+36 [IQR 27-47] in P1 to 57 [39-87] in P2 and 79 [57-94] in P3 (Spearman
+rho=0.476; P&lt;0.001); predicted hospital mortality showed the same
+order (6.4% [3.8%-12.0%], 23.2% [8.4%-52.8%], and 40.1%
+[15.9%-58.7%]).</p>
 <p>Independent de novo K-means clustering in eICU recovered ordered
-mortality differences, but patient-level agreement with transported
-labels was negligible (adjusted Rand index -0.0017). The external
-results show a crude mortality ordering under frozen assignment, not
-replication of cluster boundaries across databases.</p>
+mortality differences and had moderate, incomplete agreement with
+transported labels (adjusted Rand index 0.605; normalized mutual
+information 0.545). The external results therefore support a crude
+mortality ordering under frozen assignment and partial structural
+concordance, not exact replication of cluster boundaries across
+databases.</p>
 <h3 id="robustness">Robustness</h3>
-<p>Sensitivity analyses retained the crude mortality order. The mean
-adjusted Rand index from 200 patient-grouped, full-pipeline bootstrap
-resamples was 0.8554, supporting overall partition stability;
-cluster-specific Jaccard values, individual assignment uncertainty, and
-multiple-seed stability were not assessed. INR-free eICU assignment
-yielded mortality of 4.6%, 24.4%, and 38.7% across P1 to P3.
-Hemoglobin-free clustering retained phenotype-mortality separation, but
-the anemia estimate changed from 0.99 to 1.54; the anemia result was not
-robust to phenotype specification.</p>
+<p>Sensitivity analyses generally retained a crude mortality gradient
+but showed material assignment variation under alternative GCS
+definitions, raw-space clustering, hierarchical clustering, and GMM/LPA
+(Table S13). The outcome-masked reassessment supported overall partition
+stability and reproducibility of the working K=3 solution across grouped
+resampling and seeds, but also showed that K=2 was an admissible, more
+compact resolution with higher silhouette (0.446) and median bootstrap
+ARI (0.925). For K=3, 9.4% of stays had a nearest-versus-second-centroid
+distance margin &lt;0.25, indicating non-negligible assignment
+uncertainty near boundaries. INR-free eICU assignment yielded mortality
+of 4.6%, 24.4%, and 38.7% across P1 to P3. Hemoglobin-free clustering
+retained phenotype-mortality separation, but the anemia estimate changed
+from 0.99 to 1.54; the anemia result was not robust to phenotype
+specification.</p>
 <h2 id="discussion">Discussion</h2>
 <p>Eight routine ICU measurements separated eligible stays into three
 early-course NSAH groups. Observed mortality increased from P1 to P3 in
@@ -504,11 +555,16 @@ extensive multisystem physiological abnormalities.</p>
 describes level of consciousness <span class="citation"
 data-cites="hunt1968surgicalrisk teasdale1988wfns teasdale1974gcs">[<a
 href="#ref-hunt1968surgicalrisk" role="doc-biblioref">2</a>–<a
-href="#ref-teasdale1974gcs" role="doc-biblioref">4</a>]</span>. APACHE
-and SOFA summarize general illness severity and organ dysfunction <span
+href="#ref-teasdale1974gcs" role="doc-biblioref">4</a>]</span>; the
+clinical grading systems remain represented in contemporary aneurysmal
+SAH guidance <span class="citation"
+data-cites="vergouwen2026esoeansesmint">[<a
+href="#ref-vergouwen2026esoeansesmint"
+role="doc-biblioref">5</a>]</span>. APACHE and SOFA were developed to
+summarize general critical-care severity and organ dysfunction <span
 class="citation" data-cites="knaus1985apacheii vincent1996sofa">[<a
-href="#ref-knaus1985apacheii" role="doc-biblioref">7</a>, <a
-href="#ref-vincent1996sofa" role="doc-biblioref">8</a>]</span>. The
+href="#ref-knaus1985apacheii" role="doc-biblioref">8</a>, <a
+href="#ref-vincent1996sofa" role="doc-biblioref">9</a>]</span>. The
 present groups combine neurological and systemic measurements. Whether
 they are useful for cohort enrichment or trial stratification remains
 unknown.</p>
@@ -526,22 +582,32 @@ neurological outcome at 12 months compared with a restrictive strategy
 href="#ref-english2025sahara" role="doc-biblioref">18</a>]</span>. Our
 study does not estimate transfusion effects and should not guide
 transfusion thresholds.</p>
-<p>Frozen eICU assignment produced ordered mortality and severity
-measures, but de novo eICU clusters showed negligible patient-level
-agreement with the assigned labels. Differences in measurement,
-missingness, and documentation are possible explanations, but we did not
-test them. This is an exploratory transport check, not evidence that the
-cluster structure replicated.</p>
+<p>Frozen eICU assignment produced ordered crude mortality, and de novo
+eICU clusters showed moderate patient-level partition agreement with the
+assigned labels. The agreement was incomplete, and differences in
+measurement, missingness, and documentation may contribute, although we
+did not test those mechanisms. APACHE IVa scores and predicted mortality
+also increased across assigned groups, providing convergent severity
+characterization rather than independent validation of the cluster
+geometry. This remains an exploratory assignment evaluation, not proof
+that the same discrete cluster boundaries replicated.</p>
 <p>The assignment rule uses eight routinely recorded variables and fixed
 preprocessing parameters. This makes the rule reproducible, but the
 small feature set omits imaging and several neurosurgical factors that
 may define clinically important SAH subgroups.</p>
 <p>This study has limitations. The protocol and SAP were reconstructed
 after outcome access, so the feature set, K=3 choice, and regression
-models are exploratory rather than prespecified. Residual confounding
-and cohort misclassification remain possible, and the NSAH
-identification algorithm was not validated against manual chart review.
-The analysis lacked Fisher grade, hemorrhage volume, aneurysm location,
+models are exploratory rather than prespecified. Although the later
+computational reassessment withheld outcomes from its input, it was
+conducted by an analysis team with prior outcome access and cannot
+restore prospective blinding or constitute independent outcome-blind
+selection. K=2 also met the frozen structural criteria and outperformed
+K=3 on silhouette and bootstrap ARI; phenotype-outcome estimates
+therefore condition on a clinically interpretable working resolution and
+do not incorporate model-selection uncertainty. Residual confounding and
+cohort misclassification remain possible, and the NSAH identification
+algorithm was not validated against manual chart review. The analysis
+lacked Fisher grade, hemorrhage volume, aneurysm location,
 hydrocephalus, and procedure timing. The 0-48 h window may include
 measurements altered by treatment, gives shorter stays less measurement
 opportunity, and overlaps some deaths; these are not 48 h landmark
@@ -553,23 +619,28 @@ came from patients represented more than once; resampling was grouped by
 stay-level covariance. The post-entry transfusion exclusion did not
 remove any otherwise eligible case in the include-all sensitivity
 analysis. Before feature-completeness eligibility, INR was missing in
-49.4% of eICU patients. Hospital-level robustness analyses addressed
-precision and single-hospital influence but did not establish
+49.4% of eICU patients. Version-specific APACHE IVa output was
+unavailable for 80/843 assigned patients; moreover, APACHE shares
+physiological content and timing with the clustering features, so its
+ordered association is convergent characterization rather than an
+independent validation criterion. Hospital-level robustness analyses
+addressed precision and single-hospital influence but did not establish
 within-hospital replication of phenotype boundaries. MIMIC-IV is a US
 single-center resource and eICU is a US multicenter resource <span
 class="citation" data-cites="johnson2023mimiciv pollard2018eicu">[<a
-href="#ref-johnson2023mimiciv" role="doc-biblioref">11</a>, <a
-href="#ref-pollard2018eicu" role="doc-biblioref">13</a>]</span>. Other
+href="#ref-johnson2023mimiciv" role="doc-biblioref">12</a>, <a
+href="#ref-pollard2018eicu" role="doc-biblioref">14</a>]</span>. Other
 health systems may yield different assignments and outcome patterns.</p>
 <h2 id="conclusion-1">Conclusion</h2>
 <p>Among ICU stays lasting at least 24 h with adequate feature
-availability, the three-cluster solution separated early NSAH courses
-with graded observed in-hospital mortality. Frozen eICU assignment
-produced the same crude mortality order, but de novo clusters did not
-reproduce the boundaries. The anemia estimate changed when hemoglobin
-was removed from phenotype derivation. Prospective, time-anchored
-studies are needed before clinical use; these data do not estimate
-treatment effects.</p>
+availability, a stable working three-cluster resolution separated early
+NSAH courses with graded observed in-hospital mortality; K=2 remained an
+admissible alternative resolution. Frozen eICU assignment produced the
+same crude mortality order, with moderate but incomplete de novo
+partition agreement and ordered APACHE IVa severity. The anemia estimate
+changed when hemoglobin was removed from phenotype derivation.
+Prospective, time-anchored studies are needed before clinical use; these
+data do not estimate treatment effects.</p>
 <h2 id="declarations">Declarations</h2>
 <p><strong>Funding:</strong> To be completed by authors before
 submission.</p>
@@ -578,8 +649,8 @@ before submission.</p>
 <p><strong>Ethics approval:</strong> MIMIC-IV and eICU-CRD are
 de-identified, credentialed-access research databases <span
 class="citation" data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
-href="#ref-johnson2024mimiciv31" role="doc-biblioref">12</a>, <a
-href="#ref-pollard2019eicu20" role="doc-biblioref">14</a>]</span>.
+href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
+href="#ref-pollard2019eicu20" role="doc-biblioref">15</a>]</span>.
 Database access was obtained after required training and data-use
 agreements. Local ethics documentation should be completed according to
 the submitting institution and target journal requirements.</p>
@@ -590,8 +661,8 @@ submission.</p>
 available through PhysioNet to credentialed users who complete required
 training and data-use agreements <span class="citation"
 data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
-href="#ref-johnson2024mimiciv31" role="doc-biblioref">12</a>, <a
-href="#ref-pollard2019eicu20" role="doc-biblioref">14</a>]</span>.
+href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
+href="#ref-pollard2019eicu20" role="doc-biblioref">15</a>]</span>.
 Derived aggregate outputs are included in the manuscript and Electronic
 Supplementary Material.</p>
 <p><strong>Code availability:</strong> Public analysis code documents
@@ -654,29 +725,40 @@ class="nocase">Assessment of coma and impaired consciousness. A
 practical scale</span>. Lancet 2:81–84. <a
 href="https://doi.org/10.1016/S0140-6736(74)91639-0">https://doi.org/10.1016/S0140-6736(74)91639-0</a></div>
 </div>
+<div id="ref-vergouwen2026esoeansesmint" class="csl-entry"
+role="listitem">
+<div class="csl-left-margin">5. </div><div
+class="csl-right-inline">Vergouwen MDI, Ramos-Pachon A, Terecoasa E-O,
+et al (2026) <span class="nocase">European Stroke Organisation (ESO),
+European Association of Neurosurgical Societies (EANS) and European
+Society for Minimally Invasive Neurological Therapy (ESMINT) guideline
+on aneurysmal subarachnoid haemorrhage</span>. Eur Stroke J 11:aakag043.
+<a
+href="https://doi.org/10.1093/esj/aakag043">https://doi.org/10.1093/esj/aakag043</a></div>
+</div>
 <div id="ref-chai2023inflammation" class="csl-entry" role="listitem">
-<div class="csl-left-margin">5. </div><div class="csl-right-inline">Chai
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Chai
 C-Z, Ho U-C, Kuo L-T (2023) <span class="nocase">Systemic Inflammation
 after Aneurysmal Subarachnoid Hemorrhage</span>. Int J Mol Sci 24:10943.
 <a
 href="https://doi.org/10.3390/ijms241310943">https://doi.org/10.3390/ijms241310943</a></div>
 </div>
 <div id="ref-rosenberg2013anemia" class="csl-entry" role="listitem">
-<div class="csl-left-margin">6. </div><div
+<div class="csl-left-margin">7. </div><div
 class="csl-right-inline">Rosenberg NF, Koht A, Naidech AM (2013) <span
 class="nocase">Anemia and transfusion after aneurysmal subarachnoid
 hemorrhage</span>. J Neurosurg Anesthesiol 25:66–74. <a
 href="https://doi.org/10.1097/ANA.0b013e31826cfc1d">https://doi.org/10.1097/ANA.0b013e31826cfc1d</a></div>
 </div>
 <div id="ref-knaus1985apacheii" class="csl-entry" role="listitem">
-<div class="csl-left-margin">7. </div><div
+<div class="csl-left-margin">8. </div><div
 class="csl-right-inline">Knaus WA, Draper EA, Wagner DP, Zimmerman JE
 (1985) <a href="https://www.ncbi.nlm.nih.gov/pubmed/3928249"><span
 class="nocase">APACHE II: a severity of disease classification
 system</span></a>. Crit Care Med 13:818–829</div>
 </div>
 <div id="ref-vincent1996sofa" class="csl-entry" role="listitem">
-<div class="csl-left-margin">8. </div><div
+<div class="csl-left-margin">9. </div><div
 class="csl-right-inline">Vincent JL, Moreno R, Takala J, et al (1996)
 <span class="nocase">The SOFA (Sepsis-related Organ Failure Assessment)
 Score to Describe Organ Dysfunction/Failure. On Behalf of the Working
@@ -686,7 +768,7 @@ href="https://doi.org/10.1007/BF01709751">https://doi.org/10.1007/BF01709751</a>
 </div>
 <div id="ref-seymour2019sepsisphenotypes" class="csl-entry"
 role="listitem">
-<div class="csl-left-margin">9. </div><div
+<div class="csl-left-margin">10. </div><div
 class="csl-right-inline">Seymour CW, Kennedy JN, Wang S, et al (2019)
 <span class="nocase">Derivation, Validation, and Potential Treatment
 Implications of Novel Clinical Phenotypes for Sepsis</span>. JAMA
@@ -695,7 +777,7 @@ href="https://doi.org/10.1001/jama.2019.5791">https://doi.org/10.1001/jama.2019.
 </div>
 <div id="ref-calfee2014ardssubphenotypes" class="csl-entry"
 role="listitem">
-<div class="csl-left-margin">10. </div><div
+<div class="csl-left-margin">11. </div><div
 class="csl-right-inline">Calfee CS, Delucchi K, Parsons PE, et al (2014)
 <span class="nocase">Subphenotypes in acute respiratory distress
 syndrome: latent class analysis of data from two randomised controlled
@@ -703,20 +785,20 @@ trials</span>. Lancet Respir Med 2:611–620. <a
 href="https://doi.org/10.1016/S2213-2600(14)70097-9">https://doi.org/10.1016/S2213-2600(14)70097-9</a></div>
 </div>
 <div id="ref-johnson2023mimiciv" class="csl-entry" role="listitem">
-<div class="csl-left-margin">11. </div><div
+<div class="csl-left-margin">12. </div><div
 class="csl-right-inline">Johnson AEW, Bulgarelli L, Shen L, et al (2023)
 <span class="nocase">MIMIC-IV, a freely accessible electronic health
 record dataset</span>. Sci Data 10:1. <a
 href="https://doi.org/10.1038/s41597-022-01899-x">https://doi.org/10.1038/s41597-022-01899-x</a></div>
 </div>
 <div id="ref-johnson2024mimiciv31" class="csl-entry" role="listitem">
-<div class="csl-left-margin">12. </div><div
+<div class="csl-left-margin">13. </div><div
 class="csl-right-inline">Johnson A, Bulgarelli L, Pollard T, et al
 (2024) <span>MIMIC-IV</span>. <span>PhysioNet</span>. <a
 href="https://doi.org/10.13026/kpb9-mt58">https://doi.org/10.13026/kpb9-mt58</a></div>
 </div>
 <div id="ref-pollard2018eicu" class="csl-entry" role="listitem">
-<div class="csl-left-margin">13. </div><div
+<div class="csl-left-margin">14. </div><div
 class="csl-right-inline">Pollard TJ, Johnson AEW, Raffa JD, et al (2018)
 <span class="nocase">The eICU Collaborative Research Database, a freely
 available multi-center database for critical care research</span>. Sci
@@ -724,19 +806,11 @@ Data 5:180178. <a
 href="https://doi.org/10.1038/sdata.2018.178">https://doi.org/10.1038/sdata.2018.178</a></div>
 </div>
 <div id="ref-pollard2019eicu20" class="csl-entry" role="listitem">
-<div class="csl-left-margin">14. </div><div
+<div class="csl-left-margin">15. </div><div
 class="csl-right-inline">Pollard T, Johnson A, Raffa J, et al (2019)
 <span class="nocase">eICU Collaborative Research Database</span>.
 <span>PhysioNet</span>. <a
 href="https://doi.org/10.13026/C2WM1R">https://doi.org/10.13026/C2WM1R</a></div>
-</div>
-<div id="ref-goldberger2000physionet" class="csl-entry" role="listitem">
-<div class="csl-left-margin">15. </div><div
-class="csl-right-inline">Goldberger AL, Amaral LA, Glass L, et al (2000)
-<span class="nocase">PhysioBank, PhysioToolkit, and PhysioNet:
-Components of a New Research Resource for Complex Physiologic
-Signals</span>. Circulation 101:E215–E220. <a
-href="https://doi.org/10.1161/01.cir.101.23.e215">https://doi.org/10.1161/01.cir.101.23.e215</a></div>
 </div>
 <div id="ref-vonelm2007strobe" class="csl-entry" role="listitem">
 <div class="csl-left-margin">16. </div><div class="csl-right-inline">Elm

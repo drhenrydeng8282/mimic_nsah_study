@@ -198,11 +198,11 @@
 <h1
 id="重症非创伤性蛛网膜下腔出血成人患者的早期生理表型与结局">重症非创伤性蛛网膜下腔出血成人患者的早期生理表型与结局</h1>
 <h2 id="核心信息">核心信息</h2>
-<p>在符合入组条件的重症非创伤性蛛网膜下腔出血 ICU 住院中，基于入 ICU
-后前 48 小时 8
-个常规生理指标的聚类分析得到三个早期病程组；其观察到的住院死亡率逐级升高。将冻结的
-MIMIC 分配规则应用于 eICU 后，分配组呈现相同的粗死亡率顺序，但 de novo
-聚类未复制相同边界。贫血与住院死亡的调整关联估计对聚类方案是否包含血红蛋白较为敏感。</p>
+<p>在符合入组条件的重症非创伤性蛛网膜下腔出血 ICU 住院中，入 ICU 后前 48
+小时 8
+个常规生理指标形成一个稳定的工作三簇分辨率；三个早期病程组的观察住院死亡率逐级升高。将冻结的
+MIMIC 分配规则应用于 eICU 后，分配组呈现相同的粗死亡率顺序；eICU de novo
+聚类与冻结标签呈中等、但并非完全一致的分区吻合。贫血与住院死亡的调整关联估计对聚类方案是否包含血红蛋白较为敏感。</p>
 <h2 id="结构式摘要">结构式摘要</h2>
 <h3 id="目的">目的</h3>
 <p>数据驱动地推导重症非创伤性蛛网膜下腔出血（NSAH）成人患者的 0-48
@@ -210,28 +210,26 @@ MIMIC 分配规则应用于 eICU 后，分配组呈现相同的粗死亡率顺�
 eICU 后的迁移表现。</p>
 <h3 id="方法">方法</h3>
 <p>本项结局访问后探索性分析纳入 MIMIC-IV 3.1 的 1,173 例患者、1,186 次
-ICU 住院，以及 eICU-CRD 2.0 的 843 例患者。对肌酐和 INR
-先作对数转换，再对 8 个 0-48 小时变量进行中位数插补和标准化，随后进行
-PCA 和 K-means 聚类。K=3 在查看结局数据后冻结为探索性主方案；K=2-5
-比较内部指标和最小簇样本量，并对 K=3
-评估按患者分组的稳定性与临床可解释性。死亡率不用于选择
-K、聚类拟合或标签排序。以 ICU 住院为分析单位的 Logistic
-回归估计死亡关联，P
-值未经多重性校正。由于死亡可能发生在特征判定期间，本分析不是地标预测。采用事后、探索性的无血红蛋白敏感性分析评估贫血。eICU
-患者采用冻结的 MIMIC 预处理参数和质心进行固定表型分配。</p>
+ICU 住院，以及 eICU-CRD 2.0 的 843 例患者。对 8 个 0-48
+小时变量进行变换、插补、标准化、PCA 和 K-means
+聚类。结局访问后另行开展仅输入聚类特征的计算复核，以内部指标、最小簇、分组
+bootstrap 和多随机种子比较 K=2-5。K=3
+被保留为工作分辨率，而非唯一最优或结局盲法选择；死亡率既不是输入，也不用于标签排序。Logistic
+关联和无血红蛋白重新推导均为探索性。特征判定期间发生的死亡使本分析不属于地标预测。eICU
+患者采用冻结的 MIMIC 参数和质心分配表型。</p>
 <h3 id="结果">结果</h3>
 <p>P1（n=694）生理状态相对保留，P2（n=384）以重度神经功能损害为主，P3（n=108）同时存在神经和多系统功能障碍。三组住院死亡率分别为
 6.34%、32.55% 和 61.11%。以 P1 为参照，P2 和 P3 的调整后比值比分别为
-7.59（95% CI 5.07-11.36）和 21.21（12.08-37.26）。按患者分组的 bootstrap
-平均调整兰德指数为 0.8554。使用含血红蛋白表型时，贫血调整后比值比为
-0.99（0.68-1.44）；使用事后重新推导的无血红蛋白表型时，贫血调整后比值比为
-1.54（1.06-2.22）。eICU 按冻结规则固定分配后，539、222 和 82
-例患者分别归入 P1、P2 和 P3，观察到的住院死亡率分别为 5.4%、25.7% 和
-42.7%。</p>
+7.59（95% CI 5.07-11.36）和 21.21（12.08-37.26）。K=2 和 K=3
+均符合冻结的结构规则；K=3 的 bootstrap 调整兰德指数均值和中位数分别为
+0.856 和 0.866。含血红蛋白和无血红蛋白表型下，贫血调整后比值比分别为
+0.99（0.68-1.44）和 1.54（1.06-2.22）。eICU 冻结分配后的住院死亡率为
+5.4%、25.7% 和 42.7%，de novo 分区一致性为中等（ARI=0.605）。</p>
 <h3 id="结论">结论</h3>
-<p>符合入组条件的 ICU
-住院被分为三个组别，其观察到的住院死亡率逐级升高。eICU
-按冻结规则固定分配后得到相同的粗死亡率顺序，但未复制聚类边界。贫血与死亡的关联估计对表型设定较为敏感。临床应用前，仍需在具有预先规定时间锚点的独立前瞻性队列中验证；本研究不能支持床旁预测效用，也不能估计治疗效应。</p>
+<p>工作 K=3 分辨率得到观察住院死亡率逐级升高的组别，K=2
+仍为结构可接受的替代方案。eICU
+按冻结规则固定分配后得到相同的粗死亡率顺序，de novo
+分区呈中等但不完全的一致性。贫血与死亡的关联估计对表型设定较为敏感。临床应用前，仍需在具有预先规定时间锚点的独立前瞻性队列中验证；本研究不能支持床旁预测效用，也不能估计治疗效应。</p>
 <p><strong>关键词：</strong>
 蛛网膜下腔出血；重症医学；临床表型；无监督学习；可迁移性。</p>
 <h2 id="引言">引言</h2>
@@ -243,26 +241,30 @@ href="#ref-macdonald2017sah" role="doc-biblioref">1</a>]</span>。SAH
 data-cites="hunt1968surgicalrisk teasdale1988wfns teasdale1974gcs">[<a
 href="#ref-hunt1968surgicalrisk" role="doc-biblioref">2</a>–<a
 href="#ref-teasdale1974gcs"
-role="doc-biblioref">4</a>]</span>。这些工具主要反映神经损伤严重程度，但未纳入
-ICU 常规采集的多种全身生理指标。</p>
+role="doc-biblioref">4</a>]</span>。这些长期使用的量表仍见于当代动脉瘤性
+SAH 指南 <span class="citation"
+data-cites="vergouwen2026esoeansesmint">[<a
+href="#ref-vergouwen2026esoeansesmint"
+role="doc-biblioref">5</a>]</span>，但其主要描述临床神经状态，而非 ICU
+常规测量的更广泛全身生理。</p>
 <p>动脉瘤性 SAH 研究报道了可能参与颅内和颅外损伤的全身炎症 <span
 class="citation" data-cites="chai2023inflammation">[<a
 href="#ref-chai2023inflammation"
-role="doc-biblioref">5</a>]</span>，贫血在急性期也较常见 <span
+role="doc-biblioref">6</a>]</span>，贫血在急性期也较常见 <span
 class="citation" data-cites="rosenberg2013anemia">[<a
 href="#ref-rosenberg2013anemia"
-role="doc-biblioref">6</a>]</span>。因此，本研究将神经指标与肾脏、血液、循环、呼吸和凝血变量联合分析。APACHE
-和 SOFA 分别概括一般疾病严重程度和器官功能障碍，但并非用于识别 NSAH
-特异性生理模式 <span class="citation"
+role="doc-biblioref">7</a>]</span>。因此，本研究将神经指标与肾脏、血液、循环、呼吸和凝血变量联合分析。APACHE
+和 SOFA 分别作为通用重症疾病严重程度和器官功能障碍评分而开发，并非 NSAH
+特异性表型工具 <span class="citation"
 data-cites="knaus1985apacheii vincent1996sofa">[<a
-href="#ref-knaus1985apacheii" role="doc-biblioref">7</a>, <a
-href="#ref-vincent1996sofa" role="doc-biblioref">8</a>]</span>。</p>
+href="#ref-knaus1985apacheii" role="doc-biblioref">8</a>, <a
+href="#ref-vincent1996sofa" role="doc-biblioref">9</a>]</span>。</p>
 <p>无监督分析已在脓毒症和急性呼吸窘迫综合征中识别出临床特征不同的亚组
 <span class="citation"
 data-cites="seymour2019sepsisphenotypes calfee2014ardssubphenotypes">[<a
-href="#ref-seymour2019sepsisphenotypes" role="doc-biblioref">9</a>, <a
+href="#ref-seymour2019sepsisphenotypes" role="doc-biblioref">10</a>, <a
 href="#ref-calfee2014ardssubphenotypes"
-role="doc-biblioref">10</a>]</span>。本研究将这一方法用于神经重症患者的早期多模态生理数据。我们考察数据驱动识别的
+role="doc-biblioref">11</a>]</span>。本研究将这一方法用于神经重症患者的早期多模态生理数据。我们考察数据驱动识别的
 NSAH 早期生理表型是否具有不同的观察住院死亡率，并探索性评估将冻结的
 MIMIC-IV 表型分配规则应用于另一 ICU
 数据库后能否保留粗死亡率顺序。我们还考察早期贫血与住院死亡的调整关联估计是否随表型设定而改变。</p>
@@ -271,15 +273,17 @@ MIMIC-IV 表型分配规则应用于另一 ICU
 <p>本研究为回顾性队列研究，使用两个去标识化、需认证访问的 ICU
 数据库：覆盖 2008-2022 年住院的 MIMIC-IV 3.1 <span class="citation"
 data-cites="johnson2023mimiciv johnson2024mimiciv31">[<a
-href="#ref-johnson2023mimiciv" role="doc-biblioref">11</a>, <a
-href="#ref-johnson2024mimiciv31" role="doc-biblioref">12</a>]</span>
+href="#ref-johnson2023mimiciv" role="doc-biblioref">12</a>, <a
+href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>]</span>
 和覆盖 2014-2015 年的 eICU-CRD 2.0 <span class="citation"
 data-cites="pollard2018eicu pollard2019eicu20">[<a
-href="#ref-pollard2018eicu" role="doc-biblioref">13</a>, <a
+href="#ref-pollard2018eicu" role="doc-biblioref">14</a>, <a
 href="#ref-pollard2019eicu20"
-role="doc-biblioref">14</a>]</span>。两项资源均通过 PhysioNet 发布 <span
-class="citation" data-cites="goldberger2000physionet">[<a
-href="#ref-goldberger2000physionet"
+role="doc-biblioref">15</a>]</span>。这两个精确版本的资源均通过
+PhysioNet 发布 <span class="citation"
+data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
+href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
+href="#ref-pollard2019eicu20"
 role="doc-biblioref">15</a>]</span>。MIMIC-IV 用于表型推导，eICU-CRD
 用于将 MIMIC 来源的表型分配规则进行探索性冻结迁移（frozen
 transport）。数据库访问遵循所需培训和数据使用协议。本研究的研究方案（protocol）和统计分析计划（SAP）在结局访问后重建，因此所有分析均为探索性。最终知情同意豁免表述仍需接受源数据库治理和本地伦理审查。本稿参照
@@ -293,8 +297,9 @@ role="doc-biblioref">17</a>]</span>，条目映射见单独清单。</p>
 个核心生理变量中缺失值不超过 2 个。MIMIC 的分析单位为每次住院中的一次
 ICU 住院；同一患者可贡献多次住院，重采样按 <code>subject_id</code>
 分组。MIMIC 患者通过 ICD-9 代码 430 或 ICD-10 I60.x
-识别，并排除有创伤性蛛网膜下腔出血证据、同次住院多次 ICU 入住，或入 ICU
-后 24 小时内记录红细胞输注至少 5
+识别；每次符合条件的住院仅保留首次 ICU
+住院。排除有创伤性蛛网膜下腔出血证据，或入 ICU 后 24
+小时内记录红细胞输注至少 5
 单位的住院。该输血阈值是研究特定规则，并非经验证的定义；MIMIC
 全纳入敏感性分析没有增加其他符合条件的病例。eICU 通过 ICD-9 代码
 430、入院诊断文本或诊断表条目识别候选 NSAH，仅保留每位患者的首次 ICU
@@ -310,20 +315,33 @@ log1p 转换，所有变量使用推导队列均值和标准差进行标准化�
 <p>主成分分析在 K-means 聚类前降低标准化特征空间的维度。保留的 3
 个主成分解释 56.41% 的总变异。K-means 在这一三维空间中运行，设置
 <code>random_state = 42</code> 和
-<code>n_init = 100</code>。冻结重跑使用
-silhouette、Calinski-Harabasz、Davies-Bouldin、最小簇样本量、按患者分组的
-bootstrap 稳定性和临床解释比较 K=2 至 K=5。K=3
-被保留为探索性主方案，而非预设选择。聚类后，根据标准化聚类中心计算方向加权的生理严重度评分，并据此将标签排序为
-P1 至
-P3。死亡率既不用于拟合聚类，也不用于标签排序。原始变量用于描述各组。</p>
+<code>n_init = 100</code>。结局访问后开展的计算复核将输入限制为
+<code>subject_id</code> 和 8
+个聚类特征；死亡率、其他结局、治疗和严重度评分均不向该次运行提供。执行前冻结
+K=2 至 K=5 的比较方案：silhouette、Calinski-Harabasz、Davies-Bouldin，5%
+最小簇警戒线，200 次按患者分组的完整流程 bootstrap（总体 ARI
+和标签对齐后的分簇 Jaccard），100 个随机种子，以及分配边界距离。若 ARI
+中位数 &lt;0.70 或任何簇的 Jaccard 中位数
+&lt;0.75，则不宣称结构稳定；这些标准仅用于诊断，不构成自动选 K 规则。K=3
+因符合簇大小和稳定性标准、能够区分神经损害为主与多系统异常的特征谱、且避免
+K=4-5 的小簇，被事后保留为探索性工作分辨率。K=2 同样结构可接受，且
+silhouette 和 bootstrap 稳定性更高，因此 K=3
+不被表述为唯一最优。限制复核运行的输入不能恢复前瞻性结局盲法，也不能使其成为独立分析。聚类后，根据标准化中心的方向加权生理严重度评分将标签排序为
+P1 至 P3；死亡率未进入 PCA、K-means
+或标签排序。原始变量用于描述各组。</p>
 <p>eICU 探索性评估采用冻结迁移设计。MIMIC
 来源的插补中位数、变量变换、标准化参数、PCA 投影和表型质心在 eICU
 评估前导出为有版本、受访问控制的转换包。评估程序只加载该转换包并应用于
 eICU；eICU
 数据不参与拟合、调参或再校准。该转换包属于衍生敏感工件，不在公共仓库发布，但其
 SHA-256 哈希、来源提交、运行 ID 和 BigQuery
-作业溯源均已登记，供获授权人员核验和精确复演本次执行。由于无监督聚类依赖具体数据分布，解释重点是死亡率和严重度排序，而非患者层面聚类归属的复制。分配组与死亡率及未参与分配的
-eICU 严重度变量进行比较；eICU de novo 聚类仅作为结构敏感性分析。</p>
+作业溯源均已登记，供获授权人员核验和精确复演本次执行。由于无监督聚类依赖具体数据分布，解释重点是粗结局和描述性排序，而非患者层面聚类归属的完全复制。eICU
+de novo 聚类仅作为结构敏感性分析，计算分区一致性前按
+<code>patientunitstayid</code>
+与冻结标签连接。为描述收敛性严重度特征，在限定
+<code>apacheversion = 'IVa'</code> 后每次 ICU 住院仅选择一条 APACHE
+结果，汇总急性生理评分、APACHE IVa 评分及其预测
+ICU/住院死亡率；这些指标不是聚类输入，也不作为表型边界的独立验证。</p>
 <h3 id="结局和统计分析">结局和统计分析</h3>
 <p>主要结局为住院死亡率，次要结局包括 ICU
 死亡率和住院时间。早期贫血和红细胞输注为探索性变量。早期贫血定义为 0-48
@@ -334,9 +352,10 @@ g/dL。由于死亡或出院可能发生在特征窗口内，死亡率分析仅�
 证据等级、动脉瘤诊断和早期贫血。该公式在结局访问后冻结。另一个诊疗过程模型加入了同一窗口内的治疗变量和两个编码相同信息的病因指标，因此仅保留作审计，不作推断性解释。由于最低血红蛋白同时参与表型分配和贫血判定，事后、探索性敏感性分析在去除血红蛋白后重新推导表型，并重复贫血模型。所有检验均为双侧，P
 值未经多重性校正，解释以估计值和置信区间为主。回归置信区间使用 ICU
 住院层面的模型协方差，未按 <code>subject_id</code>
-聚类。其他敏感性分析包括完整病例、严格动脉瘤亚组、ICU 住院 ≥48
+聚类。其他敏感性分析包括完整病例、较高特异度的病因证据亚组、ICU 住院 ≥48
 小时、0-24 小时、无 INR、K=4，以及 200 次按患者分组的 bootstrap
-分析。eICU 的医院内相关性通过 2,000 次医院整群 bootstrap
+分析。该病因证据亚组包含非动脉瘤特异的 ICD-9 代码 430，并非经验证的 aSAH
+表型。eICU 的医院内相关性通过 2,000 次医院整群 bootstrap
 和逐一删除医院分析评估。</p>
 <h2 id="结果-1">结果</h2>
 <h3 id="队列和表型结构">队列和表型结构</h3>
@@ -347,59 +366,87 @@ g/dL。由于死亡或出院可能发生在特征窗口内，死亡率分析仅�
 5.48%，其余核心变量缺失率均不超过 0.08%。</p>
 <p>推导队列和迁移队列的流程见图 1。</p>
 <p><img src="figures/fig1_cohort_flowchart.png"
-alt="队列流程图和分析设计" /> <strong>图 1</strong>
-队列筛选和分析设计。计数来自 BigQuery 中间队列流程表。下方面板概括 MIMIC
-表型推导、描述性关联分析和探索性 eICU 冻结迁移。eICU
-分析评估冻结分配后的严重度和死亡率排序；该分析未复制聚类边界，也不属于验证性外部验证。APACHE，急性生理学与慢性健康状况评分；ICU，重症监护病房；LOS，住院时长；RBC，红细胞；SAH，蛛网膜下腔出血</p>
-<p>保留的 3 个主成分解释了 56.41% 的总变异。K=3
-方案识别出三种临床可解释的表型（图 2）。P1 包括 694 次 ICU
+alt="队列流程图和分析设计" /><br />
+<strong>图 1</strong> 队列筛选和分析设计。计数来自 BigQuery
+中间队列流程表。下方面板概括 MIMIC 表型推导、描述性关联分析和探索性 eICU
+冻结迁移。eICU 分析评估冻结分配后的粗结局排序，并以 de novo
+敏感性分析评估结构吻合；该分析不能证明边界得到精确复制，也不属于验证性外部验证。ICU，重症监护病房；LOS，住院时长；RBC，红细胞；SAH，蛛网膜下腔出血</p>
+<p>保留的 3 个主成分解释了 56.41% 的总变异。内部指标未能识别唯一的
+K。K=2 的 silhouette（0.446）和 Calinski-Harabasz 值（592.4）最高。与
+K=3 相比，K=4 的 silhouette 略高（0.341 vs 0.333）、Davies-Bouldin
+值略低（1.126 vs 1.155），但其最小簇仅包括 57 次 ICU
+住院（4.8%），低于冻结的 5% 小簇警戒线；K=5 的 silhouette
+更低（0.252），最小簇包括 44 次 ICU 住院（3.7%）。K=3 的最小组包括 108
+次 ICU 住院（9.1%）。按冻结的复合结构规则，仅 K=2 和 K=3 可接受；K=4
+未通过最小簇和分簇 Jaccard 标准，K=5 未通过簇大小、ARI 和 Jaccard
+标准。</p>
+<p>工作 K=3 方案识别出三种临床可解释的表型（图 2）。P1 包括 694 次 ICU
 住院（58.5%），表现为轻度神经和全身功能损害。P2 包括 384 次 ICU
 住院（32.4%），表现为重度神经功能损害但全身生理相对保留。P3 包括 108 次
 ICU
-住院（9.1%），表现为重度神经功能损害合并低血压、休克指数升高、低氧血症、肾功能障碍、凝血异常、血小板减少和较低血红蛋白。按患者分组的
-200 次全流程 bootstrap 显示总体分区具有较好的稳定性（平均调整兰德指数为
-0.8554）。</p>
-<p><img src="figures/fig2_primary_log_pca_heatmap.png" alt="表型热图" />
+住院（9.1%），表现为重度神经功能损害合并低血压、休克指数升高、低氧血症、肾功能障碍、凝血异常、血小板减少和较低血红蛋白。200
+次按患者分组的全流程 bootstrap 中，ARI 均值和中位数为 0.856 和
+0.866；P1-P3 对齐后的 Jaccard 中位数为 0.947、0.870 和 0.864。100
+个替代随机种子均复现参考 K=3 分区（ARI=1.000）。</p>
+<p><img src="figures/fig2_primary_log_pca_heatmap.png"
+alt="表型热图" /><br />
 <strong>图 2</strong> MIMIC
 衍生三种表型的早期生理特征。单元格数值为标准化聚类中心，负值和正值分别表示低于和高于
-MIMIC 推导队列均值；原始中位数和四分位距见 ESM 表
-8。Hb，血红蛋白；GCS，格拉斯哥昏迷量表；MAP，平均动脉压；SpO2，外周血氧饱和度；INR，国际标准化比值；P，表型</p>
+MIMIC 推导队列均值；原始中位数和四分位距见表
+S9。Hb，血红蛋白；GCS，格拉斯哥昏迷量表；MAP，平均动脉压；SpO2，外周血氧饱和度；INR，国际标准化比值；P，表型</p>
 <h3 id="结局和贫血">结局和贫血</h3>
 <p>死亡率随表型递增（图 3）。P1、P2 和 P3 的住院死亡率分别为
 6.34%、32.55% 和 61.11%。ICU 死亡率呈相同顺序，分别为 3.60%、26.56% 和
 50.93%。</p>
-<p><img src="figures/fig3_outcomes_anemia.png" alt="结局和贫血模式" />
-<strong>图 3</strong> MIMIC
-衍生表型的结局、贫血和早期红细胞输注模式。各面板依次展示（a）住院死亡率、（b）ICU
-死亡率、（c）早期贫血和（d）0-48 小时红细胞输注。柱形显示 n/N（%）及 95%
-Wilson 置信区间，并以颜色、填充纹理和直接标注共同区分表型；事件数少于 10
-的表型特异性红细胞输注率予以遮蔽。红细胞输注仅为描述性诊疗过程变量，不应解释为治疗效应估计。ICU，重症监护病房；P，表型</p>
+<p><img src="figures/fig3_outcomes_anemia.png"
+alt="MIMIC 和 eICU 的结局与贫血模式" /><br />
+<strong>图 3</strong> MIMIC/eICU 表型模式。左列显示 MIMIC
+住院死亡率（a）、ICU 死亡率（c）、早期贫血（e）和 0-48
+小时红细胞输注（g）；右列显示探索性 eICU 冻结分配住院死亡率（b）、ICU
+死亡率（d）、早期贫血（f）和 0-48
+小时红细胞输注（h）。可报告的比例（a-f；g-h 仅 P2）以
+n/N（%）表示，黑色误差线表示 95% Wilson
+置信区间。早期贫血的分母为有实测血红蛋白的患者；两个数据库的 P1 和 P3
+红细胞输注事件数及比例均予以遮蔽（事件数少于
+10）。红细胞输注仅作描述；eICU
+仅显示粗排序，不构成确认性验证，也不证明聚类边界得到复制。ICU，重症监护病房；RBC，红细胞</p>
 <p>在已实现的探索性 Logistic 模型中，以 P1 为参照，P2 的调整后比值比为
 7.59（95% CI 5.07-11.36），P3 为 21.21（95% CI 12.08-37.26）。早期贫血在
 P2 和 P3 中更常见。模型纳入含血红蛋白表型时，贫血比值比为 0.99（95% CI
-0.68-1.44；未校正 P =
-0.955）。去除血红蛋白并重新推导表型后，贫血比值比为 1.54（95% CI
-1.06-2.22；未校正 P = 0.022）。秩亏的诊疗过程模型未作推断性解释。</p>
+0.68-1.44；Wald P = 0.955）。去除血红蛋白并重新推导表型后，贫血比值比为
+1.54（95% CI 1.06-2.22；Wald P = 0.022）。P
+值未经多重性校正。秩亏的诊疗过程模型未作推断性解释。</p>
 <h3 id="探索性外部迁移评估">探索性外部迁移评估</h3>
 <p>eICU 迁移队列纳入来自 66 家医院的 843 例患者。冻结分配将 539 例归入
-P1，222 例归入 P2，82 例归入 P3，观察住院死亡率分别为 5.4%、25.7% 和
-42.7%。在特征完整性筛选前，903 例患者中有 446 例 INR
+P1，222 例归入 P2，82 例归入 P3（图 3），观察住院死亡率分别为
+5.4%、25.7% 和 42.7%。在特征完整性筛选前，903 例患者中有 446 例 INR
 缺失（49.4%）；最终迁移队列中有 390/843 例（46.3%）使用了 MIMIC
-来源的中位数。ICU 死亡率、早期贫血和红细胞输注呈相同的粗顺序。</p>
-<p>各分配组中未用于分配的 eICU 严重度指标也呈有序变化。P1、P2 和 P3 的
-APACHE 评分中位数分别为 36、57 和 79，Spearman rho 为
-0.480。急性生理学评分和预测住院死亡率方向相同。</p>
+来源的中位数。ICU
+死亡率、早期贫血和记录到的红细胞输注呈相同的粗顺序。828
+例有实测血红蛋白；P1 至 P3 的早期贫血分别为
+59/527（11.2%）、77/220（35.0%）和 47/81（58.0%）。</p>
 <p>医院整群 bootstrap 后组间差异仍然分离（P2-P1 风险差 20.3
-个百分点，95% 区间 15.1-25.8；P3-P1 为 37.3，27.0-47.4），且逐一删除 66
-家医院时死亡率顺序在 66/66 次分析中均保留（ESM 表 10A）。</p>
+个百分点，95% 区间 14.9-25.9；P3-P1 为
+37.3，27.0-47.4），且死亡率顺序在全部 66 次逐一删除医院分析中均保留（表
+S12）。在 763 例四项 APACHE IVa 输出均完整的分配患者中，P1、P2、P3 的
+APACHE IVa 评分中位数分别为 36 [IQR 27-47]、57 [39-87] 和 79
+[57-94]（Spearman
+rho=0.476；P&lt;0.001）；预测住院死亡率也呈相同顺序，分别为 6.4%
+[3.8%-12.0%]、23.2% [8.4%-52.8%] 和 40.1% [15.9%-58.7%]。</p>
 <p>eICU 中独立 de novo K-means
-聚类也呈现有序的死亡率差异，但与迁移标签的患者层面一致性可忽略不计（调整兰德指数
--0.0017）。外部结果仅显示冻结分配后的粗死亡率排序，不能证明不同数据库中的聚类边界得到复制。</p>
+聚类也呈现有序的死亡率差异，并与迁移标签呈中等但不完全的分区一致性（调整兰德指数
+0.605；标准化互信息
+0.545）。因此，外部结果支持冻结分配后的粗死亡率排序和部分结构吻合，但不能证明不同数据库中的聚类边界得到精确复制。</p>
 <h3 id="稳健性">稳健性</h3>
-<p>敏感性分析保留了粗死亡率顺序。200 次按患者分组、完整流程 bootstrap
-的平均调整兰德指数为 0.8554，支持总体分区稳定性；分簇
-Jaccard、个体分配不确定性和多随机种子稳定性尚未评估。eICU 无 INR
-分配中，P1 至 P3 的死亡率分别为 4.6%、24.4% 和
+<p>敏感性分析总体保留了粗死亡率梯度，但替代 GCS
+定义、原始空间聚类、层次聚类和 GMM/LPA 均显示表型归属可发生明显变化（表
+S13）。未将结局作为输入的计算复核支持工作 K=3
+分区在分组重采样和不同种子下的可重复性，但 K=2
+也是结构可接受且更紧凑的分辨率，其 silhouette（0.446）和 bootstrap ARI
+中位数（0.925）均高于 K=3。K=3 中有 9.4% 的 ICU
+住院在最近与次近质心之间的距离差
+&lt;0.25，提示边界附近存在不可忽略的分配不确定性。eICU 无 INR 分配中，P1
+至 P3 的死亡率分别为 4.6%、24.4% 和
 38.7%。无血红蛋白聚类仍区分出死亡率不同的组别，但贫血估计从 0.99 变为
 1.54，因此该结果对表型设定并不稳健。</p>
 <h2 id="讨论">讨论</h2>
@@ -410,12 +457,16 @@ Jaccard、个体分配不确定性和多随机种子稳定性尚未评估。eICU
 class="citation"
 data-cites="hunt1968surgicalrisk teasdale1988wfns teasdale1974gcs">[<a
 href="#ref-hunt1968surgicalrisk" role="doc-biblioref">2</a>–<a
-href="#ref-teasdale1974gcs" role="doc-biblioref">4</a>]</span>；APACHE
-和 SOFA 则概括一般疾病严重程度和器官功能障碍 <span class="citation"
-data-cites="knaus1985apacheii vincent1996sofa">[<a
-href="#ref-knaus1985apacheii" role="doc-biblioref">7</a>, <a
+href="#ref-teasdale1974gcs"
+role="doc-biblioref">4</a>]</span>；这些临床分级仍见于当代动脉瘤性 SAH
+指南 <span class="citation" data-cites="vergouwen2026esoeansesmint">[<a
+href="#ref-vergouwen2026esoeansesmint"
+role="doc-biblioref">5</a>]</span>。APACHE 和 SOFA
+则作为概括通用重症疾病严重程度和器官功能障碍的评分而开发 <span
+class="citation" data-cites="knaus1985apacheii vincent1996sofa">[<a
+href="#ref-knaus1985apacheii" role="doc-biblioref">8</a>, <a
 href="#ref-vincent1996sofa"
-role="doc-biblioref">8</a>]</span>。本研究组别同时纳入神经和全身生理指标。它们能否用于队列富集或临床试验分层仍不清楚。</p>
+role="doc-biblioref">9</a>]</span>。本研究组别同时纳入神经和全身生理指标。它们能否用于队列富集或临床试验分层仍不清楚。</p>
 <p>早期贫血在 P2 和 P3
 中较常见，但调整后估计取决于表型设定。模型纳入部分由最低血红蛋白构建的表型时，比值比为
 0.99；去除血红蛋白后，比值比为
@@ -424,13 +475,17 @@ role="doc-biblioref">8</a>]</span>。本研究组别同时纳入神经和全身�
 个月不良神经功能结局 <span class="citation"
 data-cites="english2025sahara">[<a href="#ref-english2025sahara"
 role="doc-biblioref">18</a>]</span>。本研究不能估计输血治疗效应，也不应指导输血阈值。</p>
-<p>eICU 冻结分配后，死亡率和严重度指标呈有序变化，但 de novo
-聚类与分配标签的患者层面一致性可忽略不计。数据库间测量、缺失和记录方式的差异可能造成这种不一致，但本研究没有检验这些机制。这是一项探索性迁移检查，不能证明聚类结构得到复制。</p>
+<p>eICU 冻结分配后，粗死亡率呈有序变化，de novo
+聚类与分配标签呈中等的患者层面分区一致性，但并不完全一致。数据库间测量、缺失和记录方式的差异可能参与这种差异，但本研究没有检验这些机制。APACHE
+IVa
+评分和预测死亡率也随分配组递增，可作为收敛性严重度描述，而非对聚类几何的独立验证。这是一项探索性分配评估，不能证明相同的离散聚类边界得到复制。</p>
 <p>该分配规则使用 8
 项常规记录指标和固定预处理参数，因此可以复现。但这一精简特征集没有纳入影像和部分神经外科因素，可能遗漏临床上重要的
 SAH 亚组。</p>
 <p>本研究存在若干局限。研究方案和 SAP 在结局访问后重建，因此特征集、K=3
-选择和回归模型均为探索性方案，而非预设方案。两个回顾性数据库均可能存在残余混杂和队列误分类，NSAH
+选择和回归模型均为探索性方案，而非预设方案。后续计算复核虽未把结局提供给程序，但分析团队此前已访问结局，因而不能恢复前瞻性盲法，也不能视为独立的结局盲法选
+K。K=2 同样符合冻结的结构标准，并在 silhouette 和 bootstrap ARI 上优于
+K=3；表型-结局估计因此以一个具有临床可解释性的工作分辨率为条件，未纳入模型选择不确定性。两个回顾性数据库均可能存在残余混杂和队列误分类，NSAH
 识别算法也未经过人工病历复核验证。分析缺少 Fisher
 分级、出血量、动脉瘤部位、脑积水和操作时间。0-48
 小时窗口可能纳入受治疗影响的指标，较短住院者的测量机会更少，并与部分死亡重叠，因此本研究不是
@@ -439,38 +494,40 @@ SAH 亚组。</p>
 值未经多重性校正。13 条记录来自重复出现的患者；重采样按
 <code>subject_id</code> 分组，但回归置信区间使用 ICU
 住院层面的协方差。全纳入敏感性分析显示，入组后的输血排除没有剔除其他符合条件的病例。特征完整性筛选前，eICU
-中 INR 缺失率为
-49.4%。医院层面稳健性分析处理了精度和单家医院影响问题，但不能证明表型边界在各医院内部得到复制。MIMIC-IV
+中 INR 缺失率为 49.4%。80/843 例分配患者缺少完整的 APACHE IVa 输出；而且
+APACHE
+与聚类特征共享部分生理内容和时间窗口，因此其有序关联属于收敛性描述，而非独立验证标准。医院层面稳健性分析处理了精度和单家医院影响问题，但不能证明表型边界在各医院内部得到复制。MIMIC-IV
 是美国单中心资源，eICU 是美国多中心资源 <span class="citation"
 data-cites="johnson2023mimiciv pollard2018eicu">[<a
-href="#ref-johnson2023mimiciv" role="doc-biblioref">11</a>, <a
+href="#ref-johnson2023mimiciv" role="doc-biblioref">12</a>, <a
 href="#ref-pollard2018eicu"
-role="doc-biblioref">13</a>]</span>。其他医疗系统可能得到不同的分组和结局模式。</p>
+role="doc-biblioref">14</a>]</span>。其他医疗系统可能得到不同的分组和结局模式。</p>
 <h2 id="结论-1">结论</h2>
 <p>在 ICU 住院至少 24
-小时且特征可用性符合要求的患者中，三簇方案区分出观察住院期内死亡率逐级升高的
-NSAH 早期病程组。eICU 冻结分配得到相同的粗死亡率顺序，但 de novo
-聚类未复制这些边界。去除血红蛋白后，贫血估计发生改变。临床应用前仍需开展具有明确时间锚点的前瞻性研究；本研究不能估计治疗效应。</p>
+小时且特征可用性符合要求的患者中，一个稳定的工作三簇分辨率区分出观察住院期内死亡率逐级升高的
+NSAH 早期病程组；K=2 仍是结构可接受的替代分辨率。eICU
+冻结分配得到相同的粗死亡率顺序，de novo
+分区呈中等但不完全的一致性，APACHE IVa
+严重度也呈有序变化。去除血红蛋白后，贫血估计发生改变。临床应用前仍需开展具有明确时间锚点的前瞻性研究；本研究不能估计治疗效应。</p>
 <h2 id="声明">声明</h2>
 <p><strong>经费支持：</strong> 投稿前由作者补充。</p>
 <p><strong>利益冲突：</strong> 投稿前由作者补充。</p>
 <p><strong>伦理批准：</strong> MIMIC-IV 和 eICU-CRD
 为去标识化、需认证访问的研究数据库 <span class="citation"
 data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
-href="#ref-johnson2024mimiciv31" role="doc-biblioref">12</a>, <a
+href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
 href="#ref-pollard2019eicu20"
-role="doc-biblioref">14</a>]</span>。完成所需培训和数据使用协议后获得数据库访问权限。本地伦理文件应由投稿机构根据目标期刊要求补充。</p>
+role="doc-biblioref">15</a>]</span>。完成所需培训和数据使用协议后获得数据库访问权限。本地伦理文件应由投稿机构根据目标期刊要求补充。</p>
 <p><strong>参与同意：</strong>
 投稿前需对照源数据库治理和本地伦理要求确认。</p>
 <p><strong>数据可用性：</strong> MIMIC-IV 和 eICU-CRD
 可由完成相应培训和数据使用协议的认证用户通过 PhysioNet 获取 <span
 class="citation" data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
-href="#ref-johnson2024mimiciv31" role="doc-biblioref">12</a>, <a
+href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
 href="#ref-pollard2019eicu20"
-role="doc-biblioref">14</a>]</span>。汇总派生结果见正文和电子补充材料。</p>
-<p><strong>代码可用性：</strong> 公开分析代码记录变换工件契约。精确的
-MIMIC
-来源变换参数属于敏感派生产物，不纳入公共包；具有独立授权的研究者可在受控环境中重建。投稿前仍需补充仓库
+role="doc-biblioref">15</a>]</span>。汇总派生结果见正文和电子补充材料。</p>
+<p><strong>代码可用性：</strong> 公开分析代码记录转换契约。精确的 MIMIC
+来源转换参数属于衍生敏感工件，不纳入公共包；私有转换包的哈希和执行溯源均已记录，因此获授权用户可在受控环境中核验或复演冻结评估。投稿前仍需补充仓库
 URL 并取得机构发布批准。</p>
 <p><strong>作者贡献：</strong> 投稿前由作者补充。</p>
 <p><strong>AI 辅助工具使用：</strong> 初稿撰写阶段使用了
@@ -484,7 +541,7 @@ href="#ref-benchimol2015record" role="doc-biblioref">17</a>]</span>
 <h2 id="电子补充材料">电子补充材料</h2>
 <p>电子补充材料已整理为
 <code>electronic_supplementary_material.md</code>，包括队列算法、ICD/code-list、变量映射、缺失率审计、扩展基线/表型/回归/eICU/敏感性分析表、time-to-event
-分析边界、补充图、BigQuery 来源说明和复现参数。STROBE 和 RECORD
+分析边界、补充图、BigQuery 溯源和复现参数。STROBE 和 RECORD
 条目映射分别整理为 <code>strobe_checklist.md</code> 和
 <code>record_checklist.md</code>。</p>
 <h1 class="unnumbered" id="bibliography">参考文献</h1>
@@ -517,29 +574,40 @@ class="nocase">Assessment of coma and impaired consciousness. A
 practical scale</span>. Lancet 2:81–84. <a
 href="https://doi.org/10.1016/S0140-6736(74)91639-0">https://doi.org/10.1016/S0140-6736(74)91639-0</a></div>
 </div>
+<div id="ref-vergouwen2026esoeansesmint" class="csl-entry"
+role="listitem">
+<div class="csl-left-margin">5. </div><div
+class="csl-right-inline">Vergouwen MDI, Ramos-Pachon A, Terecoasa E-O,
+et al (2026) <span class="nocase">European Stroke Organisation (ESO),
+European Association of Neurosurgical Societies (EANS) and European
+Society for Minimally Invasive Neurological Therapy (ESMINT) guideline
+on aneurysmal subarachnoid haemorrhage</span>. Eur Stroke J 11:aakag043.
+<a
+href="https://doi.org/10.1093/esj/aakag043">https://doi.org/10.1093/esj/aakag043</a></div>
+</div>
 <div id="ref-chai2023inflammation" class="csl-entry" role="listitem">
-<div class="csl-left-margin">5. </div><div class="csl-right-inline">Chai
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Chai
 C-Z, Ho U-C, Kuo L-T (2023) <span class="nocase">Systemic Inflammation
 after Aneurysmal Subarachnoid Hemorrhage</span>. Int J Mol Sci 24:10943.
 <a
 href="https://doi.org/10.3390/ijms241310943">https://doi.org/10.3390/ijms241310943</a></div>
 </div>
 <div id="ref-rosenberg2013anemia" class="csl-entry" role="listitem">
-<div class="csl-left-margin">6. </div><div
+<div class="csl-left-margin">7. </div><div
 class="csl-right-inline">Rosenberg NF, Koht A, Naidech AM (2013) <span
 class="nocase">Anemia and transfusion after aneurysmal subarachnoid
 hemorrhage</span>. J Neurosurg Anesthesiol 25:66–74. <a
 href="https://doi.org/10.1097/ANA.0b013e31826cfc1d">https://doi.org/10.1097/ANA.0b013e31826cfc1d</a></div>
 </div>
 <div id="ref-knaus1985apacheii" class="csl-entry" role="listitem">
-<div class="csl-left-margin">7. </div><div
+<div class="csl-left-margin">8. </div><div
 class="csl-right-inline">Knaus WA, Draper EA, Wagner DP, Zimmerman JE
 (1985) <a href="https://www.ncbi.nlm.nih.gov/pubmed/3928249"><span
 class="nocase">APACHE II: a severity of disease classification
 system</span></a>. Crit Care Med 13:818–829</div>
 </div>
 <div id="ref-vincent1996sofa" class="csl-entry" role="listitem">
-<div class="csl-left-margin">8. </div><div
+<div class="csl-left-margin">9. </div><div
 class="csl-right-inline">Vincent JL, Moreno R, Takala J, et al (1996)
 <span class="nocase">The SOFA (Sepsis-related Organ Failure Assessment)
 Score to Describe Organ Dysfunction/Failure. On Behalf of the Working
@@ -549,7 +617,7 @@ href="https://doi.org/10.1007/BF01709751">https://doi.org/10.1007/BF01709751</a>
 </div>
 <div id="ref-seymour2019sepsisphenotypes" class="csl-entry"
 role="listitem">
-<div class="csl-left-margin">9. </div><div
+<div class="csl-left-margin">10. </div><div
 class="csl-right-inline">Seymour CW, Kennedy JN, Wang S, et al (2019)
 <span class="nocase">Derivation, Validation, and Potential Treatment
 Implications of Novel Clinical Phenotypes for Sepsis</span>. JAMA
@@ -558,7 +626,7 @@ href="https://doi.org/10.1001/jama.2019.5791">https://doi.org/10.1001/jama.2019.
 </div>
 <div id="ref-calfee2014ardssubphenotypes" class="csl-entry"
 role="listitem">
-<div class="csl-left-margin">10. </div><div
+<div class="csl-left-margin">11. </div><div
 class="csl-right-inline">Calfee CS, Delucchi K, Parsons PE, et al (2014)
 <span class="nocase">Subphenotypes in acute respiratory distress
 syndrome: latent class analysis of data from two randomised controlled
@@ -566,20 +634,20 @@ trials</span>. Lancet Respir Med 2:611–620. <a
 href="https://doi.org/10.1016/S2213-2600(14)70097-9">https://doi.org/10.1016/S2213-2600(14)70097-9</a></div>
 </div>
 <div id="ref-johnson2023mimiciv" class="csl-entry" role="listitem">
-<div class="csl-left-margin">11. </div><div
+<div class="csl-left-margin">12. </div><div
 class="csl-right-inline">Johnson AEW, Bulgarelli L, Shen L, et al (2023)
 <span class="nocase">MIMIC-IV, a freely accessible electronic health
 record dataset</span>. Sci Data 10:1. <a
 href="https://doi.org/10.1038/s41597-022-01899-x">https://doi.org/10.1038/s41597-022-01899-x</a></div>
 </div>
 <div id="ref-johnson2024mimiciv31" class="csl-entry" role="listitem">
-<div class="csl-left-margin">12. </div><div
+<div class="csl-left-margin">13. </div><div
 class="csl-right-inline">Johnson A, Bulgarelli L, Pollard T, et al
 (2024) <span>MIMIC-IV</span>. <span>PhysioNet</span>. <a
 href="https://doi.org/10.13026/kpb9-mt58">https://doi.org/10.13026/kpb9-mt58</a></div>
 </div>
 <div id="ref-pollard2018eicu" class="csl-entry" role="listitem">
-<div class="csl-left-margin">13. </div><div
+<div class="csl-left-margin">14. </div><div
 class="csl-right-inline">Pollard TJ, Johnson AEW, Raffa JD, et al (2018)
 <span class="nocase">The eICU Collaborative Research Database, a freely
 available multi-center database for critical care research</span>. Sci
@@ -587,19 +655,11 @@ Data 5:180178. <a
 href="https://doi.org/10.1038/sdata.2018.178">https://doi.org/10.1038/sdata.2018.178</a></div>
 </div>
 <div id="ref-pollard2019eicu20" class="csl-entry" role="listitem">
-<div class="csl-left-margin">14. </div><div
+<div class="csl-left-margin">15. </div><div
 class="csl-right-inline">Pollard T, Johnson A, Raffa J, et al (2019)
 <span class="nocase">eICU Collaborative Research Database</span>.
 <span>PhysioNet</span>. <a
 href="https://doi.org/10.13026/C2WM1R">https://doi.org/10.13026/C2WM1R</a></div>
-</div>
-<div id="ref-goldberger2000physionet" class="csl-entry" role="listitem">
-<div class="csl-left-margin">15. </div><div
-class="csl-right-inline">Goldberger AL, Amaral LA, Glass L, et al (2000)
-<span class="nocase">PhysioBank, PhysioToolkit, and PhysioNet:
-Components of a New Research Resource for Complex Physiologic
-Signals</span>. Circulation 101:E215–E220. <a
-href="https://doi.org/10.1161/01.cir.101.23.e215">https://doi.org/10.1161/01.cir.101.23.e215</a></div>
 </div>
 <div id="ref-vonelm2007strobe" class="csl-entry" role="listitem">
 <div class="csl-left-margin">16. </div><div class="csl-right-inline">Elm

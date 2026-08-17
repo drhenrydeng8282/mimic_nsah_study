@@ -2,8 +2,8 @@
 
 ## 1. 数据集命名
 
-- 既往 aSAH 研究中间结果保留到：`mimic-study-498508.asah_study`
-- 当前 non-traumatic SAH 主研究写入：`mimic-study-498508.non_traumatic_sah_study`
+- 既往 aSAH 研究中间结果保留到：`mimic-study-505103.asah_study`
+- 当前 non-traumatic SAH 主研究写入：`mimic-study-505103.non_traumatic_sah_study`
 - 如果 BigQuery 中仍只有旧的 `ash_study`，先运行 `00_migrate_ash_study_to_asah_study.sql`，把旧表复制到 `asah_study`。
 - 当前特征提取使用 MIMIC-IV 3.1 BigQuery 三个源数据集：
   - `physionet-data.mimiciv_3_1_hosp`
@@ -49,11 +49,11 @@ BigQuery 不支持直接 rename dataset。迁移脚本只复制表，不删除�
 4. 首先查看：
    ```sql
    SELECT *
-   FROM `mimic-study-498508.non_traumatic_sah_study.cohort_flowchart_counts`
+   FROM `mimic-study-505103.non_traumatic_sah_study.cohort_flowchart_counts`
    ORDER BY step;
 
    SELECT *
-   FROM `mimic-study-498508.non_traumatic_sah_study.feature_missingness_summary`
+   FROM `mimic-study-505103.non_traumatic_sah_study.feature_missingness_summary`
    ORDER BY missing_rate DESC;
    ```
 

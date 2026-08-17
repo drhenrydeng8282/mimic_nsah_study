@@ -1,32 +1,35 @@
-bundle_version: "1.3"
+bundle_version: "1.6"
 stage: validation
-validation_status: "PURE_FROZEN_TRANSPORT_REEXECUTED_2026-07-24"
+validation_status: "PURE_FROZEN_ASSIGNMENT_AND_APACHE_IVA_OUTPUTS_REEXECUTED_2026-08-10"
 artifacts:
   - role: eicu_cohort_sql
     path: 14_create_eicu_external_validation_cohort.sql
-    version: "analysis-freeze-v1.0.0"
-    sha256: "f929a38e9b2a54975592aa660ae5e8297264cc46b6cd62679112e09713a9515d"
+    version: "2026-08-10-remediated-verified"
+    sha256: "5c9fd021d953638830ccae5e102dd82c76f0972d78500c2c958be9d8a0c750eb"
+    status: "dry_run_passed_and_current_apache_iva_table_aggregate_qc_passed"
   - role: fail_closed_transport_evaluation
     path: scripts/15_run_eicu_external_validation.py
-    version: "2026-07-24"
-    sha256: "3c264c273aed365089d50f96128f3f4564b0e43cf83886bdca2286f2618aa29b"
+    version: "2026-08-10-deterministic-alignment"
+    sha256: "63f8b1d483382fc55cbcffcc7e99a6c0109ffdfaf92e5028ba84cc35ab6e86b5"
+    status: "executed_row_order_determinism_and_patientunitstayid_alignment_tested"
   - role: authorized_private_transform_exporter
     path: scripts/export_mimic_frozen_transform_bundle.py
     version: "2026-07-24"
-    sha256: "3f8ef7d9671968bff6318d81e644a9c04cc63ac2f9eea89d466d23540faffcbb"
+    sha256: "8def8a4d0bdac78266a0b4d54710a1de93ce8b462e4a38a4811b5d5fe61827e7"
+    status: "executed_2026-08-10_private_output_removed_after_evaluation"
   - role: frozen_transform_contract
     path: reproducibility/frozen-transform-bundle.schema.json
     version: "1.2"
     sha256: "28b1ab9a6530eb3a0d75184d6d89597a116f7be8de4f79ab669042b9f7c291b9"
   - role: validation_plan
     path: reproducibility/eicu-validation-plan.yaml
-    version: "1.0"
-    sha256: "2ad2d6a2faa5c51829ac4d4ea7c14e2e17b75a6a9f309eb58dbf41ff6a1b9b64"
+    version: "1.4"
+    sha256: "1664561aab3b7083521b2d7bfe7baa88e42c2d3a65656a9c5137e52508255743"
   - role: authorized_frozen_transport_results
     path: reproducibility/eicu-validation-results.yaml
-    version: "1.2"
-    sha256: "63e4d006fbb391fe3b7fc819a6ad589419b6def2a915866dbca52379472b205a"
+    version: "1.4"
+    sha256: "1e370607ba74f2cad2964580538461b396d53e4e581ed71b2fcefe65c63953e2"
   - role: validation_interpretation
     path: docs/eicu_external_validation.md
-    version: "2026-07-24"
-    sha256: "b4a99e80b8b018f71f1cfbe7fb999055256ca8553e5211bc38416f6e288b1672"
+    version: "2026-08-10"
+    sha256: "c9ad73463eac0c51bbf7293f4362109ad3b255cba6f2a5f4f9037fbd965e96a3"

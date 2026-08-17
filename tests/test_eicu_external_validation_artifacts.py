@@ -4,6 +4,7 @@ import inspect
 import json
 import sys
 
+import numpy as np
 import pandas as pd
 
 
@@ -117,6 +118,62 @@ def test_prebuilt_transform_bundle_assigns_without_sklearn_fitting(
     assert assignments.loc[0, "phenotype"] == 2
 
 
+def test_frozen_transform_export_is_invariant_to_mimic_row_order() -> None:
+    module = load_validation_module()
+    rng = np.random.default_rng(123)
+    frame = pd.DataFrame(
+        rng.lognormal(mean=1.0, sigma=0.8, size=(60, len(module.FEATURES))),
+        columns=module.FEATURES,
+    )
+    frame["stay_id"] = np.arange(10_000, 10_000 + len(frame))
+    frame["phenotype"] = np.repeat([1, 2, 3], repeats=20)
+
+    forward = module.frozen_pipeline_to_dict(
+        module.fit_frozen_mimic_pipeline(frame, module.FEATURES)
+    )
+    reversed_rows = module.frozen_pipeline_to_dict(
+        module.fit_frozen_mimic_pipeline(
+            frame.iloc[::-1].reset_index(drop=True),
+            module.FEATURES,
+        )
+    )
+
+    assert json.dumps(forward, sort_keys=True) == json.dumps(reversed_rows, sort_keys=True)
+
+
+def test_de_novo_sensitivity_is_invariant_to_eicu_row_order() -> None:
+    module = load_validation_module()
+    rng = np.random.default_rng(456)
+    eicu = pd.DataFrame(
+        rng.lognormal(mean=1.0, sigma=0.9, size=(90, len(module.FEATURES))),
+        columns=module.FEATURES,
+    )
+    eicu["patientunitstayid"] = np.arange(20_000, 20_000 + len(eicu))
+    eicu["hospital_mortality"] = np.tile([0, 0, 1], 30)
+    eicu["early_anemia_all"] = np.tile([0, 1], 45)
+    transport = pd.DataFrame(
+        {
+            "patientunitstayid": eicu["patientunitstayid"],
+            "phenotype": np.tile([1, 2, 3], 30),
+        }
+    )
+
+    sorted_summary, sorted_metrics = module.run_de_novo(
+        eicu,
+        transport,
+        module.FEATURES,
+    )
+    shuffled_eicu = eicu.sample(frac=1.0, random_state=789).reset_index(drop=True)
+    shuffled_summary, shuffled_metrics = module.run_de_novo(
+        shuffled_eicu,
+        transport,
+        module.FEATURES,
+    )
+
+    pd.testing.assert_frame_equal(sorted_summary, shuffled_summary)
+    pd.testing.assert_frame_equal(sorted_metrics, shuffled_metrics)
+
+
 def test_authorized_transform_exporter_writes_private_artifact_contract() -> None:
     exporter = read_text("scripts/export_mimic_frozen_transform_bundle.py")
 
@@ -132,9 +189,13 @@ def test_eicu_validation_report_records_rationale_and_results() -> None:
     assert "Frozen Transport" in report
     assert "De Novo" in report
     assert "Why This Validation Strategy" in report
-    assert "Current External Validation Results" in report
+    assert "Current Frozen-Assignment Evaluation Results" in report
     assert "Sensitivity Robustness" in report
-    assert "APACHE" in report
+    assert "Corrected APACHE IVa Severity Characterization" in report
+    assert "763 had complete version-specific APACHE IVa outputs" in report
+    assert "Adjusted Rand Index | 0.6053" in report
+    assert "0.4%" not in report
+    assert "11.0%" not in report
 
 
 def test_hospital_cluster_bootstrap_is_deterministic_and_aggregate_only() -> None:

@@ -2,7 +2,7 @@
 """Analyze early physiological phenotypes for the MIMIC-IV SAH cohort.
 
 Input is a CSV export of:
-    mimic-study-498508.non_traumatic_sah_study.physiology_features_48h
+    mimic-study-505103.non_traumatic_sah_study.physiology_features_48h
 
 The script performs:
     1. primary cohort filtering
@@ -90,7 +90,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--input",
         required=True,
-        help="CSV exported from mimic-study-498508.non_traumatic_sah_study.physiology_features_48h.",
+        help="CSV exported from mimic-study-505103.non_traumatic_sah_study.physiology_features_48h.",
     )
     parser.add_argument(
         "--output-dir",

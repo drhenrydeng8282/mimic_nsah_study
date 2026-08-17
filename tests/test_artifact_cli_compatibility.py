@@ -42,6 +42,10 @@ def test_generators_use_canonical_output_paths() -> None:
     converter = read_text("scripts/convert_manuscript_to_pdf.py")
 
     assert 'output_file="dist/analysis_result.md"' in pipeline
+    assert "python3 scripts/10_run_non_traumatic_sah_cohort_sql.py" in pipeline
+    assert "python3 scripts/11_run_non_traumatic_sah_analysis.py" in pipeline
+    assert "python3 scripts/12_run_non_traumatic_sah_cohort_sql.py" not in pipeline
+    assert "python3 scripts/13_run_non_traumatic_sah_analysis.py" not in pipeline
     assert 'figures_dir = "dist/figures"' in figures
     assert 'base = "dist"' in converter
     assert "date_dir" not in pipeline
@@ -152,6 +156,98 @@ def test_successful_pipeline_publishes_canonical_report_with_public_mode(
             temporary_log.unlink(missing_ok=True)
 
 
+def test_pipeline_accepts_empty_argument_list(tmp_path: Path) -> None:
+    canonical_report = ROOT / "dist" / "analysis_result.md"
+    original_bytes = canonical_report.read_bytes()
+    original_mode = canonical_report.stat().st_mode & 0o777
+    existing_logs = set((ROOT / "dist").glob(".analysis_result.*.md"))
+    stub_bin = tmp_path / "bin"
+    stub_bin.mkdir()
+    python_stub = stub_bin / "python3"
+    python_stub.write_text(
+        "#!/usr/bin/env bash\necho 'stubbed pipeline step completed'\n"
+    )
+    python_stub.chmod(0o755)
+
+    env = os.environ.copy()
+    env["PATH"] = f"{stub_bin}{os.pathsep}{env['PATH']}"
+    try:
+        result = subprocess.run(
+            ["bash", "scripts/run_non_traumatic_sah_bigquery_pipeline.sh"],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+        published = canonical_report.read_text(encoding="utf-8")
+
+        assert result.returncode == 0, result.stderr
+        assert result.stdout.count("stubbed pipeline step completed") == 2
+        assert published.count("stubbed pipeline step completed") == 2
+    finally:
+        canonical_report.write_bytes(original_bytes)
+        canonical_report.chmod(original_mode)
+        for temporary_log in (
+            set((ROOT / "dist").glob(".analysis_result.*.md")) - existing_logs
+        ):
+            temporary_log.unlink(missing_ok=True)
+
+
+def test_pipeline_avoids_literal_mktemp_template_collision(
+    tmp_path: Path,
+) -> None:
+    canonical_report = ROOT / "dist" / "analysis_result.md"
+    original_bytes = canonical_report.read_bytes()
+    original_mode = canonical_report.stat().st_mode & 0o777
+    literal_template_path = ROOT / "dist" / ".analysis_result.XXXXXX.md"
+    literal_existed = literal_template_path.exists()
+    literal_bytes = literal_template_path.read_bytes() if literal_existed else None
+    literal_mode = (
+        literal_template_path.stat().st_mode & 0o777 if literal_existed else None
+    )
+    existing_logs = set((ROOT / "dist").glob(".analysis_result.*.md"))
+    stub_bin = tmp_path / "bin"
+    stub_bin.mkdir()
+    python_stub = stub_bin / "python3"
+    python_stub.write_text(
+        "#!/usr/bin/env bash\necho 'stubbed analysis completed successfully'\n"
+    )
+    python_stub.chmod(0o755)
+    literal_template_path.write_text("pre-existing template name\n", encoding="utf-8")
+
+    env = os.environ.copy()
+    env["PATH"] = f"{stub_bin}{os.pathsep}{env['PATH']}"
+    try:
+        result = subprocess.run(
+            [
+                "bash",
+                "scripts/run_non_traumatic_sah_bigquery_pipeline.sh",
+                "--analysis-only",
+            ],
+            cwd=ROOT,
+            env=env,
+            capture_output=True,
+            text=True,
+        )
+
+        assert result.returncode == 0, result.stderr
+        assert literal_template_path.read_text(encoding="utf-8") == (
+            "pre-existing template name\n"
+        )
+    finally:
+        canonical_report.write_bytes(original_bytes)
+        canonical_report.chmod(original_mode)
+        if literal_existed:
+            literal_template_path.write_bytes(literal_bytes)
+            literal_template_path.chmod(literal_mode)
+        else:
+            literal_template_path.unlink(missing_ok=True)
+        for temporary_log in (
+            set((ROOT / "dist").glob(".analysis_result.*.md")) - existing_logs
+        ):
+            temporary_log.unlink(missing_ok=True)
+
+
 def test_active_files_have_no_dated_dist_paths() -> None:
     active_paths = [
         "AGENTS.md",
@@ -194,6 +290,7 @@ def test_dist_is_not_ignored_and_has_no_dated_directories() -> None:
         "dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_cn.html",
         "dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_en.html",
         "dist/pdf/resolved/strobe_checklist.html",
+        "dist/figures/fig3_outcomes_anemia_data.json",
     }
     allowed_generated_artifacts.update(
         str(path.relative_to(ROOT)) for path in (ROOT / "dist" / "figures").glob("*.eps")

@@ -2,7 +2,7 @@
 -- 数据源：MIMIC-IV 3.1 BigQuery
 --   原始数据：physionet-data.mimiciv_3_1_hosp, physionet-data.mimiciv_3_1_icu
 --   衍生数据：physionet-data.mimiciv_3_1_derived
--- 目标位置：mimic-study-498508.non_traumatic_sah_study
+-- 目标位置：mimic-study-505103.non_traumatic_sah_study
 --
 -- 设计原则：
 -- 1. 先宽后严：先保留候选人群和筛选标记，再生成主分析 cohort。
@@ -14,12 +14,12 @@
 
 -- 目的：创建本研究专用数据集。
 -- 原因：所有 cohort 中间表和最终宽表统一存储，方便复现、排查和清理。
-CREATE SCHEMA IF NOT EXISTS `mimic-study-498508.non_traumatic_sah_study`
+CREATE SCHEMA IF NOT EXISTS `mimic-study-505103.non_traumatic_sah_study`
 OPTIONS(location = 'US');
 
 -- 验证：确认目标 project 和 dataset。
 SELECT
-    'mimic-study-498508' AS project_id,
+    'mimic-study-505103' AS project_id,
     'non_traumatic_sah_study' AS dataset_id,
     'non-traumatic SAH 早期多模态生理表型研究' AS study_note;
 
@@ -45,7 +45,7 @@ ORDER BY table_name;
 
 -- 目的：提取 SAH 诊断、动脉瘤诊断和创伤性 SAH 诊断标记。
 -- 原因：单独 SAH ICD 不能保证是动脉瘤性 SAH，需要逐层保留诊断证据。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.dx_sah_flags` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.dx_sah_flags` AS
 SELECT
     di.subject_id,
     di.hadm_id,
@@ -169,13 +169,13 @@ SELECT
     COUNTIF(has_aneurysm_dx = 1) AS aneurysm_dx_admissions,
     COUNTIF(has_sah_dx = 1 AND has_aneurysm_dx = 1) AS sah_with_aneurysm_dx,
     COUNTIF(has_sah_dx = 1 AND has_traumatic_sah_dx = 1) AS sah_with_traumatic_flag
-FROM `mimic-study-498508.non_traumatic_sah_study.dx_sah_flags`;
+FROM `mimic-study-505103.non_traumatic_sah_study.dx_sah_flags`;
 
 -- 验证：查看 SAH 候选住院中的动脉瘤诊断代码分布，确保 Level 2 证据不是空变量。
 SELECT
     aneurysm_dx_codes,
     COUNT(*) AS admissions
-FROM `mimic-study-498508.non_traumatic_sah_study.dx_sah_flags`
+FROM `mimic-study-505103.non_traumatic_sah_study.dx_sah_flags`
 WHERE has_sah_dx = 1
   AND has_aneurysm_dx = 1
 GROUP BY aneurysm_dx_codes
@@ -183,7 +183,7 @@ ORDER BY admissions DESC;
 
 -- 目的：从操作代码字典中识别 clipping/coiling/endovascular embolization 等动脉瘤处置候选。
 -- 原因：处置证据可作为更高特异性的 non-traumatic SAH 识别标准和敏感性分析依据。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.aneurysm_procedure_flags` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.aneurysm_procedure_flags` AS
 SELECT
     pi.subject_id,
     pi.hadm_id,
@@ -212,18 +212,18 @@ GROUP BY pi.subject_id, pi.hadm_id;
 SELECT
     COUNT(*) AS admissions_with_aneurysm_procedure,
     COUNT(DISTINCT subject_id) AS patients_with_aneurysm_procedure
-FROM `mimic-study-498508.non_traumatic_sah_study.aneurysm_procedure_flags`;
+FROM `mimic-study-505103.non_traumatic_sah_study.aneurysm_procedure_flags`;
 
 SELECT
     aneurysm_procedure_codes,
     COUNT(*) AS admissions
-FROM `mimic-study-498508.non_traumatic_sah_study.aneurysm_procedure_flags`
+FROM `mimic-study-505103.non_traumatic_sah_study.aneurysm_procedure_flags`
 GROUP BY aneurysm_procedure_codes
 ORDER BY admissions DESC;
 
 -- 目的：建立宽松 SAH/non-traumatic SAH 候选住院表，并保留诊断层级。
 -- 原因：后续 flowchart 和敏感性分析需要知道每个住院满足哪一档 non-traumatic SAH 定义。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.source_sah_admissions` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.source_sah_admissions` AS
 SELECT
     a.subject_id,
     a.hadm_id,
@@ -262,10 +262,10 @@ SELECT
 FROM `physionet-data.mimiciv_3_1_hosp.admissions` a
 INNER JOIN `physionet-data.mimiciv_3_1_hosp.patients` p
     ON a.subject_id = p.subject_id
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.dx_sah_flags` dx
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.dx_sah_flags` dx
     ON a.subject_id = dx.subject_id
    AND a.hadm_id = dx.hadm_id
-LEFT JOIN `mimic-study-498508.non_traumatic_sah_study.aneurysm_procedure_flags` proc
+LEFT JOIN `mimic-study-505103.non_traumatic_sah_study.aneurysm_procedure_flags` proc
     ON a.subject_id = proc.subject_id
    AND a.hadm_id = proc.hadm_id
 WHERE COALESCE(dx.has_sah_dx, 0) = 1;
@@ -279,21 +279,21 @@ SELECT
     COUNTIF(nsah_evidence_level >= 2) AS strict_nsah_admissions,
     COUNTIF(nsah_evidence_level = 3) AS procedure_confirmed_admissions,
     COUNTIF(has_traumatic_sah_dx = 1) AS traumatic_sah_flagged
-FROM `mimic-study-498508.non_traumatic_sah_study.source_sah_admissions`;
+FROM `mimic-study-505103.non_traumatic_sah_study.source_sah_admissions`;
 
 SELECT
     nsah_evidence_level,
     COUNT(*) AS admissions
-FROM `mimic-study-498508.non_traumatic_sah_study.source_sah_admissions`
+FROM `mimic-study-505103.non_traumatic_sah_study.source_sah_admissions`
 GROUP BY nsah_evidence_level
 ORDER BY nsah_evidence_level;
 
 -- 目的：生成主分析候选 non-traumatic SAH 住院。
 -- 原因：本研究范围从 aSAH 放宽为 non-traumatic SAH；因此保留成人 SAH、排除明显创伤性 SAH，
 --       但不再要求动脉瘤诊断或动脉瘤处置证据。其余流程尽量与 01_create_phenotype_cohort.sql 保持一致。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.confirmed_nsah_admissions` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.confirmed_nsah_admissions` AS
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.source_sah_admissions`
+FROM `mimic-study-505103.non_traumatic_sah_study.source_sah_admissions`
 WHERE is_adult = 1
   AND has_sah_dx = 1
   AND has_traumatic_sah_dx = 0;
@@ -305,7 +305,7 @@ SELECT
     COUNT(DISTINCT hadm_id) AS confirmed_admissions,
     COUNT(*) - COUNT(DISTINCT CONCAT(CAST(subject_id AS STRING), '-', CAST(hadm_id AS STRING))) AS duplicate_subject_hadm_rows,
     AVG(CAST(hospital_expire_flag AS FLOAT64)) AS hospital_mortality_rate
-FROM `mimic-study-498508.non_traumatic_sah_study.confirmed_nsah_admissions`;
+FROM `mimic-study-505103.non_traumatic_sah_study.confirmed_nsah_admissions`;
 
 -- -----------------------------------------------------------------------------
 -- 2. 首次 ICU stay 与基础 eligible cohort
@@ -313,7 +313,7 @@ FROM `mimic-study-498508.non_traumatic_sah_study.confirmed_nsah_admissions`;
 
 -- 目的：为每次 non-traumatic SAH 住院选择首次 ICU stay。
 -- 原因：首次 ICU stay 最接近入院早期状态，避免重复 ICU stay 和治疗后状态污染。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.first_icu_nsah_stays` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.first_icu_nsah_stays` AS
 WITH ranked AS (
     SELECT
         ca.subject_id,
@@ -345,7 +345,7 @@ WITH ranked AS (
             PARTITION BY ca.subject_id, ca.hadm_id
             ORDER BY ie.intime ASC
         ) AS icu_sequence
-    FROM `mimic-study-498508.non_traumatic_sah_study.confirmed_nsah_admissions` ca
+    FROM `mimic-study-505103.non_traumatic_sah_study.confirmed_nsah_admissions` ca
     INNER JOIN `physionet-data.mimiciv_3_1_icu.icustays` ie
         ON ca.subject_id = ie.subject_id
        AND ca.hadm_id = ie.hadm_id
@@ -376,21 +376,21 @@ SELECT
     MIN(icu_los_hours) AS min_icu_los_hours,
     APPROX_QUANTILES(icu_los_hours, 4)[OFFSET(2)] AS median_icu_los_hours,
     MAX(icu_los_hours) AS max_icu_los_hours
-FROM `mimic-study-498508.non_traumatic_sah_study.first_icu_nsah_stays`;
+FROM `mimic-study-505103.non_traumatic_sah_study.first_icu_nsah_stays`;
 
 -- 验证：确认每个 stay_id 只出现一次。
 SELECT
     stay_id,
     COUNT(*) AS row_count
-FROM `mimic-study-498508.non_traumatic_sah_study.first_icu_nsah_stays`
+FROM `mimic-study-505103.non_traumatic_sah_study.first_icu_nsah_stays`
 GROUP BY stay_id
 HAVING COUNT(*) > 1;
 
 -- 目的：生成基础 eligible cohort，暂时只限定 ICU stay >=24h。
 -- 原因：核心特征缺失、输血等条件应在宽表中保留标记后再筛选，避免过早删除样本。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` AS
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.first_icu_nsah_stays`
+FROM `mimic-study-505103.non_traumatic_sah_study.first_icu_nsah_stays`
 WHERE icu_los_ge_24h = 1;
 
 -- 验证：检查基础 eligible cohort 规模和结局。
@@ -401,11 +401,11 @@ SELECT
     AVG(CAST(hospital_expire_flag AS FLOAT64)) AS hospital_mortality_rate,
     AVG(CAST(icu_mortality AS FLOAT64)) AS icu_mortality_rate,
     AVG(icu_los_hours) / 24.0 AS mean_icu_los_days
-FROM `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort`;
+FROM `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort`;
 
 -- 目的：提取 cohort 患者在 0-48h 内的所有 chartevents 原始记录以加速后续查询。
 -- 原因：chartevents 表非常巨大，对其进行多次全表扫描会极大地降低运行速度。通过创建 cohort 级别子表，后续可以直接对该子表进行快速分析。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.chartevents_cohort_raw` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.chartevents_cohort_raw` AS
 SELECT
     ce.subject_id,
     ce.hadm_id,
@@ -415,7 +415,7 @@ SELECT
     ce.valuenum,
     ce.value
 FROM `physionet-data.mimiciv_3_1_icu.chartevents` ce
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON ce.stay_id = c.stay_id
 WHERE ce.itemid IN (
     229519, 229520, 229518, 229539, 229521, 226124, 226128, 226129, -- EVD/ICP
@@ -426,7 +426,7 @@ WHERE ce.itemid IN (
 
 -- 目的：提取 cohort 患者在 -6h 到 48h 内的所有 labevents 原始记录以加速后续查询。
 -- 原因：labevents 同样较大，包含一亿五千万行数据，通过对其创建 cohort 子表，可大幅提高后续 lactate/troponin/inr 等指标的查询性能。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.labevents_cohort_raw` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.labevents_cohort_raw` AS
 SELECT
     le.subject_id,
     le.hadm_id,
@@ -436,7 +436,7 @@ SELECT
     le.value,
     le.valueuom
 FROM `physionet-data.mimiciv_3_1_hosp.labevents` le
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON le.subject_id = c.subject_id
 WHERE le.itemid IN (
     50813, -- Lactate
@@ -452,13 +452,13 @@ SELECT
     'chartevents_cohort_raw' AS table_name,
     COUNT(*) AS row_count,
     COUNT(DISTINCT stay_id) AS distinct_stays
-FROM `mimic-study-498508.non_traumatic_sah_study.chartevents_cohort_raw`
+FROM `mimic-study-505103.non_traumatic_sah_study.chartevents_cohort_raw`
 UNION ALL
 SELECT
     'labevents_cohort_raw' AS table_name,
     COUNT(*),
     COUNT(DISTINCT subject_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.labevents_cohort_raw`;
+FROM `mimic-study-505103.non_traumatic_sah_study.labevents_cohort_raw`;
 
 -- -----------------------------------------------------------------------------
 -- 3. 红细胞输血标记：作为排除/敏感性分析因素，不作为核心暴露
@@ -479,7 +479,7 @@ ORDER BY itemid;
 
 -- 目的：提取 ICU 入科后 0-48h 的 RBC 输血事件。
 -- 原因：输血会影响 Hb 和循环状态，需要标记普通输血与大量输血。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.rbc_transfusion_0_48h` AS
 SELECT
     ie.subject_id,
     ie.hadm_id,
@@ -491,7 +491,7 @@ SELECT
     ie.amountuom,
     ie.statusdescription
 FROM `physionet-data.mimiciv_3_1_icu.inputevents` ie
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON ie.subject_id = c.subject_id
    AND ie.hadm_id = c.hadm_id
    AND ie.stay_id = c.stay_id
@@ -508,11 +508,11 @@ SELECT
     MIN(hours_from_icu_intime) AS min_hours,
     MAX(hours_from_icu_intime) AS max_hours,
     STRING_AGG(DISTINCT amountuom, ', ' ORDER BY amountuom) AS amount_units
-FROM `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.rbc_transfusion_0_48h`;
 
 -- 目的：按 stay 汇总 0-24h 和 0-48h 输血标记。
 -- 原因：主分析排除大量输血，敏感性分析可排除所有输血患者。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_flags` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.rbc_transfusion_flags` AS
 SELECT
     c.subject_id,
     c.hadm_id,
@@ -545,8 +545,8 @@ SELECT
         ) >= 5 THEN 1
         ELSE 0
     END AS massive_transfusion_24h
-FROM `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
-LEFT JOIN `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_0_48h` t
+FROM `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
+LEFT JOIN `mimic-study-505103.non_traumatic_sah_study.rbc_transfusion_0_48h` t
     ON c.stay_id = t.stay_id
 GROUP BY c.subject_id, c.hadm_id, c.stay_id;
 
@@ -557,7 +557,7 @@ SELECT
     COUNTIF(massive_transfusion_24h = 1) AS stays_with_massive_rbc_24h,
     MIN(rbc_events_48h) AS min_rbc_events_48h,
     MAX(rbc_events_48h) AS max_rbc_events_48h
-FROM `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_flags`;
+FROM `mimic-study-505103.non_traumatic_sah_study.rbc_transfusion_flags`;
 
 -- -----------------------------------------------------------------------------
 -- 4. 0-48h 过程性治疗/专科干预标记
@@ -566,7 +566,7 @@ FROM `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_flags`;
 -- 目的：提取 0-48h 生命支持、神经专科干预、尼莫地平和液体平衡。
 -- 原因：这些变量是 Table 1 和扩展敏感性模型中的 process-of-care markers；
 --       它们与疾病严重程度和治疗决策相互交织，不进入主聚类，也不作为主因果调整变量。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.process_of_care_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.process_of_care_0_48h` AS
 WITH vasopressor_events AS (
     SELECT
         ie.stay_id,
@@ -574,7 +574,7 @@ WITH vasopressor_events AS (
         COUNT(*) AS vasopressor_events_48h,
         STRING_AGG(DISTINCT di.label, ', ' ORDER BY di.label) AS vasopressor_labels_48h
     FROM `physionet-data.mimiciv_3_1_icu.inputevents` ie
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON ie.stay_id = c.stay_id
     INNER JOIN `physionet-data.mimiciv_3_1_icu.d_items` di
         ON ie.itemid = di.itemid
@@ -601,7 +601,7 @@ vent_events AS (
         COUNTIF(pe.itemid = 225794) AS noninvasive_vent_events_48h,
         STRING_AGG(DISTINCT di.label, ', ' ORDER BY di.label) AS ventilation_labels_48h
     FROM `physionet-data.mimiciv_3_1_icu.procedureevents` pe
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON pe.stay_id = c.stay_id
     INNER JOIN `physionet-data.mimiciv_3_1_icu.d_items` di
         ON pe.itemid = di.itemid
@@ -624,7 +624,7 @@ evd_icp_proc_events AS (
         COUNT(*) AS evd_icp_proc_events_48h,
         STRING_AGG(DISTINCT di.label, ', ' ORDER BY di.label) AS evd_icp_proc_labels_48h
     FROM `physionet-data.mimiciv_3_1_icu.procedureevents` pe
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON pe.stay_id = c.stay_id
     INNER JOIN `physionet-data.mimiciv_3_1_icu.d_items` di
         ON pe.itemid = di.itemid
@@ -644,8 +644,8 @@ evd_icp_chart_events AS (
         MIN(ce.charttime) AS first_evd_icp_chart_time_48h,
         COUNT(*) AS evd_icp_chart_events_48h,
         STRING_AGG(DISTINCT di.label, ', ' ORDER BY di.label) AS evd_icp_chart_labels_48h
-    FROM `mimic-study-498508.non_traumatic_sah_study.chartevents_cohort_raw` ce
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    FROM `mimic-study-505103.non_traumatic_sah_study.chartevents_cohort_raw` ce
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON ce.stay_id = c.stay_id
     INNER JOIN `physionet-data.mimiciv_3_1_icu.d_items` di
         ON ce.itemid = di.itemid
@@ -665,7 +665,7 @@ crrt_events AS (
         COUNT(*) AS crrt_events_48h,
         STRING_AGG(DISTINCT crrt.crrt_mode, ', ' ORDER BY crrt.crrt_mode) AS crrt_modes_48h
     FROM `physionet-data.mimiciv_3_1_derived.crrt` crrt
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON crrt.stay_id = c.stay_id
     WHERE crrt.charttime >= c.icu_intime
       AND crrt.charttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR)
@@ -681,7 +681,7 @@ nimodipine_events AS (
         STRING_AGG(DISTINCT pr.drug, ', ' ORDER BY pr.drug) AS nimodipine_drugs_48h,
         STRING_AGG(DISTINCT pr.route, ', ' ORDER BY pr.route) AS nimodipine_routes_48h
     FROM `physionet-data.mimiciv_3_1_hosp.prescriptions` pr
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON pr.subject_id = c.subject_id
        AND pr.hadm_id = c.hadm_id
     WHERE (LOWER(pr.drug) LIKE '%nimodipine%' OR LOWER(pr.drug) LIKE '%nimotop%')
@@ -696,7 +696,7 @@ fluid_input AS (
         SUM(ie.amount) AS fluid_input_ml_48h,
         COUNT(*) AS fluid_input_events_48h
     FROM `physionet-data.mimiciv_3_1_icu.inputevents` ie
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON ie.stay_id = c.stay_id
     WHERE ie.starttime >= c.icu_intime
       AND ie.starttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR)
@@ -712,7 +712,7 @@ fluid_output AS (
         SUM(oe.value) AS fluid_output_ml_48h,
         COUNT(*) AS fluid_output_events_48h
     FROM `physionet-data.mimiciv_3_1_icu.outputevents` oe
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON oe.stay_id = c.stay_id
     WHERE oe.charttime >= c.icu_intime
       AND oe.charttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR)
@@ -778,7 +778,7 @@ SELECT
          AND fo.fluid_output_ml_48h IS NOT NULL THEN 1
         ELSE 0
     END AS fluid_balance_complete_48h
-FROM `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+FROM `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
 LEFT JOIN vasopressor_events ve
     ON c.stay_id = ve.stay_id
 LEFT JOIN vent_events vnt
@@ -811,7 +811,7 @@ SELECT
     APPROX_QUANTILES(fluid_balance_l_48h, 4)[OFFSET(2)] AS median_fluid_balance_l_48h,
     MIN(fluid_balance_l_48h) AS min_fluid_balance_l_48h,
     MAX(fluid_balance_l_48h) AS max_fluid_balance_l_48h
-FROM `mimic-study-498508.non_traumatic_sah_study.process_of_care_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.process_of_care_0_48h`;
 
 -- -----------------------------------------------------------------------------
 -- 5. 0-48h 核心生理指标明细表
@@ -820,7 +820,7 @@ FROM `mimic-study-498508.non_traumatic_sah_study.process_of_care_0_48h`;
 -- 目的：提取 0-48h Hb 明细，并标记是否发生在首次 RBC 输血前。
 -- 原因：Hb 是贫血定义和敏感性变量，输血后 Hb 可能被治疗改变。
 --       优先使用 MIMIC-IV derived.complete_blood_count，避免重复手写 CBC itemid 映射。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.hb_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.hb_0_48h` AS
 SELECT
     cbc.subject_id,
     cbc.hadm_id,
@@ -831,7 +831,7 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     cbc.hemoglobin AS hb
 FROM `physionet-data.mimiciv_3_1_derived.complete_blood_count` cbc
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON cbc.subject_id = c.subject_id
    AND cbc.hadm_id = c.hadm_id
 WHERE cbc.hemoglobin > 3
@@ -848,12 +848,12 @@ SELECT
     MAX(hb) AS max_hb,
     MIN(hours_from_icu_intime) AS min_hours,
     MAX(hours_from_icu_intime) AS max_hours
-FROM `mimic-study-498508.non_traumatic_sah_study.hb_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.hb_0_48h`;
 
 -- 目的：提取 0-48h 估算血浆容量状态 ePVS。
 -- 原因：ePVS 可由 CBC 中 Hb/Hct 计算，作为容量状态候选增强变量；先保留用于覆盖率审计，
 --       不在未验证缺失率和分布前纳入主聚类。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.epvs_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.epvs_0_48h` AS
 WITH cbc_clean AS (
     SELECT
         cbc.subject_id,
@@ -870,7 +870,7 @@ WITH cbc_clean AS (
             ELSE NULL
         END AS hct_fraction
     FROM `physionet-data.mimiciv_3_1_derived.complete_blood_count` cbc
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON cbc.subject_id = c.subject_id
        AND cbc.hadm_id = c.hadm_id
     WHERE cbc.hemoglobin BETWEEN 3 AND 25
@@ -901,13 +901,13 @@ SELECT
     MIN(epvs) AS min_epvs,
     APPROX_QUANTILES(epvs, 4)[OFFSET(2)] AS median_epvs,
     MAX(epvs) AS max_epvs
-FROM `mimic-study-498508.non_traumatic_sah_study.epvs_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.epvs_0_48h`;
 
 -- 目的：提取 0-48h total GCS、GCS grade 和 GCS motor 明细。
 -- 原因：主聚类仅使用 GCS motor 表征神经功能，以减少 total GCS 与其组分的重复编码；
 --       total GCS 和 GCS grade 保留为描述、分层和敏感性分析变量。
 --       derived.gcs 已统一 GCS components，优先于直接读取 chartevents itemid。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.gcs_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.gcs_0_48h` AS
 SELECT
     g.subject_id,
     c.hadm_id,
@@ -925,7 +925,7 @@ SELECT
     END AS gcs_grade,
     g.gcs_motor AS gcs_motor
 FROM `physionet-data.mimiciv_3_1_derived.gcs` g
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON g.stay_id = c.stay_id
 WHERE (g.gcs BETWEEN 3 AND 15 OR g.gcs_motor BETWEEN 1 AND 6)
   AND g.charttime >= c.icu_intime
@@ -941,12 +941,12 @@ SELECT
     MAX(gcs_grade) AS max_gcs_grade,
     MIN(gcs_motor) AS min_gcs_motor,
     MAX(gcs_motor) AS max_gcs_motor
-FROM `mimic-study-498508.non_traumatic_sah_study.gcs_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.gcs_0_48h`;
 
 -- 目的：提取 0-48h MAP 明细。
 -- 原因：最低 MAP 反映早期循环灌注最差状态。
 --       derived.vitalsign 已整合有创/无创血压字段，减少手工 itemid 漏提。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.map_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.map_0_48h` AS
 SELECT
     vs.subject_id,
     c.hadm_id,
@@ -957,7 +957,7 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     COALESCE(vs.mbp, vs.mbp_ni) AS map_value
 FROM `physionet-data.mimiciv_3_1_derived.vitalsign` vs
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON vs.stay_id = c.stay_id
 WHERE COALESCE(vs.mbp, vs.mbp_ni) BETWEEN 30 AND 200
   AND vs.charttime >= c.icu_intime
@@ -969,12 +969,12 @@ SELECT
     COUNT(DISTINCT stay_id) AS stays_covered,
     MIN(map_value) AS min_map,
     MAX(map_value) AS max_map
-FROM `mimic-study-498508.non_traumatic_sah_study.map_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.map_0_48h`;
 
 -- 目的：提取 0-48h 心率和收缩压明细。
 -- 原因：shock index = HR / SBP，需要先分别清洗 HR 与 SBP。
 --       derived.vitalsign 统一了常用生命体征，优先于 chartevents itemid。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.heart_rate_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.heart_rate_0_48h` AS
 SELECT
     vs.subject_id,
     c.hadm_id,
@@ -985,13 +985,13 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     vs.heart_rate
 FROM `physionet-data.mimiciv_3_1_derived.vitalsign` vs
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON vs.stay_id = c.stay_id
 WHERE vs.heart_rate BETWEEN 30 AND 220
   AND vs.charttime >= c.icu_intime
   AND vs.charttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR);
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.sbp_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.sbp_0_48h` AS
 SELECT
     vs.subject_id,
     c.hadm_id,
@@ -1002,7 +1002,7 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     COALESCE(vs.sbp, vs.sbp_ni) AS sbp
 FROM `physionet-data.mimiciv_3_1_derived.vitalsign` vs
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON vs.stay_id = c.stay_id
 WHERE COALESCE(vs.sbp, vs.sbp_ni) BETWEEN 50 AND 260
   AND vs.charttime >= c.icu_intime
@@ -1010,14 +1010,14 @@ WHERE COALESCE(vs.sbp, vs.sbp_ni) BETWEEN 50 AND 260
 
 -- 验证：HR/SBP 覆盖率。
 SELECT
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.heart_rate_0_48h`) AS stays_with_hr,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.sbp_0_48h`) AS stays_with_sbp,
-    (SELECT COUNT(*) FROM `mimic-study-498508.non_traumatic_sah_study.heart_rate_0_48h`) AS hr_measurements,
-    (SELECT COUNT(*) FROM `mimic-study-498508.non_traumatic_sah_study.sbp_0_48h`) AS sbp_measurements;
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.heart_rate_0_48h`) AS stays_with_hr,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.sbp_0_48h`) AS stays_with_sbp,
+    (SELECT COUNT(*) FROM `mimic-study-505103.non_traumatic_sah_study.heart_rate_0_48h`) AS hr_measurements,
+    (SELECT COUNT(*) FROM `mimic-study-505103.non_traumatic_sah_study.sbp_0_48h`) AS sbp_measurements;
 
 -- 目的：使用 HR 前后 30 分钟内最近 SBP 计算 shock index。
 -- 原因：HR 和 SBP 不一定同一 charttime，近邻匹配比强制同一时刻覆盖率更高。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.shock_index_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.shock_index_0_48h` AS
 WITH matched AS (
     SELECT
         hr.subject_id,
@@ -1033,8 +1033,8 @@ WITH matched AS (
             PARTITION BY hr.stay_id, hr.charttime
             ORDER BY ABS(DATETIME_DIFF(hr.charttime, sbp.charttime, MINUTE)) ASC
         ) AS rn
-    FROM `mimic-study-498508.non_traumatic_sah_study.heart_rate_0_48h` hr
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.sbp_0_48h` sbp
+    FROM `mimic-study-505103.non_traumatic_sah_study.heart_rate_0_48h` hr
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.sbp_0_48h` sbp
         ON hr.stay_id = sbp.stay_id
        AND sbp.charttime BETWEEN DATETIME_SUB(hr.charttime, INTERVAL 30 MINUTE)
                             AND DATETIME_ADD(hr.charttime, INTERVAL 30 MINUTE)
@@ -1052,14 +1052,14 @@ SELECT
     MAX(shock_index) AS max_shock_index,
     MIN(time_diff_minutes) AS min_time_diff_minutes,
     MAX(time_diff_minutes) AS max_time_diff_minutes
-FROM `mimic-study-498508.non_traumatic_sah_study.shock_index_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.shock_index_0_48h`;
 
 -- 目的：提取 0-48h 乳酸、肌酐、血小板明细。
 -- 原因：三者分别反映组织灌注、肾功能和凝血/炎症状态。
 --       乳酸优先使用官方 mimiciv_3_1_derived.bg，并以原始 labevents 50813 兜底。
 --       bg 表按血气标本整合结果，可补回部分 hadm_id 为空或同一血气标本中的乳酸；
 --       chartevents 不作为主乳酸来源，避免把床旁记录标签误当作检验结果。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.lactate_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.lactate_0_48h` AS
 WITH bg_lactate AS (
     SELECT
         bg.subject_id,
@@ -1071,7 +1071,7 @@ WITH bg_lactate AS (
         CAST(NULL AS INT64) AS source_itemid,
         bg.lactate AS lactate
     FROM `physionet-data.mimiciv_3_1_derived.bg` bg
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON bg.subject_id = c.subject_id
        AND (bg.hadm_id = c.hadm_id OR bg.hadm_id IS NULL)
     WHERE bg.lactate > 0
@@ -1089,8 +1089,8 @@ lab_lactate AS (
         'labevents_50813' AS source_table,
         le.itemid AS source_itemid,
         le.valuenum AS lactate
-    FROM `mimic-study-498508.non_traumatic_sah_study.labevents_cohort_raw` le
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    FROM `mimic-study-505103.non_traumatic_sah_study.labevents_cohort_raw` le
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON le.subject_id = c.subject_id
        AND (le.hadm_id = c.hadm_id OR le.hadm_id IS NULL)
     WHERE le.itemid = 50813
@@ -1127,7 +1127,7 @@ WHERE rn = 1;
 -- 目的：提取 ICU 前 6 小时至 ICU 后 48 小时乳酸敏感性变量。
 -- 原因：部分 SAH 患者在急诊/入 ICU 前已完成乳酸检测，严格 0-48h 窗口会低估早期覆盖率。
 --       该扩展窗口仅作描述和敏感性分析，不替代主 0-48h 生理窗口。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.lactate_m6_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.lactate_m6_48h` AS
 WITH bg_lactate AS (
     SELECT
         bg.subject_id,
@@ -1139,7 +1139,7 @@ WITH bg_lactate AS (
         CAST(NULL AS INT64) AS source_itemid,
         bg.lactate AS lactate
     FROM `physionet-data.mimiciv_3_1_derived.bg` bg
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON bg.subject_id = c.subject_id
        AND (bg.hadm_id = c.hadm_id OR bg.hadm_id IS NULL)
     WHERE bg.lactate > 0
@@ -1157,8 +1157,8 @@ lab_lactate AS (
         'labevents_50813' AS source_table,
         le.itemid AS source_itemid,
         le.valuenum AS lactate
-    FROM `mimic-study-498508.non_traumatic_sah_study.labevents_cohort_raw` le
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    FROM `mimic-study-505103.non_traumatic_sah_study.labevents_cohort_raw` le
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON le.subject_id = c.subject_id
        AND (le.hadm_id = c.hadm_id OR le.hadm_id IS NULL)
     WHERE le.itemid = 50813
@@ -1195,7 +1195,7 @@ WHERE rn = 1;
 -- 目的：提取 0-48h 肌钙蛋白峰值候选变量。
 -- 原因：SAH 可出现神经源性心肌损伤；肌钙蛋白用于描述/敏感性分析和覆盖率评估。
 --       不同 Troponin I/T assay 单位和量纲可能不同，未标准化前不进入主聚类。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.troponin_labitems` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.troponin_labitems` AS
 SELECT
     itemid,
     label,
@@ -1205,7 +1205,7 @@ FROM `physionet-data.mimiciv_3_1_hosp.d_labitems`
 WHERE LOWER(label) LIKE '%troponin%'
   AND (LOWER(fluid) = 'blood' OR fluid IS NULL);
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.troponin_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.troponin_0_48h` AS
 SELECT
     le.subject_id,
     COALESCE(le.hadm_id, c.hadm_id) AS hadm_id,
@@ -1217,10 +1217,10 @@ SELECT
     li.label AS troponin_label,
     le.valueuom AS valueuom,
     le.valuenum AS troponin_value
-FROM `mimic-study-498508.non_traumatic_sah_study.labevents_cohort_raw` le
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.troponin_labitems` li
+FROM `mimic-study-505103.non_traumatic_sah_study.labevents_cohort_raw` le
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.troponin_labitems` li
     ON le.itemid = li.itemid
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON le.subject_id = c.subject_id
    AND (le.hadm_id = c.hadm_id OR le.hadm_id IS NULL)
 WHERE le.valuenum IS NOT NULL
@@ -1230,7 +1230,7 @@ WHERE le.valuenum IS NOT NULL
 
 -- 目的：提取 ICU 前 6 小时至 ICU 后 48 小时肌钙蛋白敏感性变量。
 -- 原因：肌钙蛋白常在急诊或 ICU 前评估神经源性心肌损伤；扩展窗口仅用于描述/敏感性分析。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.troponin_m6_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.troponin_m6_48h` AS
 SELECT
     le.subject_id,
     COALESCE(le.hadm_id, c.hadm_id) AS hadm_id,
@@ -1242,10 +1242,10 @@ SELECT
     li.label AS troponin_label,
     le.valueuom AS valueuom,
     le.valuenum AS troponin_value
-FROM `mimic-study-498508.non_traumatic_sah_study.labevents_cohort_raw` le
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.troponin_labitems` li
+FROM `mimic-study-505103.non_traumatic_sah_study.labevents_cohort_raw` le
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.troponin_labitems` li
     ON le.itemid = li.itemid
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON le.subject_id = c.subject_id
    AND (le.hadm_id = c.hadm_id OR le.hadm_id IS NULL)
 WHERE le.valuenum IS NOT NULL
@@ -1263,11 +1263,11 @@ SELECT
     MIN(troponin_value) AS min_troponin,
     APPROX_QUANTILES(troponin_value, 4)[OFFSET(2)] AS median_troponin,
     MAX(troponin_value) AS max_troponin
-FROM `mimic-study-498508.non_traumatic_sah_study.troponin_0_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.troponin_0_48h`
 GROUP BY troponin_label, valueuom
 ORDER BY stays_covered DESC, troponin_label;
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.creatinine_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.creatinine_0_48h` AS
 SELECT
     chem.subject_id,
     chem.hadm_id,
@@ -1278,14 +1278,14 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     chem.creatinine
 FROM `physionet-data.mimiciv_3_1_derived.chemistry` chem
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON chem.subject_id = c.subject_id
    AND chem.hadm_id = c.hadm_id
 WHERE chem.creatinine BETWEEN 0.1 AND 20
   AND chem.charttime >= c.icu_intime
   AND chem.charttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR);
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.sodium_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.sodium_0_48h` AS
 SELECT
     chem.subject_id,
     chem.hadm_id,
@@ -1296,7 +1296,7 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     chem.sodium
 FROM `physionet-data.mimiciv_3_1_derived.chemistry` chem
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON chem.subject_id = c.subject_id
    AND chem.hadm_id = c.hadm_id
 WHERE chem.sodium BETWEEN 100 AND 180
@@ -1305,7 +1305,7 @@ WHERE chem.sodium BETWEEN 100 AND 180
 
 -- 目的：提取 0-48h INR 明细。
 -- 原因：INR 作为凝血功能维度进入本轮主聚类测试；使用 d_labitems 动态识别 INR 项目以减少版本/itemid 依赖。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.inr_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.inr_0_48h` AS
 WITH inr_itemids AS (
     SELECT
         itemid,
@@ -1327,17 +1327,17 @@ SELECT
     ii.label AS inr_label,
     le.valueuom,
     le.valuenum AS inr
-FROM `mimic-study-498508.non_traumatic_sah_study.labevents_cohort_raw` le
+FROM `mimic-study-505103.non_traumatic_sah_study.labevents_cohort_raw` le
 INNER JOIN inr_itemids ii
     ON le.itemid = ii.itemid
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON le.subject_id = c.subject_id
    AND le.hadm_id = c.hadm_id
 WHERE le.valuenum BETWEEN 0.5 AND 20
   AND le.charttime >= c.icu_intime
   AND le.charttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR);
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.platelet_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.platelet_0_48h` AS
 SELECT
     cbc.subject_id,
     cbc.hadm_id,
@@ -1348,7 +1348,7 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     cbc.platelet
 FROM `physionet-data.mimiciv_3_1_derived.complete_blood_count` cbc
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON cbc.subject_id = c.subject_id
    AND cbc.hadm_id = c.hadm_id
 WHERE cbc.platelet BETWEEN 10 AND 1000
@@ -1357,13 +1357,13 @@ WHERE cbc.platelet BETWEEN 10 AND 1000
 
 -- 验证：乳酸、肌酐、钠、INR、血小板覆盖率。
 SELECT
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.lactate_0_48h`) AS stays_with_lactate,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.lactate_0_48h` WHERE source_table = 'mimiciv_3_1_derived.bg') AS stays_with_bg_lactate,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.lactate_0_48h` WHERE source_table = 'labevents_50813') AS stays_with_labevents_lactate,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.creatinine_0_48h`) AS stays_with_creatinine,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.sodium_0_48h`) AS stays_with_sodium,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.inr_0_48h`) AS stays_with_inr,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.platelet_0_48h`) AS stays_with_platelet;
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.lactate_0_48h`) AS stays_with_lactate,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.lactate_0_48h` WHERE source_table = 'mimiciv_3_1_derived.bg') AS stays_with_bg_lactate,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.lactate_0_48h` WHERE source_table = 'labevents_50813') AS stays_with_labevents_lactate,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.creatinine_0_48h`) AS stays_with_creatinine,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.sodium_0_48h`) AS stays_with_sodium,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.inr_0_48h`) AS stays_with_inr,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.platelet_0_48h`) AS stays_with_platelet;
 
 -- 验证：INR 项目、单位、覆盖率和范围。
 SELECT
@@ -1374,14 +1374,14 @@ SELECT
     MIN(inr) AS min_inr,
     APPROX_QUANTILES(inr, 4)[OFFSET(2)] AS median_inr,
     MAX(inr) AS max_inr
-FROM `mimic-study-498508.non_traumatic_sah_study.inr_0_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.inr_0_48h`
 GROUP BY inr_label, valueuom
 ORDER BY stays_covered DESC, inr_label;
 
 -- 目的：提取并清洗 0-48h PaO2、SpO2 和 FiO2。
 -- 原因：单纯依赖床旁 SpO2/FiO2 会因为 FiO2 记录缺失而造成较高缺失率；
 --       因此优先使用 derived.bg 中已整理的血气 PaO2/FiO2，若不可用再用 SpO2/FiO2 兜底。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.pao2_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.pao2_0_48h` AS
 SELECT
     bg.subject_id,
     COALESCE(bg.hadm_id, c.hadm_id) AS hadm_id,
@@ -1392,14 +1392,14 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     bg.po2 AS pao2
 FROM `physionet-data.mimiciv_3_1_derived.bg` bg
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON bg.subject_id = c.subject_id
    AND (bg.hadm_id = c.hadm_id OR bg.hadm_id IS NULL)
 WHERE bg.po2 BETWEEN 20 AND 700
   AND bg.charttime >= c.icu_intime
   AND bg.charttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR);
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.blood_gas_fio2_cleaned_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.blood_gas_fio2_cleaned_0_48h` AS
 SELECT
     le.subject_id,
     le.hadm_id,
@@ -1413,8 +1413,8 @@ SELECT
         WHEN le.valuenum BETWEEN 21 AND 100 THEN le.valuenum / 100.0
         ELSE NULL
     END AS fio2
-FROM `mimic-study-498508.non_traumatic_sah_study.labevents_cohort_raw` le
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+FROM `mimic-study-505103.non_traumatic_sah_study.labevents_cohort_raw` le
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON le.subject_id = c.subject_id
    AND le.hadm_id = c.hadm_id
 WHERE le.itemid = 50816
@@ -1422,7 +1422,7 @@ WHERE le.itemid = 50816
   AND le.charttime >= c.icu_intime
   AND le.charttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR);
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.spo2_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.spo2_0_48h` AS
 SELECT
     vs.subject_id,
     c.hadm_id,
@@ -1433,13 +1433,13 @@ SELECT
     CAST(NULL AS INT64) AS source_itemid,
     vs.spo2
 FROM `physionet-data.mimiciv_3_1_derived.vitalsign` vs
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON vs.stay_id = c.stay_id
 WHERE vs.spo2 BETWEEN 50 AND 100
   AND vs.charttime >= c.icu_intime
   AND vs.charttime < DATETIME_ADD(c.icu_intime, INTERVAL 48 HOUR);
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.fio2_cleaned_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.fio2_cleaned_0_48h` AS
 SELECT
     ce.subject_id,
     ce.hadm_id,
@@ -1453,8 +1453,8 @@ SELECT
         WHEN ce.valuenum BETWEEN 21 AND 100 THEN ce.valuenum / 100.0
         ELSE NULL
     END AS fio2
-FROM `mimic-study-498508.non_traumatic_sah_study.chartevents_cohort_raw` ce
-INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+FROM `mimic-study-505103.non_traumatic_sah_study.chartevents_cohort_raw` ce
+INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     ON ce.stay_id = c.stay_id
 WHERE ce.itemid = 223835
   AND ce.valuenum IS NOT NULL
@@ -1469,12 +1469,12 @@ SELECT
     COUNTIF(fio2 IS NULL) AS invalid_fio2_rows,
     MIN(fio2) AS min_clean_fio2,
     MAX(fio2) AS max_clean_fio2
-FROM `mimic-study-498508.non_traumatic_sah_study.fio2_cleaned_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.fio2_cleaned_0_48h`;
 
 -- 目的：用 derived.bg 已计算的 PaO2/FiO2，并以 PaO2 前后 2 小时内最近血气 FiO2 匹配结果兜底。
 -- 原因：PaO2/FiO2 是氧合评估的标准指标，优先用于主氧合变量；
 --       derived.bg 可减少重复血气清洗和 FiO2 匹配失败造成的缺失。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.pao2_fio2_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.pao2_fio2_0_48h` AS
 WITH derived_bg AS (
     SELECT
         bg.subject_id,
@@ -1488,7 +1488,7 @@ WITH derived_bg AS (
         0 AS time_diff_minutes,
         'mimiciv_3_1_derived.bg' AS source_table
     FROM `physionet-data.mimiciv_3_1_derived.bg` bg
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON bg.subject_id = c.subject_id
        AND (bg.hadm_id = c.hadm_id OR bg.hadm_id IS NULL)
     WHERE bg.pao2fio2ratio BETWEEN 50 AND 700
@@ -1511,8 +1511,8 @@ matched_raw AS (
             PARTITION BY p.stay_id, p.charttime
             ORDER BY ABS(DATETIME_DIFF(p.charttime, f.charttime, MINUTE)) ASC
         ) AS rn
-    FROM `mimic-study-498508.non_traumatic_sah_study.pao2_0_48h` p
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.blood_gas_fio2_cleaned_0_48h` f
+    FROM `mimic-study-505103.non_traumatic_sah_study.pao2_0_48h` p
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.blood_gas_fio2_cleaned_0_48h` f
         ON p.stay_id = f.stay_id
        AND f.fio2 IS NOT NULL
        AND f.charttime BETWEEN DATETIME_SUB(p.charttime, INTERVAL 2 HOUR)
@@ -1574,11 +1574,11 @@ SELECT
     MIN(pao2_fio2_ratio) AS min_pao2_fio2,
     MAX(pao2_fio2_ratio) AS max_pao2_fio2,
     MAX(time_diff_minutes) AS max_time_diff_minutes
-FROM `mimic-study-498508.non_traumatic_sah_study.pao2_fio2_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.pao2_fio2_0_48h`;
 
 -- 目的：用 SpO2 前后 2 小时内最近 FiO2 计算 SpO2/FiO2。
 -- 原因：SpO2 与 FiO2 不一定同一时间记录；当 PaO2/FiO2 不可用时，SpO2/FiO2 作为兜底氧合指标。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.spo2_fio2_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.spo2_fio2_0_48h` AS
 WITH matched AS (
     SELECT
         s.subject_id,
@@ -1594,8 +1594,8 @@ WITH matched AS (
             PARTITION BY s.stay_id, s.charttime
             ORDER BY ABS(DATETIME_DIFF(s.charttime, f.charttime, MINUTE)) ASC
         ) AS rn
-    FROM `mimic-study-498508.non_traumatic_sah_study.spo2_0_48h` s
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.fio2_cleaned_0_48h` f
+    FROM `mimic-study-505103.non_traumatic_sah_study.spo2_0_48h` s
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.fio2_cleaned_0_48h` f
         ON s.stay_id = f.stay_id
        AND f.fio2 IS NOT NULL
        AND f.charttime BETWEEN DATETIME_SUB(s.charttime, INTERVAL 2 HOUR)
@@ -1613,11 +1613,11 @@ SELECT
     MIN(spo2_fio2_ratio) AS min_spo2_fio2,
     MAX(spo2_fio2_ratio) AS max_spo2_fio2,
     MAX(time_diff_minutes) AS max_time_diff_minutes
-FROM `mimic-study-498508.non_traumatic_sah_study.spo2_fio2_0_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.spo2_fio2_0_48h`;
 
 -- 目的：生成最终氧合明细表，PaO2/FiO2 优先，SpO2/FiO2 兜底。
 -- 原因：保留血气/FiO2 氧合比值用于描述和敏感性分析；主聚类使用低缺失 SpO2。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.oxygenation_0_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.oxygenation_0_48h` AS
 SELECT
     subject_id,
     hadm_id,
@@ -1627,7 +1627,7 @@ SELECT
     'pao2_fio2' AS oxygenation_source,
     fio2,
     time_diff_minutes
-FROM `mimic-study-498508.non_traumatic_sah_study.pao2_fio2_0_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.pao2_fio2_0_48h`
 UNION ALL
 SELECT
     sf.subject_id,
@@ -1638,22 +1638,22 @@ SELECT
     'spo2_fio2' AS oxygenation_source,
     sf.fio2,
     sf.time_diff_minutes
-FROM `mimic-study-498508.non_traumatic_sah_study.spo2_fio2_0_48h` sf
+FROM `mimic-study-505103.non_traumatic_sah_study.spo2_fio2_0_48h` sf
 WHERE NOT EXISTS (
     SELECT 1
-    FROM `mimic-study-498508.non_traumatic_sah_study.pao2_fio2_0_48h` pf
+    FROM `mimic-study-505103.non_traumatic_sah_study.pao2_fio2_0_48h` pf
     WHERE pf.stay_id = sf.stay_id
 );
 
 -- 验证：氧合变量各来源覆盖率。
 SELECT
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.pao2_0_48h`) AS stays_with_pao2,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.blood_gas_fio2_cleaned_0_48h` WHERE fio2 IS NOT NULL) AS stays_with_blood_gas_fio2,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.pao2_fio2_0_48h`) AS stays_with_pao2_fio2,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.spo2_0_48h`) AS stays_with_spo2,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.fio2_cleaned_0_48h` WHERE fio2 IS NOT NULL) AS stays_with_charted_fio2,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.spo2_fio2_0_48h`) AS stays_with_spo2_fio2,
-    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-498508.non_traumatic_sah_study.oxygenation_0_48h`) AS stays_with_final_oxygenation;
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.pao2_0_48h`) AS stays_with_pao2,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.blood_gas_fio2_cleaned_0_48h` WHERE fio2 IS NOT NULL) AS stays_with_blood_gas_fio2,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.pao2_fio2_0_48h`) AS stays_with_pao2_fio2,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.spo2_0_48h`) AS stays_with_spo2,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.fio2_cleaned_0_48h` WHERE fio2 IS NOT NULL) AS stays_with_charted_fio2,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.spo2_fio2_0_48h`) AS stays_with_spo2_fio2,
+    (SELECT COUNT(DISTINCT stay_id) FROM `mimic-study-505103.non_traumatic_sah_study.oxygenation_0_48h`) AS stays_with_final_oxygenation;
 
 -- -----------------------------------------------------------------------------
 -- 5. 0-48h 核心特征聚合宽表
@@ -1661,7 +1661,7 @@ SELECT
 
 -- 目的：将明细指标聚合为一行一个 stay 的 0-48h 特征宽表。
 -- 原因：K-means 聚类输入需要固定维度的样本特征矩阵。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.analysis_features_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.analysis_features_48h` AS
 WITH hb AS (
     SELECT
         h.stay_id,
@@ -1671,8 +1671,8 @@ WITH hb AS (
             ELSE NULL
         END) AS hb_min_48h_pre_transfusion,
         COUNT(*) AS hb_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.hb_0_48h` h
-    LEFT JOIN `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_flags` rf
+    FROM `mimic-study-505103.non_traumatic_sah_study.hb_0_48h` h
+    LEFT JOIN `mimic-study-505103.non_traumatic_sah_study.rbc_transfusion_flags` rf
         ON h.stay_id = rf.stay_id
     GROUP BY h.stay_id
 ),
@@ -1684,7 +1684,7 @@ epvs AS (
         MIN(epvs) AS epvs_min_48h,
         MAX(epvs) AS epvs_max_48h,
         COUNT(*) AS epvs_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.epvs_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.epvs_0_48h`
     GROUP BY stay_id
 ),
 gcs AS (
@@ -1707,7 +1707,7 @@ gcs AS (
         END AS wfns_gcs_grade_min_48h,
         COUNTIF(gcs_total IS NOT NULL) AS gcs_measurement_count,
         COUNTIF(gcs_motor IS NOT NULL) AS gcs_motor_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.gcs_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.gcs_0_48h`
     GROUP BY stay_id
 ),
 map_agg AS (
@@ -1716,7 +1716,7 @@ map_agg AS (
         MIN(map_value) AS map_min_48h,
         AVG(map_value) AS map_mean_48h,
         COUNT(*) AS map_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.map_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.map_0_48h`
     GROUP BY stay_id
 ),
 si AS (
@@ -1725,7 +1725,7 @@ si AS (
         MAX(shock_index) AS shock_index_max_48h,
         AVG(shock_index) AS shock_index_mean_48h,
         COUNT(*) AS shock_index_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.shock_index_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.shock_index_0_48h`
     GROUP BY stay_id
 ),
 lactate AS (
@@ -1734,7 +1734,7 @@ lactate AS (
         MAX(lactate) AS lactate_max_48h,
         AVG(lactate) AS lactate_mean_48h,
         COUNT(*) AS lactate_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.lactate_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.lactate_0_48h`
     GROUP BY stay_id
 ),
 lactate_m6 AS (
@@ -1743,7 +1743,7 @@ lactate_m6 AS (
         MAX(lactate) AS lactate_max_m6_48h,
         AVG(lactate) AS lactate_mean_m6_48h,
         COUNT(*) AS lactate_measurement_count_m6_48h
-    FROM `mimic-study-498508.non_traumatic_sah_study.lactate_m6_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.lactate_m6_48h`
     GROUP BY stay_id
 ),
 oxygen AS (
@@ -1753,7 +1753,7 @@ oxygen AS (
         AVG(oxygenation_ratio) AS oxygenation_mean_48h,
         COUNT(*) AS oxygenation_measurement_count,
         STRING_AGG(DISTINCT oxygenation_source, ', ' ORDER BY oxygenation_source) AS oxygenation_source_48h
-    FROM `mimic-study-498508.non_traumatic_sah_study.oxygenation_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.oxygenation_0_48h`
     GROUP BY stay_id
 ),
 pao2_fio2 AS (
@@ -1762,7 +1762,7 @@ pao2_fio2 AS (
         MIN(pao2_fio2_ratio) AS pao2_fio2_min_48h,
         AVG(pao2_fio2_ratio) AS pao2_fio2_mean_48h,
         COUNT(*) AS pao2_fio2_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.pao2_fio2_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.pao2_fio2_0_48h`
     GROUP BY stay_id
 ),
 spo2_fio2 AS (
@@ -1771,7 +1771,7 @@ spo2_fio2 AS (
         MIN(spo2_fio2_ratio) AS spo2_fio2_min_48h,
         AVG(spo2_fio2_ratio) AS spo2_fio2_mean_48h,
         COUNT(*) AS spo2_fio2_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.spo2_fio2_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.spo2_fio2_0_48h`
     GROUP BY stay_id
 ),
 spo2 AS (
@@ -1780,7 +1780,7 @@ spo2 AS (
         MIN(spo2) AS spo2_min_48h,
         AVG(spo2) AS spo2_mean_48h,
         COUNT(*) AS spo2_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.spo2_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.spo2_0_48h`
     GROUP BY stay_id
 ),
 troponin AS (
@@ -1790,7 +1790,7 @@ troponin AS (
         COUNT(*) AS troponin_measurement_count,
         STRING_AGG(DISTINCT troponin_label, ', ' ORDER BY troponin_label) AS troponin_labels_48h,
         STRING_AGG(DISTINCT valueuom, ', ' ORDER BY valueuom) AS troponin_units_48h
-    FROM `mimic-study-498508.non_traumatic_sah_study.troponin_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.troponin_0_48h`
     GROUP BY stay_id
 ),
 troponin_m6 AS (
@@ -1800,7 +1800,7 @@ troponin_m6 AS (
         COUNT(*) AS troponin_measurement_count_m6_48h,
         STRING_AGG(DISTINCT troponin_label, ', ' ORDER BY troponin_label) AS troponin_labels_m6_48h,
         STRING_AGG(DISTINCT valueuom, ', ' ORDER BY valueuom) AS troponin_units_m6_48h
-    FROM `mimic-study-498508.non_traumatic_sah_study.troponin_m6_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.troponin_m6_48h`
     GROUP BY stay_id
 ),
 creatinine AS (
@@ -1809,7 +1809,7 @@ creatinine AS (
         MAX(creatinine) AS creatinine_max_48h,
         AVG(creatinine) AS creatinine_mean_48h,
         COUNT(*) AS creatinine_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.creatinine_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.creatinine_0_48h`
     GROUP BY stay_id
 ),
 sodium AS (
@@ -1818,7 +1818,7 @@ sodium AS (
         MAX(sodium) AS sodium_max_48h,
         AVG(sodium) AS sodium_mean_48h,
         COUNT(*) AS sodium_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.sodium_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.sodium_0_48h`
     GROUP BY stay_id
 ),
 inr AS (
@@ -1827,7 +1827,7 @@ inr AS (
         MAX(inr) AS inr_max_48h,
         AVG(inr) AS inr_mean_48h,
         COUNT(*) AS inr_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.inr_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.inr_0_48h`
     GROUP BY stay_id
 ),
 platelet AS (
@@ -1836,7 +1836,7 @@ platelet AS (
         MIN(platelet) AS platelet_min_48h,
         AVG(platelet) AS platelet_mean_48h,
         COUNT(*) AS platelet_measurement_count
-    FROM `mimic-study-498508.non_traumatic_sah_study.platelet_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.platelet_0_48h`
     GROUP BY stay_id
 ),
 hb_24h AS (
@@ -1847,8 +1847,8 @@ hb_24h AS (
             WHEN rf.first_rbc_time_48h IS NULL OR h.charttime < rf.first_rbc_time_48h THEN h.hb
             ELSE NULL
         END) AS hb_min_24h_pre_transfusion
-    FROM `mimic-study-498508.non_traumatic_sah_study.hb_0_48h` h
-    LEFT JOIN `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_flags` rf
+    FROM `mimic-study-505103.non_traumatic_sah_study.hb_0_48h` h
+    LEFT JOIN `mimic-study-505103.non_traumatic_sah_study.rbc_transfusion_flags` rf
         ON h.stay_id = rf.stay_id
     WHERE h.hours_from_icu_intime < 24
     GROUP BY h.stay_id
@@ -1864,7 +1864,7 @@ gcs_24h AS (
             ELSE NULL
         END AS gcs_grade_min_24h,
         MIN(g.gcs_motor) AS gcs_motor_min_24h
-    FROM `mimic-study-498508.non_traumatic_sah_study.gcs_0_48h` g
+    FROM `mimic-study-505103.non_traumatic_sah_study.gcs_0_48h` g
     WHERE g.hours_from_icu_intime < 24
     GROUP BY stay_id
 ),
@@ -1872,7 +1872,7 @@ map_24h AS (
     SELECT
         stay_id,
         MIN(map_value) AS map_min_24h
-    FROM `mimic-study-498508.non_traumatic_sah_study.map_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.map_0_48h`
     WHERE hours_from_icu_intime < 24
     GROUP BY stay_id
 ),
@@ -1880,8 +1880,8 @@ si_24h AS (
     SELECT
         si.stay_id,
         MAX(si.shock_index) AS shock_index_max_24h
-    FROM `mimic-study-498508.non_traumatic_sah_study.shock_index_0_48h` si
-    INNER JOIN `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    FROM `mimic-study-505103.non_traumatic_sah_study.shock_index_0_48h` si
+    INNER JOIN `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
         ON si.stay_id = c.stay_id
     WHERE si.hr_time < DATETIME_ADD(c.icu_intime, INTERVAL 24 HOUR)
     GROUP BY si.stay_id
@@ -1890,7 +1890,7 @@ spo2_24h AS (
     SELECT
         stay_id,
         MIN(spo2) AS spo2_min_24h
-    FROM `mimic-study-498508.non_traumatic_sah_study.spo2_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.spo2_0_48h`
     WHERE hours_from_icu_intime < 24
     GROUP BY stay_id
 ),
@@ -1898,7 +1898,7 @@ creatinine_24h AS (
     SELECT
         stay_id,
         MAX(creatinine) AS creatinine_max_24h
-    FROM `mimic-study-498508.non_traumatic_sah_study.creatinine_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.creatinine_0_48h`
     WHERE hours_from_icu_intime < 24
     GROUP BY stay_id
 ),
@@ -1906,7 +1906,7 @@ inr_24h AS (
     SELECT
         stay_id,
         MAX(inr) AS inr_max_24h
-    FROM `mimic-study-498508.non_traumatic_sah_study.inr_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.inr_0_48h`
     WHERE hours_from_icu_intime < 24
     GROUP BY stay_id
 ),
@@ -1914,13 +1914,13 @@ platelet_24h AS (
     SELECT
         stay_id,
         MIN(platelet) AS platelet_min_24h
-    FROM `mimic-study-498508.non_traumatic_sah_study.platelet_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.platelet_0_48h`
     WHERE hours_from_icu_intime < 24
     GROUP BY stay_id
 ),
 process_of_care AS (
     SELECT *
-    FROM `mimic-study-498508.non_traumatic_sah_study.process_of_care_0_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.process_of_care_0_48h`
 ),
 severity_scores AS (
     SELECT
@@ -1939,7 +1939,7 @@ severity_scores AS (
         CAST(oasis.oasis AS FLOAT64) AS oasis_24h,
         oasis.oasis_prob AS oasis_prob_24h,
         CAST(lods.lods AS FLOAT64) AS lods_24h
-    FROM `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
+    FROM `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
     LEFT JOIN `physionet-data.mimiciv_3_1_derived.first_day_sofa` fs
         ON c.stay_id = fs.stay_id
     LEFT JOIN `physionet-data.mimiciv_3_1_derived.sapsii` saps
@@ -2127,8 +2127,8 @@ SELECT
     sodium.sodium_measurement_count,
     inr.inr_measurement_count,
     platelet.platelet_measurement_count
-FROM `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort` c
-LEFT JOIN `mimic-study-498508.non_traumatic_sah_study.rbc_transfusion_flags` rf
+FROM `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort` c
+LEFT JOIN `mimic-study-505103.non_traumatic_sah_study.rbc_transfusion_flags` rf
     ON c.stay_id = rf.stay_id
 LEFT JOIN process_of_care poc
     ON c.stay_id = poc.stay_id
@@ -2231,25 +2231,25 @@ SELECT
     COUNTIF(core_feature_missing_count <= 2) AS eligible_include_massive_transfusion_sensitivity_rows,
     COUNTIF(core_feature_missing_count <= 2 AND massive_transfusion_24h = 0 AND icu_los_hours >= 48) AS eligible_48h_los_sensitivity_rows,
     COUNTIF(core_feature_missing_count <= 2 AND massive_transfusion_24h = 0 AND any_rbc_transfusion_48h = 0) AS eligible_no_rbc_sensitivity_rows
-FROM `mimic-study-498508.non_traumatic_sah_study.analysis_features_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.analysis_features_48h`;
 
 SELECT
     core_feature_missing_count,
     COUNT(*) AS rows_count
-FROM `mimic-study-498508.non_traumatic_sah_study.analysis_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.analysis_features_48h`
 GROUP BY core_feature_missing_count
 ORDER BY core_feature_missing_count;
 
 SELECT
     core_feature_missing_count_24h,
     COUNT(*) AS rows_count
-FROM `mimic-study-498508.non_traumatic_sah_study.analysis_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.analysis_features_48h`
 GROUP BY core_feature_missing_count_24h
 ORDER BY core_feature_missing_count_24h;
 
 -- 目的：生成主分析最终宽表。
 -- 原因：Python 聚类和结局分析直接读取该表；仍保留敏感性分析所需标记。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` AS
 SELECT
     *,
     CASE
@@ -2273,7 +2273,7 @@ SELECT
          AND any_rbc_transfusion_48h = 0 THEN 1
         ELSE 0
     END AS eligible_no_transfusion_sensitivity
-FROM `mimic-study-498508.non_traumatic_sah_study.analysis_features_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.analysis_features_48h`;
 
 -- 验证：最终宽表规模、主分析样本量、贫血比例和死亡率。
 SELECT
@@ -2295,7 +2295,7 @@ SELECT
     AVG(CASE WHEN eligible_primary_analysis = 1 THEN CAST(crrt_48h AS FLOAT64) ELSE NULL END) AS primary_crrt_rate,
     AVG(CASE WHEN eligible_primary_analysis = 1 THEN CAST(nimodipine_48h AS FLOAT64) ELSE NULL END) AS primary_nimodipine_rate,
     AVG(CASE WHEN eligible_primary_analysis = 1 THEN fluid_balance_l_48h ELSE NULL END) AS primary_mean_fluid_balance_l_48h
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`;
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`;
 
 -- 验证：主分析样本中 8 个主聚类变量范围；sodium、total GCS、GCS grade 和高缺失血气变量仅作描述/敏感性字段检查。
 SELECT
@@ -2351,7 +2351,7 @@ SELECT
     MAX(inr_max_24h) AS max_inr_max_24h,
     MIN(platelet_min_24h) AS min_platelet_min_24h,
     MAX(platelet_min_24h) AS max_platelet_min_24h
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
 WHERE eligible_primary_analysis = 1;
 
 -- -----------------------------------------------------------------------------
@@ -2360,162 +2360,162 @@ WHERE eligible_primary_analysis = 1;
 
 -- 目的：生成 cohort flowchart 计数表。
 -- 原因：论文需要逐步报告样本筛选过程，也方便发现样本损失最大的步骤。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.cohort_flowchart_counts` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.cohort_flowchart_counts` AS
 SELECT '01_source_sah_admissions' AS step, COUNT(*) AS rows_count, COUNT(DISTINCT subject_id) AS patients, COUNT(DISTINCT hadm_id) AS admissions
-FROM `mimic-study-498508.non_traumatic_sah_study.source_sah_admissions`
+FROM `mimic-study-505103.non_traumatic_sah_study.source_sah_admissions`
 UNION ALL
 SELECT '02_adult_source_sah', COUNT(*), COUNT(DISTINCT subject_id), COUNT(DISTINCT hadm_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.source_sah_admissions`
+FROM `mimic-study-505103.non_traumatic_sah_study.source_sah_admissions`
 WHERE is_adult = 1
 UNION ALL
 SELECT '03_adult_nontraumatic_sah_no_extra_aneurysm_required', COUNT(*), COUNT(DISTINCT subject_id), COUNT(DISTINCT hadm_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.confirmed_nsah_admissions`
+FROM `mimic-study-505103.non_traumatic_sah_study.confirmed_nsah_admissions`
 UNION ALL
 SELECT '04_first_icu_nsah_stays', COUNT(*), COUNT(DISTINCT subject_id), COUNT(DISTINCT hadm_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.first_icu_nsah_stays`
+FROM `mimic-study-505103.non_traumatic_sah_study.first_icu_nsah_stays`
 UNION ALL
 SELECT '05_icu_los_ge_24h', COUNT(*), COUNT(DISTINCT subject_id), COUNT(DISTINCT hadm_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.eligible_icu_cohort`
+FROM `mimic-study-505103.non_traumatic_sah_study.eligible_icu_cohort`
 UNION ALL
 SELECT '06_core_missing_le_2', COUNT(*), COUNT(DISTINCT subject_id), COUNT(DISTINCT hadm_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
 WHERE core_feature_missing_count <= 2
 UNION ALL
 SELECT '07_primary_analysis_no_massive_transfusion', COUNT(*), COUNT(DISTINCT subject_id), COUNT(DISTINCT hadm_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
 WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT '08_sensitivity_icu_los_ge_48h', COUNT(*), COUNT(DISTINCT subject_id), COUNT(DISTINCT hadm_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
 WHERE eligible_sensitivity_48h_los = 1
 UNION ALL
 SELECT '09_sensitivity_no_rbc_48h', COUNT(*), COUNT(DISTINCT subject_id), COUNT(DISTINCT hadm_id)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
 WHERE eligible_no_transfusion_sensitivity = 1;
 
 -- 验证：查看 flowchart 计数。
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.cohort_flowchart_counts`
+FROM `mimic-study-505103.non_traumatic_sah_study.cohort_flowchart_counts`
 ORDER BY step;
 
 -- 目的：生成主分析样本的变量缺失率汇总。
 -- 原因：Python 插补和建模前需要确认各变量缺失程度。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.feature_missingness_summary` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.feature_missingness_summary` AS
 SELECT 'hb_min_48h_all' AS feature, COUNTIF(hb_min_48h_all IS NULL) AS missing_n, COUNT(*) AS total_n, COUNTIF(hb_min_48h_all IS NULL) / COUNT(*) AS missing_rate
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'hb_min_24h_all_sensitivity', COUNTIF(hb_min_24h_all IS NULL), COUNT(*), COUNTIF(hb_min_24h_all IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'epvs_mean_48h_candidate', COUNTIF(epvs_mean_48h IS NULL), COUNT(*), COUNTIF(epvs_mean_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'gcs_min_48h_descriptive', COUNTIF(gcs_min_48h IS NULL), COUNT(*), COUNTIF(gcs_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'gcs_grade_min_48h_descriptive', COUNTIF(gcs_grade_min_48h IS NULL), COUNT(*), COUNTIF(gcs_grade_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'gcs_motor_min_48h', COUNTIF(gcs_motor_min_48h IS NULL), COUNT(*), COUNTIF(gcs_motor_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'gcs_motor_min_24h_sensitivity', COUNTIF(gcs_motor_min_24h IS NULL), COUNT(*), COUNTIF(gcs_motor_min_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'map_min_48h', COUNTIF(map_min_48h IS NULL), COUNT(*), COUNTIF(map_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'map_min_24h_sensitivity', COUNTIF(map_min_24h IS NULL), COUNT(*), COUNTIF(map_min_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'shock_index_max_48h', COUNTIF(shock_index_max_48h IS NULL), COUNT(*), COUNTIF(shock_index_max_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'shock_index_max_24h_sensitivity', COUNTIF(shock_index_max_24h IS NULL), COUNT(*), COUNTIF(shock_index_max_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'spo2_min_48h', COUNTIF(spo2_min_48h IS NULL), COUNT(*), COUNTIF(spo2_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'spo2_min_24h_sensitivity', COUNTIF(spo2_min_24h IS NULL), COUNT(*), COUNTIF(spo2_min_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'troponin_peak_48h_candidate', COUNTIF(troponin_peak_48h IS NULL), COUNT(*), COUNTIF(troponin_peak_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'lactate_max_48h_sensitivity', COUNTIF(lactate_max_48h IS NULL), COUNT(*), COUNTIF(lactate_max_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'lactate_max_m6_48h_sensitivity', COUNTIF(lactate_max_m6_48h IS NULL), COUNT(*), COUNTIF(lactate_max_m6_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'oxygenation_min_48h_sensitivity', COUNTIF(oxygenation_min_48h IS NULL), COUNT(*), COUNTIF(oxygenation_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'creatinine_max_48h', COUNTIF(creatinine_max_48h IS NULL), COUNT(*), COUNTIF(creatinine_max_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'creatinine_max_24h_sensitivity', COUNTIF(creatinine_max_24h IS NULL), COUNT(*), COUNTIF(creatinine_max_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'sodium_max_48h_descriptive', COUNTIF(sodium_max_48h IS NULL), COUNT(*), COUNTIF(sodium_max_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'inr_max_48h', COUNTIF(inr_max_48h IS NULL), COUNT(*), COUNTIF(inr_max_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'inr_max_24h_sensitivity', COUNTIF(inr_max_24h IS NULL), COUNT(*), COUNTIF(inr_max_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'troponin_peak_m6_48h_candidate', COUNTIF(troponin_peak_m6_48h IS NULL), COUNT(*), COUNTIF(troponin_peak_m6_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'platelet_min_48h', COUNTIF(platelet_min_48h IS NULL), COUNT(*), COUNTIF(platelet_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'platelet_min_24h_sensitivity', COUNTIF(platelet_min_24h IS NULL), COUNT(*), COUNTIF(platelet_min_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'sofa_24h_descriptive', COUNTIF(sofa_24h IS NULL), COUNT(*), COUNTIF(sofa_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'sapsii_24h_descriptive', COUNTIF(sapsii_24h IS NULL), COUNT(*), COUNTIF(sapsii_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'apsiii_24h_descriptive', COUNTIF(apsiii_24h IS NULL), COUNT(*), COUNTIF(apsiii_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'oasis_24h_descriptive', COUNTIF(oasis_24h IS NULL), COUNT(*), COUNTIF(oasis_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'lods_24h_descriptive', COUNTIF(lods_24h IS NULL), COUNT(*), COUNTIF(lods_24h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1;
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1;
 
 -- 验证：查看缺失率汇总。
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.feature_missingness_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.feature_missingness_summary`
 ORDER BY missing_rate DESC;
 
 -- 目的：单独汇总氧合变量不同来源的覆盖率。
 -- 原因：最终氧合变量混合了 PaO2/FiO2 和 SpO2/FiO2，需要确认覆盖率提升来自哪里。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.oxygenation_source_missingness_summary` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.oxygenation_source_missingness_summary` AS
 SELECT 'oxygenation_min_48h' AS feature, COUNTIF(oxygenation_min_48h IS NULL) AS missing_n, COUNT(*) AS total_n, COUNTIF(oxygenation_min_48h IS NULL) / COUNT(*) AS missing_rate
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'pao2_fio2_min_48h', COUNTIF(pao2_fio2_min_48h IS NULL), COUNT(*), COUNTIF(pao2_fio2_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1
 UNION ALL
 SELECT 'spo2_fio2_min_48h', COUNTIF(spo2_fio2_min_48h IS NULL), COUNT(*), COUNTIF(spo2_fio2_min_48h IS NULL) / COUNT(*)
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1;
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h` WHERE eligible_primary_analysis = 1;
 
 -- 验证：查看氧合来源缺失率。
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.oxygenation_source_missingness_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.oxygenation_source_missingness_summary`
 ORDER BY missing_rate DESC;
 
 -- 目的：输出建模前 feasibility 基线表框架。
 -- 原因：聚类完成后应按 phenotype 补充 N、死亡、贫血、贫血死亡等计数，判断分层回归是否稳定。
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.pre_clustering_feasibility_summary` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.pre_clustering_feasibility_summary` AS
 SELECT
     eligible_primary_analysis,
     COUNT(*) AS n,
@@ -2524,10 +2524,10 @@ SELECT
     COUNTIF(early_anemia_all = 0) AS non_anemia_n,
     COUNTIF(early_anemia_all = 1 AND hospital_mortality = 1) AS anemia_deaths,
     COUNTIF(early_anemia_all = 0 AND hospital_mortality = 1) AS non_anemia_deaths
-FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
 GROUP BY eligible_primary_analysis;
 
 -- 验证：查看聚类前总体可行性计数。
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.pre_clustering_feasibility_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.pre_clustering_feasibility_summary`
 ORDER BY eligible_primary_analysis DESC;

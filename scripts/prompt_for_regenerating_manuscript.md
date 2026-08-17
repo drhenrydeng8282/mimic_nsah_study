@@ -8,7 +8,7 @@
 默认读取：
 - `dist/analysis_result.md`。
 - 如 `analysis_result.md` 信息不足，可只读查询 BigQuery 结果表：
-  - `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+  - `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
   - `phenotype_k_selection_metrics`
   - `phenotype_cluster_assignments`
   - `phenotype_cluster_centers_zscore`
@@ -34,7 +34,7 @@
   - `phenotype_candidate_feature_audit`
   - `phenotype_k3_k4_refinement_crosstab`
   - eICU 探索性迁移结果表（表名保留历史命名）：
-    - `mimic-study-498508.eicu_sah_validation.eicu_analysis_features_48h`
+    - `mimic-study-505103.eicu_sah_validation.eicu_analysis_features_48h`
     - `eicu_external_phenotype_assignments`
     - `eicu_external_outcome_summary_by_phenotype`
     - `eicu_external_feature_summary_by_phenotype`
@@ -136,7 +136,7 @@ python3 scripts/generate_manuscript_figures.py
 
 - `fig1_cohort_flowchart.png`：STROBE-style 队列筛选流程图。必须尽量显示每一步人数，包括初筛 MIMIC-IV ICU/SAH 记录、adult non-traumatic SAH、first ICU stay、ICU LOS >=24h、排除 traumatic SAH、排除 24h massive transfusion、最终 eligible primary analysis cohort。若 `analysis_result.md` 未提供某一步人数，不得编造；应在图或图例中明确“not available in current output”，并在正文说明需要 pipeline 输出筛选计数。
 - `fig2_primary_log_pca_heatmap.png`：主 log-PCA K=3 phenotype 的标准化中心热图。
-- `fig3_outcomes_anemia.png`：P1/P2/P3 住院死亡率、ICU 死亡率、早期贫血率、RBC 输注率。
+- `fig3_outcomes_anemia.png`：主文复合 Figure 3；左列展示 MIMIC 的住院死亡率、ICU 死亡率、早期贫血率和 RBC 输注率，右列展示 eICU 探索性冻结迁移的住院死亡率、ICU 死亡率、早期贫血率和 APACHE predicted mortality 中位数。必须保持 exploratory frozen transport 边界，不得写成确认性外部验证。
 - `fig4_external_severity_validation.png`：MIMIC 内部 SOFA、SAPS II、OASIS、LODS 严重度参照；图名保留仅为兼容既有产物，不得误写成 eICU APACHE 图或确认性验证。
 - `fig_s1_k_selection.png`：log-PCA 主方案与 raw K-means 敏感性方案的 K=2-5 指标。
 - `fig_s2_bootstrap.png`：主 log-PCA bootstrap ARI 和最小簇大小。
@@ -200,7 +200,7 @@ python3 scripts/generate_manuscript_figures.py
 - Figure 1 紧跟 Cohort Selection / Cohort and feature availability 的首段。
 - Figure 2 紧跟 Primary log-PCA K=3 solution 和 phenotype 命名段落。
 - Figure 2 紧跟 Outcome gradients and anemia/process-of-care summary；如果同一图包含死亡、贫血和输血，应在图例中明确 RBC transfusion 是描述性过程变量。
-- 当前英文投稿稿只保留 Figure 1–2。若未来将 `fig_s7_eicu_external_validation.png` 重新生成为主文 Figure 3，必须先去除图内 “external validation” 标题并确认其四个面板与 Results 完全一致。
+- 当前英文投稿稿保留 Figure 1–3。Figure 3 已将 `fig_s7_eicu_external_validation.png` 的核心 eICU 汇总信息并入 MIMIC 结局复合图；不得再把独立 `fig_s7` 重复加入正文或补充材料。
 - Supplementary Figures 应按首次引用顺序排列；每张补充图都要有足够图例，不能只写文件名或“see figure”。
 
 ### 3.3 Abstract 必须包含
@@ -652,7 +652,7 @@ Methods 中还必须明确：
 - 所有过程性治疗变量（nimodipine、vasopressor、mechanical ventilation、RBC transfusion、CRRT、EVD/ICP、fluid balance）的结果必须写成描述性或 exploratory association，不得写成治疗保护、有害或推荐；尤其不得把 RBC transfusion 的非显著结果解释为“输血无效”。
 - 如果未来重新进行生存分析，必须使用 phenotype 判定完成后的固定 landmark，并预先处理 live discharge 的 competing-risk 结构；不得复用当前从 ICU 入科起算的 Cox 模型。
 - Discussion 的 Clinical Implications 必须写成风险识别、分层入组、预后沟通和未来前瞻性验证，不得写成 ICU 即刻处置建议；避免 “should prompt immediate aggressive treatment/monitoring” 这类命令式临床建议。
-- 图注必须说明图中展示的是哪一类证据：主文 Figure 1 是 phenotype center heatmap；Figure 2 展示死亡、贫血和 RBC 输注时，必须说明 RBC 输注是描述性过程变量。`fig4_external_severity_validation` 实际为 MIMIC 严重度参照；`fig_s7_eicu_external_validation` 才是 eICU 固定迁移面板，二者不得混用。
+- 图注必须说明图中展示的是哪一类证据：主文 Figure 1 是队列流程，Figure 2 是 phenotype center heatmap，Figure 3 同时展示 MIMIC 描述性结局/贫血/RBC 与 eICU 探索性冻结迁移排序。必须说明 RBC 输注是描述性过程变量，且 eICU 结果不构成确认性外部验证或聚类边界复制。`fig4_external_severity_validation` 仍只是被排除的 MIMIC 严重度参照。
 - PDF 生成后必须检查是否存在图表裁切、连续数字乱码或文本提取异常，例如 `0.37 0.37 0.37...`；若出现，先修复 Markdown/PDF 转换脚本或表格布局，再重新生成 PDF。
 
 ### 3.10 Intensive Care Medicine 投稿版约束
@@ -666,7 +666,7 @@ ICM 版本必须遵守以下投稿取向：
 - Structured abstract 控制在 150–250 words，使用 `Purpose`、`Methods`、`Results`、`Conclusion` 四段，不使用 Background/Objective。
 - Keywords 4–6 个，避免超过 6 个。
 - 必须提供 65-word `Take-home message`。
-- 主文图表总数不超过 5 个。当前主文保留 Figure 1–2；所有 baseline table、phenotype table、regression table、sensitivity table 和 supplementary figures/tables 移入 Electronic Supplementary Material。只有重新生成且核对无误的 eICU exploratory-transport 图可作为可选 Figure 3。
+- ICM Original Paper 正文最多采用三张图和两张表。当前主文保留 Figure 1–3、不放主表；baseline、phenotype、regression、sensitivity 表和诊断性补充图均移入 Electronic Supplementary Material。Figure 3 已整合 eICU exploratory frozen transport，不得再增加第四张主图。
 - References 目标不超过 30 条，优先保留 SAH guideline、MIMIC-IV、eICU、STROBE、sepsis/ARDS phenotyping、SAH anemia/transfusion、systemic inflammation/organ dysfunction 相关关键文献。
 - 必须添加 `Declarations`：Funding、Conflicts of interest、Ethics approval、Consent、Data availability、Code availability、Author contributions、Use of AI-assisted tools（如适用）。缺失信息用 `To be completed by authors before submission` 占位，不要编造。
 - 必须添加 `Reporting guideline` 说明：STROBE checklist will be submitted as Electronic Supplementary Material。
@@ -764,7 +764,7 @@ python3 scripts/convert_manuscript_to_pdf.py
 - [ ] 图表全部嵌入正文合适位置。
 - [ ] 英文和中文版本结论一致。
 - [ ] PDF 中图片清晰、表格不越界、中文不乱码。
-- [ ] PDF 文本抽查没有连续数字乱码或图表残缺；尤其检查 Figure 1–2、ESM Tables 9–12 和 Supplementary Figures 的页面。
+- [ ] PDF 文本抽查没有连续数字乱码或图表残缺；尤其检查 Figure 1–3、ESM Tables S8–S16 和 Figures S1–S5 的页面。
 - [ ] PDF 视觉抽查至少覆盖：第一个主图页、一个横向多面板图页、一个热图页、一个宽表页、一个补充图页；确认图表完整、美观、可读。
 
 ```

@@ -1,5 +1,13 @@
 # Literature search log
 
+## Current-guideline update (2026-08-04)
+
+To address contemporaneity of the historical Hunt-Hess, WFNS, and GCS sources, PubMed was rerun with `db=pubmed`, `retmode=json`, `retmax=100`, `datetype=pdat`, `mindate=2020/01/01`, and `maxdate=2026/08/04`. The exact query was `(("Subarachnoid Hemorrhage"[Mesh] OR "subarachnoid hemorrhage"[ti] OR "subarachnoid haemorrhage"[ti]) AND guideline[pt] AND english[lang])`. It returned 6 records in this order: PMID 42095754, 37212182, 36753576, 34794589, 32807425, and 32227294.
+
+PMID 42095754 (EV-023; 2026 ESO/EANS/ESMINT aSAH guideline) was retained because it was the most recent directly relevant multidisciplinary practice guideline, had PubMed/DOI/PMCID agreement, was open access, and explicitly described Hunt-Hess and WFNS as scales used for admission clinical condition in aSAH. PMID 37212182 (2023 AHA/ASA aSAH guideline; EV-002) remained bibliography-eligible but was not newly cited because PubMed links an erratum (PMID 38011240) whose correction detail could not be fully audited. The NICE guideline, imaging guideline, COVID-era guidance, and cerebral-edema guideline were not needed for the narrow contemporaneity claim. No patient-level or manuscript-derived data were sent externally.
+
+The current guideline is cited only for continued representation of the clinical grading scales in **aneurysmal** SAH guidance. It is not used to imply that its treatment recommendations apply to every non-traumatic SAH etiology.
+
 ## Review scope
 
 - Review type: Targeted citation update and rapid evidence verification; this is not a systematic review.

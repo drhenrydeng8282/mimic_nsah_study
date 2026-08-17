@@ -1,4 +1,4 @@
-bundle_version: "1.0"
+bundle_version: "1.1"
 stage: concepts
 artifacts:
   - role: clinical_codebook
@@ -12,4 +12,5 @@ artifacts:
   - role: dictionary_and_grain_qc_sql
     path: 16_freeze_release_qc.sql
     version: "working-tree-20260716"
-    sha256: "62f9a4dd5f32daf35eb5257d3c7ce4aa6d54a3d962e5ff2088e9189d499c4621"
+    sha256: "66647a53e5eb8286bb20b15a0cd8af509c8754fd8e78af0442512c3f69f40985"
+    status: "current_working_tree_not_rerun_in_2026-08-10_public_only_remediation"

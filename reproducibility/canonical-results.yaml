@@ -68,7 +68,7 @@ association_results:
     {odds_ratio: 1.54, ci95: [1.06, 2.22], p_unadjusted: 0.022, status: post_hoc_exploratory}
 eicu_transport:
   source_release: "eICU-CRD 2.0"
-  execution_date: "2026-07-24"
+  execution_date: "2026-08-10"
   execution_mode: "pure frozen evaluation from private versioned transform bundle"
   n: 843
   hospital_count: 66
@@ -82,26 +82,34 @@ eicu_transport:
     iterations: 2000
     random_seed: 42
     mortality_percentile_ci95_percent:
-      P1: [3.68, 7.39]
-      P2: [20.75, 31.43]
+      P1: [3.68, 7.41]
+      P2: [20.66, 31.54]
       P3: [32.84, 52.44]
     risk_difference_percentage_points:
-      P2_minus_P1: {estimate: 20.30, ci95: [15.06, 25.83]}
-      P3_minus_P1: {estimate: 37.30, ci95: [26.99, 47.37]}
+      P2_minus_P1: {estimate: 20.30, ci95: [14.93, 25.91]}
+      P3_minus_P1: {estimate: 37.30, ci95: [26.99, 47.39]}
   leave_one_hospital_out:
     iterations: 66
     monotonic_order_retained_n: 66
     P2_minus_P1_range_percentage_points: [19.15, 21.53]
     P3_minus_P1_range_percentage_points: [35.13, 39.42]
-  de_novo_vs_assigned_ari: -0.001674
-  private_transform_bundle_sha256: "63042d68a74643da9c902e4d1f6cd9d774e77d55b5f6e1269851bceb3371dd41"
+  de_novo_vs_assigned_ari: 0.605290
+  de_novo_vs_assigned_nmi: 0.544855
+  de_novo_alignment_key: patientunitstayid
+  apache_iva_complete_n: 763
+  apache_iva_score_median_iqr:
+    P1: [36.0, 27.0, 47.0]
+    P2: [57.0, 39.0, 87.0]
+    P3: [79.0, 57.0, 94.0]
+  private_transform_bundle_sha256: "2c66f0542876ddcced9f233c8c03c98d40f204b7993a2e6d766b63333e80d959"
+  historical_private_transform_bundle_sha256: "63042d68a74643da9c902e4d1f6cd9d774e77d55b5f6e1269851bceb3371dd41"
   source_commit: "0c837e0bdededebae58241df28a930f50c373d9f"
   source_run_id: "MIMIC-NSAH-PHENO-01-freeze-20260716"
-  interpretation: "exploratory pure frozen transport; crude mortality and APACHE severity ordering reproduced without eICU fitting, but cluster-boundary replication was not demonstrated"
+  interpretation: "exploratory pure frozen assignment; crude mortality ordering was preserved without eICU fitting; correctly stay-aligned de novo clustering showed moderate but incomplete partition concordance; corrected APACHE IVa results provide convergent severity characterization, not independent boundary validation"
 claim_boundaries:
   - "No 48-hour landmark prediction estimand."
   - "No treatment-effect or causal estimate."
-  - "No evidence that eICU reproduced MIMIC cluster boundaries."
+  - "No evidence of exact eICU replication of MIMIC cluster boundaries; de novo partition agreement was moderate and incomplete."
   - "Outcome access preceded the final exploratory freeze."
   - "The later outcome-masked K reassessment cannot restore prospective blinding and was not independent."
   - "K=2 and K=3 are both structurally admissible; K=3 is the working resolution, not a uniquely optimal choice."

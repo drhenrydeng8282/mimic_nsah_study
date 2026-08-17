@@ -30,9 +30,9 @@ This is the single handoff list for work that cannot be completed from the curre
 ## C. Technical production before upload
 
 - [x] Render the English manuscript, Chinese reference manuscript, ESM, and STROBE checklist with Pandoc 3.10 citeproc and WeasyPrint 69.0; inspect every page for pagination, citations, tables, figures, and reference typography.
-- [ ] Produce the journal-preferred editable DOCX. Current PDFs must be regenerated from the post-rerun sources and remain non-submission artifacts while author metadata, disclosure approval, and independent rereview are open.
+- [ ] Regenerate the journal-preferred editable DOCX from the current English source. The Markdown-derived PDFs are current but remain non-submission artifacts while author metadata, disclosure approval, and independent rereview are open.
 - [x] Regenerate charts as vector artwork or at the journal-required effective resolution. Referenced figures now have 600 dpi PNG and vector PDF versions; final production should prefer the vector files.
-- [ ] Add the complete title page and corresponding-author details to the ESM source/PDF after authors supply them.
+- [ ] Replace the visible author, affiliation, corresponding-author, and email placeholders in the ESM source/PDF after authors supply and confirm them; the current ESM is explicitly labeled a non-submission draft.
 - [ ] Recheck final word count, abstract length, take-home message length, figure/table limits, accessibility text, and file naming after typesetting.
 
 ## D. Already completed in this revision
@@ -41,12 +41,12 @@ This is the single handoff list for work that cannot be completed from the curre
 - [x] Added the official MIMIC-IV 3.1, eICU-CRD 2.0, PhysioNet, STROBE, and RECORD citations where they support the text.
 - [x] Corrected SAHARA publication metadata and narrowed the claim to its supported 12-month outcome.
 - [x] Designated `manuscript_non_traumatic_sah_phenotypes_cited.md` as the reviewed English submission source and aligned `manuscript_non_traumatic_sah_phenotypes_cn_cited.md` to it on 2026-07-23.
-- [x] Kept the English structured abstract within 250 words, retained five keywords, kept the take-home message within 65 words, and retained two correctly matched main figures.
+- [x] Kept the English structured abstract within 250 words, retained five keywords, kept the take-home message within 65 words, and retained three correctly matched main figures.
 - [x] Removed non-central prediction-model results from the submission manuscript because the current analysis does not establish a time-anchored, leakage-free bedside prediction estimand.
 - [x] Reframed mortality findings as descriptive same-hospital associations and documented the 0-48 h outcome-overlap limitation.
 - [x] Removed the admission-origin Cox/Kaplan-Meier results from the submission manuscript and documented the future-informed phenotype, within-window death, and competing-discharge boundary in the ESM.
 - [x] Corrected the analysis unit to 1,186 ICU stays from 1,173 patients and synchronized the subject-grouped bootstrap ARI (mean 0.8554).
-- [x] Completed pure frozen eICU re-execution with counts 539/222/82 and de novo ARI -0.0017; interpretation remains exploratory transport rather than confirmatory external validation.
+- [x] Completed pure frozen eICU re-execution with counts 539/222/82; corrected stay-level alignment gives de novo ARI 0.605, interpreted as moderate but incomplete structural concordance rather than confirmatory external validation.
 - [x] Added hospital-clustered precision and single-hospital influence analyses; the mortality order remained in all 66 leave-one-hospital-out analyses.
 - [x] Reclassified the hemoglobin-free anemia analysis as post hoc exploratory and reported the specification-sensitive odds ratios (0.99 versus 1.54).
 - [x] Completed a bilingual language, AI-pattern, and unsupported-claim audit without changing reported study estimates.
@@ -56,4 +56,6 @@ This is the single handoff list for work that cannot be completed from the curre
 - [x] Reconciled phenotype label ordering with the outcome-blind physiological severity-score implementation.
 - [x] Added draft governance, study/run manifests, DAG, provenance, seed, deviation, issue-register, and release-audit artifacts.
 - [x] Added a tested PDF-build guard that blocks unresolved Pandoc citation syntax.
-- [x] Passed Pandoc 3.10 citeproc preflights for the reviewed English and aligned Chinese manuscripts with no unresolved citation keys; no stale PDF was overwritten.
+- [x] Superseded the historical mixed-version APACHE/APS summaries, verified the upstream one-row-per-stay APACHE IVa rule, and restored corrected aggregate APACHE IVa severity characterization after the authorized rerun.
+- [x] Reconciled the ESM to Tables S1–S16 and Figs. S1–S5, expanded the codebook and cross-database feature mapping, corrected eICU anemia denominators, and visually inspected all 23 current ESM pages.
+- [x] Passed Pandoc 3.10 citeproc preflights for the reviewed English and aligned Chinese manuscripts with no unresolved citation keys; rebuilt all four PDFs from current sources on 2026-08-17 and completed all-page visual QA.

@@ -1,10 +1,10 @@
 -- Aggregate-only release QC for the non-traumatic SAH phenotype study.
 -- This script must run only after the governance gate confirms an authorized user.
 
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.freeze_release_qc_summary` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.freeze_release_qc_summary` AS
 WITH base AS (
     SELECT *
-    FROM `mimic-study-498508.non_traumatic_sah_study.physiology_features_48h`
+    FROM `mimic-study-505103.non_traumatic_sah_study.physiology_features_48h`
 ),
 repeated AS (
     SELECT subject_id
@@ -54,7 +54,7 @@ FROM metrics;
 
 -- Expected grain: one row per stay_id. These queries return aggregates only.
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.freeze_release_qc_summary`
+FROM `mimic-study-505103.non_traumatic_sah_study.freeze_release_qc_summary`
 ORDER BY metric;
 
 -- Verify the exact source schemas and table metadata visible during the freeze run.
@@ -72,7 +72,7 @@ WHERE table_name IN (
 ORDER BY table_name;
 
 -- Aggregate dictionary audit for diagnosis rules; no patient identifiers are returned.
-CREATE OR REPLACE TABLE `mimic-study-498508.non_traumatic_sah_study.freeze_diagnosis_code_audit` AS
+CREATE OR REPLACE TABLE `mimic-study-505103.non_traumatic_sah_study.freeze_diagnosis_code_audit` AS
 SELECT
     di.icd_version,
     di.icd_code,
@@ -98,7 +98,7 @@ WHERE (di.icd_version = 9 AND REPLACE(UPPER(di.icd_code), '.', '') LIKE '430%')
 GROUP BY di.icd_version, di.icd_code, dd.long_title, rule_action;
 
 SELECT *
-FROM `mimic-study-498508.non_traumatic_sah_study.freeze_diagnosis_code_audit`
+FROM `mimic-study-505103.non_traumatic_sah_study.freeze_diagnosis_code_audit`
 ORDER BY rule_action, icd_version, icd_code;
 
 -- Verify RBC administration item labels and units in the active MIMIC-IV ICU dictionary.

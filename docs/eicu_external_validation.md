@@ -1,21 +1,26 @@
-# eICU External Validation Plan and Results
+# eICU Exploratory Frozen-Assignment Evaluation Plan and Results
 
-> **Execution status, 2026-07-24:** An authorized analyst exported a versioned,
+> **Execution status, 2026-08-10:** An authorized analyst exported a versioned,
 > access-controlled `DERIVED_SENSITIVE` MIMIC transform bundle and executed the
 > fail-closed eICU path without fitting, tuning, or recalibration on eICU. The current
-> 539/222/82 results supersede the historical 540/221/82 aggregate. The private bundle
+> 539/222/82 results remain unchanged. The private bundle
 > is not published, but its SHA-256 hash, source commit/run ID, and BigQuery job
 > provenance are recorded in `reproducibility/eicu-validation-results.yaml`.
+>
+> **APACHE remediation, 2026-08-10:** Historical mixed-IV/IVa summaries remain
+> superseded. The corrected APACHE table was verified to restrict to APACHE IVa and
+> one result per stay, and the evaluation outputs were rerun. The version-specific aggregate results are now
+> reportable as convergent severity characterization, not independent cluster validation.
 
 ## Purpose
 
-This document records the eICU external validation for the MIMIC-IV non-traumatic SAH physiological phenotype study:
+This document records the exploratory eICU frozen-assignment evaluation for the MIMIC-IV non-traumatic SAH physiological phenotype study:
 
-- what was validated;
-- why the validation was designed this way;
+- what was evaluated;
+- why the frozen-assignment design was used;
 - how the eICU cohort and variables were built;
-- what was improved after the initial validation pass;
-- what the current external validation results show;
+- what was improved after the initial evaluation pass;
+- what the current assignment-evaluation results show;
 - which parts succeeded, which did not, and what still needs improvement.
 
 The reproducible code is:
@@ -25,17 +30,17 @@ The reproducible code is:
 
 The BigQuery target dataset is:
 
-- `mimic-study-498508.eicu_sah_validation`
+- `mimic-study-505103.eicu_sah_validation`
 
 ## Why This Validation Strategy
 
-The primary evaluation uses **frozen assignment transport**, not eICU de novo clustering. The 2026-07-24 execution loaded a privately hashed immutable transform artifact and satisfies that computational contract.
+The primary evaluation uses **frozen assignment transport**, not eICU de novo clustering. The 2026-08-10 execution loaded a privately hashed immutable transform artifact and satisfies that computational contract.
 
-In a transport validation, the MIMIC-IV phenotype model is treated as the development model. The preprocessing rules, imputation medians, transformations, scaling, PCA projection, and phenotype centroids are fixed from MIMIC-IV and then applied directly to eICU. This tests whether a new patient or a new external cohort can be assigned to the MIMIC-derived phenotypes without refitting the model on the validation data.
+In the frozen-assignment evaluation, the MIMIC-IV phenotype model is treated as the development model. The preprocessing rules, imputation medians, transformations, scaling, PCA projection, and phenotype centroids are fixed from MIMIC-IV and then applied directly to eICU. This tests whether an external cohort can be assigned using the MIMIC-derived rule without refitting it on eICU; it does not establish replication of patient-level cluster boundaries.
 
-This is the clinically relevant validation target. If the model were used prospectively, a clinician would not recluster the entire local database each time a new patient arrived. The patient would be projected into a fixed classifier.
+This is the clinically relevant assignment target. If the model were used prospectively, a clinician would not recluster the entire local database each time a new patient arrived. The patient would be projected into a fixed rule.
 
-De novo clustering in eICU is still useful, but only as a **structural sensitivity analysis**. It asks whether similar physiological groupings emerge when eICU is allowed to define its own cluster boundaries. It does not replace transport validation, because it uses the validation distribution to refit the phenotype geometry.
+De novo clustering in eICU is still useful, but only as a **structural sensitivity analysis**. It asks whether similar physiological groupings emerge when eICU is allowed to define its own cluster boundaries. It does not replace frozen assignment, because it uses the eICU distribution to refit the phenotype geometry.
 
 ## Validation Design
 
@@ -56,7 +61,7 @@ The current evaluation entry point loads those prebuilt parameters and assigns e
 
 ### Sensitivity Robustness
 
-The improved validation adds prespecified sensitivity analyses that address the main reviewer-facing weaknesses:
+The improved evaluation adds sensitivity analyses that address the main reviewer-facing weaknesses:
 
 - ICU LOS >=48h sensitivity, to reduce concern that a 48-hour feature window is partly unavailable in shorter stays;
 - no recorded RBC sensitivity, because eICU transfusion units are heterogeneous and should not be used as a hard primary exclusion;
@@ -66,16 +71,15 @@ The improved validation adds prespecified sensitivity analyses that address the 
 - Hb-free anemia sensitivity, because Hb is part of the primary phenotype and anemia adjustment would otherwise be partly circular.
 - a 2,000-replicate hospital-cluster bootstrap and leave-one-hospital-out analysis, to assess multicenter dependence and single-hospital influence.
 
-### External Criterion Validation With APACHE
+### APACHE Criterion Boundary
 
-The improved validation also tests whether transported phenotype order aligns with independent eICU severity measures:
-
-- acute physiology score;
-- APACHE score;
-- predicted ICU mortality;
-- predicted hospital mortality.
-
-This is not part of the phenotype classifier. It is an external severity anchor.
+The historical workflow attempted to compare transported phenotype order with acute
+physiology, APACHE, and predicted-mortality outputs. Audit showed that the extraction
+aggregated across APACHE IV and IVa rows, so those historical summaries were superseded.
+The 2026-08-10 rerun restricted `apacheversion = 'IVa'` and selected one row per stay by
+descending `apachepatientresultsid`. The corrected results are used only as convergent
+severity characterization because APACHE shares physiological content and timing with
+the clustering features; it is not an independent test of phenotype boundaries.
 
 ### De Novo eICU K=3
 
@@ -85,7 +89,7 @@ This analysis assesses structural reproducibility, not primary external validity
 
 ## eICU Cohort Definition
 
-The eICU validation cohort is built from `physionet-data.eicu_crd`.
+The eICU evaluation cohort is built from `physionet-data.eicu_crd`.
 
 Inclusion:
 
@@ -120,12 +124,12 @@ The current eICU extraction uses the same eight core domains as the MIMIC primar
 
 All variables use the ICU admission to 48-hour window and clinical range filters.
 
-## Current External Validation Results
+## Current Frozen-Assignment Evaluation Results
 
-These results were regenerated on July 24, 2026 by running the cohort SQL and then supplying the private transform bundle to the fail-closed evaluator:
+These results were regenerated on August 10, 2026 after dry-running the corrected cohort SQL, aggregate-QC checking its current output tables, and supplying the deterministic private transform bundle to the fail-closed evaluator:
 
 ```bash
-bq query --use_legacy_sql=false --project_id=mimic-study-498508 --location=US < 14_create_eicu_external_validation_cohort.sql
+bq query --use_legacy_sql=false --project_id=mimic-study-505103 --location=US < 14_create_eicu_external_validation_cohort.sql
 python scripts/15_run_eicu_external_validation.py --frozen-transform-bundle <authorized-private-bundle>
 ```
 
@@ -136,11 +140,11 @@ python scripts/15_run_eicu_external_validation.py --frozen-transform-bundle <aut
 | 01 | 2,880 | 2,571 | SAH evidence from diagnosis/admissionDx |
 | 02 | 2,863 | 2,554 | age >=18 |
 | 03 | 1,314 | 1,158 | exclude traumatic SAH flags |
-| 04 | 1,153 | 1,153 | first ICU stay per uniquepid |
+| 04 | suppressed (patient transition <10) | suppressed (patient transition <10) | first ICU stay per uniquepid |
 | 05 | 903 | 903 | ICU LOS >=24h |
 | 06 | 843 | 843 | eight core features with <=2 missing |
-| 07 | 626 | 626 | validation + ICU LOS >=48h sensitivity |
-| 08 | 819 | 819 | validation + no recorded RBC 0-48h sensitivity |
+| 07 | 626 | 626 | frozen assignment + ICU LOS >=48h sensitivity |
+| 08 | 819 | 819 | frozen assignment + no recorded RBC 0-48h sensitivity |
 | 09 | 605 | 605 | strict SAH sensitivity |
 | 10 | 819 | 819 | <=1 missing core feature sensitivity |
 | 11 | 428 | 428 | complete-case sensitivity |
@@ -172,11 +176,11 @@ Interpretation: GCS motor and shock index are no longer limiting eICU features. 
 
 Pure frozen evaluation assigned all 843 eICU patients from 66 hospitals to one of the three phenotypes.
 
-| Transported phenotype | N | Hospital mortality | ICU mortality | Early anemia | RBC 0-48h |
+| Transported phenotype | N | Hospital mortality | ICU mortality | Early anemia, n/N (%) | RBC 0-48h, n/N (%) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| P1 | 539 | 5.4% | 2.8% | 11.4% | 0.4% |
-| P2 | 222 | 25.7% | 16.2% | 34.5% | 5.9% |
-| P3 | 82 | 42.7% | 29.3% | 58.0% | 11.0% |
+| P1 | 539 | 5.4% | 2.8% | 59/527 (11.2%) | <10/539 (rate suppressed) |
+| P2 | 222 | 25.7% | 16.2% | 77/220 (35.0%) | 13/222 (5.9%) |
+| P3 | 82 | 42.7% | 29.3% | 47/81 (58.0%) | <10/82 (rate suppressed) |
 
 The mortality gradient is strong and monotonic:
 
@@ -200,10 +204,10 @@ Interpretation: P3 remains a high-risk multisystem phenotype with anemia, hypoxe
 | --- | ---: |
 | N | 843 |
 | Phenotype count | 3 |
-| Median nearest-centroid distance | 1.3369 |
-| Median assignment margin | 1.0516 |
+| Median nearest-centroid distance | 1.3370 |
+| Median assignment margin | 1.0515 |
 | Low margin <0.10 | 4.51% |
-| Low margin <0.25 | 12.10% |
+| Low margin <0.25 | 11.74% |
 
 Interpretation: most eICU assignments are not borderline, although P3 remains the most shifted group.
 
@@ -214,14 +218,14 @@ All major transport sensitivities preserved a monotonic hospital mortality gradi
 | Analysis | N | P1 mortality | P2 mortality | P3 mortality | Minimum phenotype N |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Primary frozen transport | 843 | 5.4% | 25.7% | 42.7% | 82 |
-| ICU LOS >=48h | 626 | 6.9% | 24.2% | 33.9% | 62 |
-| No recorded RBC 0-48h | 819 | 5.4% | 25.8% | 39.7% | 73 |
-| Strict SAH evidence | 605 | 6.6% | 30.5% | 45.6% | 68 |
-| <=1 missing feature | 819 | 5.4% | 25.9% | 40.5% | 79 |
-| Complete case | 428 | 7.2% | 33.6% | 43.1% | 58 |
-| INR-free transport | 868 | 4.6% | 24.4% | 38.7% | 124 |
+| ICU LOS >=48h | 626 | 26/378 (6.88%) | 45/186 (24.19%) | 21/62 (33.87%) | 62 |
+| No recorded RBC 0-48h | 819 | 29/537 (5.40%) | 54/209 (25.84%) | 29/73 (39.73%) | 73 |
+| Strict SAH evidence | 605 | 24/363 (6.61%) | 53/174 (30.46%) | 31/68 (45.59%) | 68 |
+| <=1 missing feature | 819 | 28/520 (5.38%) | 57/220 (25.91%) | 32/79 (40.51%) | 79 |
+| Complete case | 428 | 18/250 (7.20%) | 40/120 (33.33%) | 25/58 (43.10%) | 58 |
+| INR-free transport | 868 | 25/539 (4.64%) | 50/205 (24.39%) | 48/124 (38.71%) | 124 |
 
-Interpretation: the external validation signal does not depend on one fragile cohort definition, RBC recording, INR availability, or heavy imputation.
+Interpretation: all displayed sensitivity analyses preserved crude mortality ordering. The complete-case restriction reduced precision but did not change the direction of the gradient.
 
 ### Hospital-Level Robustness
 
@@ -229,91 +233,83 @@ Hospital-clustered percentile intervals used 2,000 replicates in which the 66 ho
 
 | Metric | Estimate | Hospital-clustered 95% interval |
 | --- | ---: | ---: |
-| P1 hospital mortality | 5.38% | 3.68%-7.39% |
-| P2 hospital mortality | 25.68% | 20.75%-31.43% |
+| P1 hospital mortality | 5.38% | 3.68%-7.41% |
+| P2 hospital mortality | 25.68% | 20.66%-31.54% |
 | P3 hospital mortality | 42.68% | 32.84%-52.44% |
-| P2-P1 risk difference | 20.30 percentage points | 15.06-25.83 |
-| P3-P1 risk difference | 37.30 percentage points | 26.99-47.37 |
+| P2-P1 risk difference | 20.30 percentage points | 14.93-25.91 |
+| P3-P1 risk difference | 37.30 percentage points | 26.99-47.39 |
 
 The P1<P2<P3 mortality order was retained in all 66 leave-one-hospital-out analyses. The P2-P1 risk difference ranged from 19.15 to 21.53 percentage points and the P3-P1 difference from 35.13 to 39.42. These analyses address hospital dependence and single-hospital influence without claiming within-hospital replication of phenotype boundaries. Only aggregate robustness outputs were persisted.
 
-### APACHE External Criterion Validation
+### Corrected APACHE IVa Severity Characterization
 
-Transported phenotype order aligned strongly with independent eICU severity metrics:
+Of 843 assigned patients, 763 had complete version-specific APACHE IVa outputs. Each
+stay contributed one row after the upstream version restriction and deterministic
+row selection.
 
-| Metric | P1 median | P2 median | P3 median | Spearman rho | P value |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Acute physiology score | 27 | 49 | 67 | 0.508 | 2.29e-51 |
-| APACHE score | 36 | 57 | 79 | 0.480 | 3.58e-45 |
-| Predicted hospital mortality | 0.069 | 0.243 | 0.426 | 0.445 | 2.00e-38 |
-| Predicted ICU mortality | 0.039 | 0.175 | 0.299 | 0.453 | 6.15e-40 |
+| Measure | P1 (n=495) | P2 (n=197) | P3 (n=71) | Spearman rho |
+| --- | ---: | ---: | ---: | ---: |
+| Acute physiology score | 27 [21-36] | 49 [32-77] | 67 [46-87] | 0.504 |
+| APACHE IVa score | 36 [27-47] | 57 [39-87] | 79 [57-94] | 0.476 |
+| Predicted ICU mortality | 3.29% [1.70%-6.28%] | 14.43% [4.01%-45.73%] | 21.83% [8.76%-49.00%] | 0.436 |
+| Predicted hospital mortality | 6.37% [3.75%-11.96%] | 23.15% [8.39%-52.76%] | 40.11% [15.93%-58.73%] | 0.440 |
 
-Interpretation: the transported phenotypes are externally anchored to established eICU severity scoring.
+Values are medians [IQR]; all Spearman and Kruskal-Wallis P values were <0.001.
+The monotonic pattern provides convergent severity characterization within eICU, not
+independent validation of the frozen phenotype boundaries. Historical mixed-version
+summaries remain invalid and are not used.
 
 ### INR Missingness Audit
 
-| INR missing | N | Primary eligible N | Hospital mortality | Early anemia | APS mean | APACHE mean | Predicted hospital mortality |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| No | 457 | 453 | 19.0% | 26.6% | 43.4 | 52.7 | 21.7% |
-| Yes | 446 | 390 | 9.0% | 16.5% | 34.7 | 43.1 | 13.1% |
+| INR missing | N | Primary eligible N | Hospital mortality | Early anemia |
+| --- | ---: | ---: | ---: | ---: |
+| No | 457 | 453 | 19.0% | 26.6% |
+| Yes | 446 | 390 | 9.0% | 16.5% |
 
 Interpretation: INR is not missing completely at random. INR-measured patients are sicker. This is why the INR-free transport sensitivity should remain in the manuscript.
 
 ### De Novo eICU Structural Sensitivity
 
-The eICU de novo K=3 model also forms a mortality gradient:
-
-| De novo phenotype | N | Hospital mortality | Early anemia |
-| --- | ---: | ---: | ---: |
-| 1 | 447 | 5.8% | 9.9% |
-| 2 | 296 | 17.9% | 29.6% |
-| 3 | 100 | 42.0% | 53.5% |
-
-However, concordance with frozen transport labels is low:
+The de novo eICU model was used only to compare patient-level partitions with the
+frozen assignments; outcomes were not used to validate, select, or order its clusters.
+Rows were aligned by `patientunitstayid` before comparison. Concordance with frozen
+transport labels was moderate but incomplete:
 
 | Metric | Value |
 | --- | ---: |
-| Adjusted Rand Index | -0.0017 |
-| Normalized mutual information | 0.0016 |
-| Same ordered label rate | 45.7% |
-| Silhouette | 0.269 |
+| Adjusted Rand Index | 0.6053 |
+| Normalized mutual information | 0.5449 |
+| Same ordered label rate | 85.5% |
+| Silhouette | 0.271 |
 | Minimum de novo cluster size | 100 |
 
-Interpretation: eICU independently recovers a risk gradient, but its patient-level partition boundaries differ from the MIMIC-frozen classifier. This supports using de novo clustering only as a structural sensitivity analysis. It should not be presented as external validation of the exact cluster membership.
+Interpretation: the de novo partition showed meaningful structural concordance with the MIMIC-frozen classifier, but agreement was not exact. It remains a structural sensitivity analysis, not validation of or a replacement for the frozen assignment rule.
 
-### Hb-Free Anemia Sensitivity
+### Hb-Free Anemia Boundary
 
-In the eICU Hb-free transport model, phenotype remains strongly associated with mortality, while early anemia is not statistically significant after adjustment:
-
-| Term | OR | 95% CI | P value |
-| --- | ---: | ---: | ---: |
-| P2 vs P1 | 6.02 | 3.66-9.91 | 1.52e-12 |
-| P3 vs P1 | 10.24 | 5.67-18.52 | 1.33e-14 |
-| Early anemia | 1.46 | 0.92-2.34 | 0.111 |
-| Age, per year | 1.02 | 1.01-1.04 | 0.001 |
-
-Interpretation: the eICU validation supports the MIMIC conclusion that anemia is enriched in high-risk physiology but is not a stable independent mortality factor after accounting for an Hb-free phenotype structure.
+Historical eICU Hb-free regression output is not part of the current canonical public
+result contract and is not presented as a publication result. The manuscript and ESM
+limit anemia-regression inference to the documented MIMIC specification sensitivity.
 
 ## What Succeeded
 
 The authorized frozen-transport rerun showed:
 
 - MIMIC-anchored assignment produced a clinically large crude mortality gradient;
-- APACHE severity and predicted mortality increased monotonically across transported phenotypes;
 - shock index extraction was substantially improved by nearest HR/SBP pairing;
 - all prespecified sensitivity analyses preserved the P1-to-P3 mortality ordering;
 - hospital-clustered intervals excluded zero for both P2-P1 and P3-P1 differences, and all 66 leave-one-hospital-out analyses retained the mortality order;
-- Hb-free anemia sensitivity reproduced the non-independent anemia signal;
-- de novo eICU clustering recovered a risk gradient, supporting the presence of risk-stratifying physiological structure.
+- de novo eICU clustering showed moderate agreement with the frozen labels after stay-level alignment;
+- corrected APACHE IVa scores and predicted mortality increased across transported phenotypes.
 
 ## What Did Not Succeed
 
 The main unsuccessful parts are:
 
-- de novo eICU labels did not agree with frozen MIMIC labels at the patient level; ARI was approximately zero;
 - INR remained highly missing and showed informative missingness;
 - complete-case analysis reduced sample size to 428 patients, so complete-case estimates are supportive but less efficient;
-- P3 remains a smaller group, so its estimates are directionally strong but less precise.
+- P3 remains a smaller group, so its estimates are directionally strong but less precise;
+- de novo agreement was incomplete, and APACHE IVa characterization was available for 763/843 patients rather than the full assigned cohort.
 
 ## What Still Needs Improvement
 
@@ -331,11 +327,11 @@ Required reporting and future-analysis steps:
 
 Permitted current wording:
 
-> In an authorized pure frozen-transport execution, eICU data were assigned using a privately hashed MIMIC-derived transform bundle without eICU fitting, tuning, or recalibration. Assigned groups showed monotonic hospital mortality and APACHE severity ordering; this exploratory result does not establish replication of cluster boundaries.
+> In an authorized pure frozen-assignment execution, eICU data were assigned using a privately hashed MIMIC-derived transform bundle without eICU fitting, tuning, or recalibration. Assigned groups showed monotonic crude hospital mortality. Corrected APACHE IVa severity also increased across groups, providing convergent characterization rather than independent validation of cluster boundaries.
 
 Recommended sensitivity wording:
 
-> The mortality gradient was preserved across LOS >=48h, no-recorded-RBC, strict-SAH, low-missing, complete-case, and INR-free transport analyses. De novo eICU clustering also produced a mortality gradient, but patient-level agreement with frozen transport labels was low; therefore, de novo clustering was retained as a structural sensitivity analysis rather than used to redefine the phenotypes.
+> The mortality gradient was preserved across LOS >=48h, no-recorded-RBC, strict-SAH, low-missing, complete-case, and INR-free transport analyses. De novo eICU clustering also produced a mortality gradient and showed moderate but incomplete agreement with frozen transport labels; therefore, it was retained as a structural sensitivity analysis rather than used to redefine the phenotypes.
 
 Recommended hospital-robustness wording:
 
@@ -351,11 +347,11 @@ The eICU results provide a **reproducible exploratory frozen-transport signal, n
 
 - the frozen MIMIC assignment rule assigned eICU patients into all three phenotypes;
 - hospital and ICU mortality increase strongly across transported phenotypes;
-- APACHE severity externally validates the phenotype ordering;
-- early anemia and RBC exposure increase across phenotype severity;
+- early anemia increased across assigned phenotypes; recorded RBC exposure was sparse and phenotype-specific cells below 10 were suppressed;
 - Hb-free sensitivity preserves strong phenotype mortality associations while early anemia remains non-significant;
 - multiple robustness analyses preserve the mortality gradient;
 - hospital-clustered and leave-one-hospital-out analyses preserve the mortality gradient;
-- de novo clustering recovers a risk gradient but does not reproduce exact frozen classifier boundaries.
+- de novo clustering recovers a risk gradient and moderate partition concordance but does not reproduce exact frozen classifier boundaries;
+- APACHE IVa severity provides convergent characterization, not an independent boundary-validation target.
 
 This is best described as a hypothesis-generating cross-database ordering signal. It is not proof of transportable cluster boundaries, a validated classifier, or discrete biological subtype entities.

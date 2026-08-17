@@ -15,7 +15,7 @@ from pathlib import Path
 import sys
 
 
-PROJECT_ID = "mimic-study-498508"
+PROJECT_ID = "mimic-study-505103"
 MIMIC_DATASET = "non_traumatic_sah_study"
 ROOT = Path(__file__).resolve().parents[1]
 VALIDATION_SCRIPT = ROOT / "scripts" / "15_run_eicu_external_validation.py"

@@ -99,12 +99,36 @@ def test_submission_figures_have_no_embedded_titles_and_use_panel_labels(monkeyp
         }
         for phenotype in (1, 2, 3)
     ]
+    eicu_outcome_rows = [
+        {
+            "phenotype": phenotype,
+            "n": total,
+            "hospital_deaths": hospital_deaths,
+            "hospital_mortality_rate": hospital_deaths / total,
+            "icu_deaths": icu_deaths,
+            "icu_mortality_rate": icu_deaths / total,
+            "early_anemia_n": anemia_events,
+            "early_anemia_denominator": anemia_denominator,
+            "early_anemia_rate": anemia_events / anemia_denominator,
+            "any_rbc_transfusion_48h_n": rbc_events,
+            "any_rbc_transfusion_48h_rate": (
+                None if rbc_events is None else rbc_events / total
+            ),
+        }
+        for phenotype, total, hospital_deaths, icu_deaths, anemia_events, anemia_denominator, rbc_events in (
+            (1, 539, 29, 15, 60, 526, None),
+            (2, 222, 57, 36, 76, 220, 13),
+            (3, 82, 35, 24, 47, 81, None),
+        )
+    ]
 
     def query_fixture(sql: str) -> list[dict]:
         if sql == figures.MIMIC_CENTERS_SQL:
             return center_rows
         if sql == figures.MIMIC_OUTCOME_SQL:
             return outcome_rows
+        if sql == figures.EICU_OUTCOME_SQL:
+            return eicu_outcome_rows
         if sql == figures.MIMIC_SEVERITY_SQL:
             return severity_rows
         if sql == figures.K_SELECTION_SQL:
@@ -116,29 +140,12 @@ def test_submission_figures_have_no_embedded_titles_and_use_panel_labels(monkeyp
                 )
                 for k in range(2, 6)
             ]
-        if sql == figures.BOOTSTRAP_SQL:
-            return [
-                {
-                    "adjusted_rand_index_vs_primary": 0.80 + iteration / 1000,
-                    "min_cluster_n": 90 + iteration,
-                }
-                for iteration in range(20)
-            ]
         if sql == figures.SENSITIVITY_ARI_SQL:
             return [
                 {"label": label, "ari": 0.80 + index / 100}
                 for index, label in enumerate(
                     ("Raw K-means", "Complete case", "Hb-free", "INR-free")
                 )
-            ]
-        if sql == figures.K4_CROSSTAB_SQL:
-            return [
-                {"phenotype_k3": row, "phenotype_k4": column, "n": value}
-                for row, values in enumerate(
-                    ((650, 35, 8, 1), (20, 340, 15, 9), (2, 4, 63, 39)),
-                    start=1,
-                )
-                for column, value in enumerate(values, start=1)
             ]
         if sql == figures.PCA_LOADINGS_SQL:
             feature_order = (
@@ -164,6 +171,11 @@ def test_submission_figures_have_no_embedded_titles_and_use_panel_labels(monkeyp
         raise AssertionError("Unexpected query in figure unit test")
 
     monkeypatch.setattr(figures, "_run_bq_json", query_fixture)
+    monkeypatch.setattr(
+        figures,
+        "_load_fig3_data",
+        lambda: {"mimic": outcome_rows, "eicu": eicu_outcome_rows},
+    )
     monkeypatch.setattr(figures, "savefig", capture_and_close)
 
     figures.fig1_cohort_flowchart()
@@ -176,7 +188,61 @@ def test_submission_figures_have_no_embedded_titles_and_use_panel_labels(monkeyp
     figures.fig_s5_pca_loadings()
 
     assert captured_titles == []
-    assert {"a", "b", "c", "d"}.issubset(captured_text)
+    assert {"a", "b", "c", "d", "e", "f", "g", "h"}.issubset(captured_text)
+
+
+def test_fig_s2_uses_frozen_aggregate_stability_without_bigquery(monkeypatch) -> None:
+    captured: dict[str, object] = {}
+
+    def reject_bigquery(_sql: str) -> list[dict]:
+        raise AssertionError("Fig. S2 must not query unavailable resample-level rows")
+
+    def capture_and_close(name: str, **_kwargs: object) -> None:
+        figure = plt.gcf()
+        captured["name"] = name
+        captured["xlabels"] = [axis.get_xlabel() for axis in figure.axes]
+        captured["texts"] = [
+            text.get_text() for axis in figure.axes for text in axis.texts
+        ]
+        plt.close(figure)
+
+    monkeypatch.setattr(figures, "_run_bq_json", reject_bigquery)
+    monkeypatch.setattr(figures, "savefig", capture_and_close)
+
+    figures.fig_s2_bootstrap()
+
+    assert captured["name"] == "fig_s2_bootstrap.png"
+    assert "Adjusted Rand index" in captured["xlabels"]
+    assert "200 grouped resamples" in captured["texts"]
+
+
+def test_fig_s4_uses_frozen_k4_diagnostics_without_unfrozen_crosstab(
+    monkeypatch,
+) -> None:
+    captured: dict[str, object] = {}
+
+    def reject_bigquery(_sql: str) -> list[dict]:
+        raise AssertionError("Fig. S4 must not query an unfrozen K3-by-K4 crosstab")
+
+    def capture_and_close(name: str, **_kwargs: object) -> None:
+        figure = plt.gcf()
+        captured["name"] = name
+        captured["ylabels"] = [axis.get_ylabel() for axis in figure.axes]
+        captured["texts"] = [
+            text.get_text() for axis in figure.axes for text in axis.texts
+        ]
+        plt.close(figure)
+
+    monkeypatch.setattr(figures, "_run_bq_json", reject_bigquery)
+    monkeypatch.setattr(figures, "savefig", capture_and_close)
+
+    figures.fig_s4_k4_refinement()
+
+    assert captured["name"] == "fig_s4_k4_refinement.png"
+    assert "Cluster size (%)" in captured["ylabels"]
+    assert any(
+        text.startswith("Failed frozen rules") for text in captured["texts"]
+    )
 
 
 def test_wilson_interval_matches_known_binomial_example() -> None:

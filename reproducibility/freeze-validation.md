@@ -48,9 +48,10 @@ The retained repeat structure is intentional. Bootstrap and cross-validation use
 - LOS >=48 h sensitivity: sizes 587/325/93; subset ARI 0.8604.
 - No-RBC sensitivity: sizes 675/374/113; subset ARI 0.9268.
 - Include-massive-transfusion sensitivity: no additionally eligible cases; assignments identical (ARI 1.0000).
-- Authorized eICU frozen-transport rerun on 2026-07-24: sizes 539/222/82; hospital mortality 5.38%/25.68%/42.68%.
-- eICU hospital-level robustness: 2,000 hospital-cluster bootstrap replicates; P2-P1 risk difference 20.30 percentage points (95% percentile interval 15.06-25.83), P3-P1 37.30 (26.99-47.37); mortality ordering retained in 66/66 leave-one-hospital-out analyses.
-- eICU de novo K=3 showed negligible assignment concordance with transport (ARI -0.0017), retained as a limitation rather than evidence of replication.
+- Authorized eICU frozen-transport rerun on 2026-08-10: sizes 539/222/82; hospital mortality 5.38%/25.68%/42.68%.
+- eICU hospital-level robustness: 2,000 hospital-cluster bootstrap replicates; P2-P1 risk difference 20.30 percentage points (95% percentile interval 14.93-25.91), P3-P1 37.30 (26.99-47.39); mortality ordering retained in 66/66 leave-one-hospital-out analyses.
+- Stay-aligned eICU de novo K=3 showed moderate but incomplete assignment concordance with transport (ARI 0.6053; NMI 0.5449), retained as structural sensitivity rather than evidence of exact replication.
+- Corrected APACHE IVa scores increased across P1-P3 (36/57/79 medians among 763 complete outputs), reported as convergent severity characterization rather than independent boundary validation.
 
 ## Disclosure review
 
