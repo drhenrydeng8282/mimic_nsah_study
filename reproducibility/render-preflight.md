@@ -1,7 +1,9 @@
 # Submission Render Preflight
 
-**Checked:** 2026-07-23
-**Verdict:** CITEPROC PREFLIGHT PASSED; final DOCX/PDF production remains blocked on author metadata and visual inspection
+**Checked:** 2026-08-28
+**Verdict:** CURRENT CITEPROC PREFLIGHT AND DOCX/PDF VISUAL QA PASSED; SUBMISSION REMAINS BLOCKED BY NON-PRODUCTION GATES
+
+The institutional ethics approval, informed-consent waiver, Helsinki-compliance wording, title-page declarations, RECORD 1.2/6.2/7.1/22.1 wording, and observation-period reporting are present in the current English and Chinese sources. The editable English DOCX, all four PDFs, and resolved HTML intermediates were regenerated from those sources on 2026-08-28 and passed visual and structural QA. Ethics-approval timeline clarification, repository synchronization/tag creation, final checklist page-number mapping, final all-author review, and independent rereview remain open.
 
 ## Tool availability
 
@@ -20,11 +22,23 @@
 
 This prevents a visually plausible but bibliographically invalid PDF from being mistaken for a submission build.
 
-## Current citation preflight
+## 2026-08-28 citation preflight
 
-Pandoc 3.10 successfully rendered `manuscript_non_traumatic_sah_phenotypes_cited.md` on 2026-07-22 and `manuscript_non_traumatic_sah_phenotypes_cn_cited.md` on 2026-07-23 with `--citeproc`, `references.bib`, `journal.csl`, and `--fail-if-warnings` into temporary HTML files. No unresolved `[@key]` syntax remained. The ESM contains no Pandoc citation keys. Temporary output was not copied into `dist/`, and the existing stale PDFs were not overwritten.
+Pandoc 3.10 successfully rendered the current English and Chinese sources with `--citeproc`, `references.bib`, `journal.csl`, and `--fail-if-warnings`. All 22 cited keys are present in the bibliography and marked `bibliography_eligible: yes`; no unresolved `[@key]` syntax remained. The ESM and STROBE source contain no Pandoc citation keys. The resolved HTML retained under `dist/pdf/resolved/`, the English DOCX, and all four PDFs were regenerated from these inputs on 2026-08-28.
 
-## Commands for the final render
+## Commands used for the current render
+
+Run from the repository root:
+
+```bash
+python scripts/convert_manuscript_to_docx.py
+uv run --offline --python 3.12.9 --with-requirements reproducibility/requirements-bigquery.lock \
+  python scripts/convert_manuscript_to_pdf.py
+```
+
+The DOCX script and PDF script both use the same canonical English Markdown, bibliography, CSL, citeproc, and `--fail-if-warnings` inputs. The PDF script also produces the current Chinese, ESM, STROBE, and resolved-HTML artifacts.
+
+The equivalent underlying citeproc command for a resolved HTML intermediate is:
 
 Run from `dist/` so relative bibliography, CSL, and figure paths resolve consistently:
 
@@ -52,13 +66,14 @@ After injecting the journal CSS into the resolved HTML, Chrome can render a diag
   resolved-manuscript.html
 ```
 
-An editable DOCX should be created from the same canonical Markdown and citeproc inputs, not reverse-converted from PDF.
+The editable DOCX is created directly from the canonical Markdown and citeproc inputs, not reverse-converted from PDF.
 
-## Required post-render inspection
+## Post-render inspection completed 2026-08-28
 
 - Numeric citations appear in order and no `[@key]` syntax remains.
 - Reference entries are de-duplicated and DOI links are complete.
 - Title page, author metadata, declarations, line spacing, page numbers, and line numbering satisfy the final journal instructions.
 - No table, figure, caption, or reference entry is clipped.
 - Vector PDF and editable EPS figures are available; raster fallbacks are 600 dpi RGB PNG.
-- Title page, representative citations, widest tables, every main figure, the first/middle/final references, and the final page are visually inspected.
+- Title page, author contributions, AI disclosure, ethics/consent declarations, representative citations, widest tables, every main figure, the first/middle/final references, and the final page were visually inspected. The English PDF has 14 pages, the Chinese PDF 15 pages, the ESM 24 pages, the STROBE PDF 2 pages, and the rendered English DOCX 13 pages.
+- All PDF fonts are embedded; all outputs are non-encrypted and have no empty pages. The DOCX contains no tracked changes or active comments, and its final script-generated render is pixel-identical to the inspected 13-page render.

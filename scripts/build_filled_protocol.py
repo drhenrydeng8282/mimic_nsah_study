@@ -74,16 +74,16 @@ styles['List Bullet'].font.name='STSong'; styles['List Bullet']._element.rPr.rFo
 
 # Header/footer
 header=sec.header.paragraphs[0]; header.alignment=WD_ALIGN_PARAGRAPH.RIGHT; hr=header.add_run('研究方案（伦理审查申请稿）'); hr.font.size=Pt(8); hr.font.color.rgb=RGBColor(128,128,128)
-footer=sec.footer.paragraphs[0]; footer.alignment=WD_ALIGN_PARAGRAPH.CENTER; fr=footer.add_run('版本号：V1.0（待本地伦理提交前确认）'); fr.font.size=Pt(8); fr.font.color.rgb=RGBColor(128,128,128)
+footer=sec.footer.paragraphs[0]; footer.alignment=WD_ALIGN_PARAGRAPH.CENTER; fr=footer.add_run('版本号：V1.0（伦理批准信息更新于2026年08月27日）'); fr.font.size=Pt(8); fr.font.color.rgb=RGBColor(128,128,128)
 
 p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before=Pt(18); p.paragraph_format.space_after=Pt(12)
 r=p.add_run('研究方案'); r.bold=True; r.font.name='Heiti SC'; r._element.rPr.rFonts.set(qn('w:eastAsia'),'Heiti SC'); r.font.size=Pt(22); r.font.color.rgb=RGBColor(31,78,121)
 p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; r=p.add_run('重症非创伤性蛛网膜下腔出血成人患者的早期生理表型与结局'); r.bold=True; r.font.size=Pt(15); r.font.name='STSong'; r._element.rPr.rFonts.set(qn('w:eastAsia'),'STSong')
 p=doc.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_after=Pt(18); r=p.add_run('回顾性、去标识化数据库研究'); r.font.size=Pt(11); r.font.color.rgb=RGBColor(89,89,89)
 add_table(doc,['项目字段','填写内容'],[
-['项目来源与编号','MIMIC-IV 3.1 / eICU-CRD 2.0；伦理项目编号：待补充'],
+['项目来源与编号','MIMIC-IV 3.1 / eICU-CRD 2.0；伦理批准号：2026298K'],
 ['组长单位','待补充'],['项目负责人','待补充'],['承担科室','待补充'],['联系电话','待补充'],['参加单位','主要研究单位：待补充；外部数据库为 PhysioNet 公开的认证访问资源'],['研究年限','待补充（建议按数据访问与伦理批准日期填写）'],['版本号 / 日期','V1.0 / 2026年08月13日（提交前由负责人确认）']], [4.2,12.2])
-add_note(doc,'填写说明：本稿依据《重症非创伤性蛛网膜下腔出血成人患者的早期生理表型与结局》中文手稿及电子补充材料整理。标注“待补充”的行政信息、研究团队和本地伦理措辞，需由申办/组长单位在提交前核实。')
+add_note(doc,'填写说明：本稿依据《重症非创伤性蛛网膜下腔出血成人患者的早期生理表型与结局》中文手稿及电子补充材料整理。伦理批准信息已按作者提供的批件更新；其他标注“待补充”的行政信息和研究团队信息仍需由申办/组长单位核实。')
 
 add_heading(doc,'方 案 摘 要',1)
 add_body(doc,'本研究为回顾性队列研究，使用经认证访问的去标识化重症监护数据库 MIMIC-IV 3.1，并以 eICU-CRD 2.0 开展探索性冻结分配评估。研究对象为成年、收治 ICU、符合非创伤性蛛网膜下腔出血（NSAH）识别条件且 ICU 住院至少24小时的患者。研究不改变临床诊疗，不增加检查、用药或随访，不接触患者。')
@@ -105,7 +105,7 @@ add_heading(doc,'1. 研究设计',2)
 add_body(doc,'本研究为回顾性、非干预性、观察性队列研究，采用二次数据分析设计，不进行随机化、盲法、研究用药或临床操作。MIMIC-IV 3.1 用于表型推导；eICU-CRD 2.0 用于冻结迁移的探索性评估。研究分析单位主要为 ICU 住院；同一患者可贡献多次住院，重采样时按 subject_id 分组。')
 add_body(doc,'计划样本量为 MIMIC 1,186 次 ICU 住院（1,173例独立患者）和 eICU 843例患者，均由数据库中符合条件且数据可用的全部病例构成，不进行传统前瞻性样本量计算。该样本量用于描述性和探索性模型，不保证验证性效能。')
 add_heading(doc,'2. 研究步骤',2)
-for x in ['取得本地伦理批准或豁免，并确认 MIMIC/eICU 数据使用培训和协议要求。','从认证访问数据库中按版本固定源表、队列识别算法、时间窗口和变量范围。','构建 NSAH ICU 队列，提取0-48小时8项特征，执行缺失处理、变换、标准化、PCA及 K-means。','冻结 K=3 工作分辨率及 K=2替代分辨率，描述表型特征和结局。','开展探索性 Logistic 关联分析、贫血去血红蛋白敏感性分析和预先列明的结构/时间窗敏感性分析。','将 MIMIC 冻结转换包用于 eICU，不在 eICU 上拟合、调参或再校准；形成去标识化汇总结果。','保存代码版本、哈希、BigQuery 作业溯源和汇总结果，完成研究报告。']:
+for x in ['归档本地伦理批准及知情同意豁免文件，并确认 MIMIC/eICU 数据使用培训和协议要求。','从认证访问数据库中按版本固定源表、队列识别算法、时间窗口和变量范围。','构建 NSAH ICU 队列，提取0-48小时8项特征，执行缺失处理、变换、标准化、PCA及 K-means。','冻结 K=3 工作分辨率及 K=2替代分辨率，描述表型特征和结局。','开展探索性 Logistic 关联分析、贫血去血红蛋白敏感性分析和预先列明的结构/时间窗敏感性分析。','将 MIMIC 冻结转换包用于 eICU，不在 eICU 上拟合、调参或再校准；形成去标识化汇总结果。','保存代码版本、哈希、BigQuery 作业溯源和汇总结果，完成研究报告。']:
     add_bullet(doc,x)
 
 add_heading(doc,'四、病例选择',1)
@@ -154,12 +154,12 @@ for x in ['连续变量按总体及表型组报告中位数和四分位距；分
     add_bullet(doc,x)
 
 add_heading(doc,'十二、临床研究的伦理学',1)
-add_body(doc,'本研究遵循《赫尔辛基宣言》、适用的个人信息保护和数据安全要求，以及 MIMIC-IV/eICU-CRD 的数据使用协议。研究仅使用去标识化二次数据，不接触受试者、不改变诊疗、不新增风险。拟向组长单位伦理委员会申请回顾性研究审查及知情同意豁免/免除；最终豁免依据、数据保存期限、授权人员范围和本地隐私措辞以伦理委员会批准文件为准。在获得伦理批准或明确豁免前，不开展超出数据治理授权范围的研究处理。')
+add_body(doc,'本研究遵循《赫尔辛基宣言》、适用的个人信息保护和数据安全要求，以及 MIMIC-IV/eICU-CRD 的数据使用协议。研究仅使用去标识化二次数据，不接触受试者、不改变诊疗、不新增风险。本项回顾性二次分析经武汉大学中南医院医学伦理委员会批准（批准号：2026298K；批准日期：2026年8月19日）。该伦理委员会豁免了获取个体知情同意的要求，因为研究仅对既有去标识化数据进行二次分析，不涉及直接接触或干预研究参与者。数据保存期限、授权人员范围和本地隐私措辞以批准文件及机构要求为准。')
 add_body(doc,'研究结果只作群体层面汇总，不报告可识别个体信息；任何发表、共享或代码发布均需经过隐私和机构合规审查。研究不能用于床旁诊断、预后预测、输血阈值制定或个体治疗决策。')
 
 add_heading(doc,'十三、研究进度',1)
 add_table(doc,['阶段','时间','工作内容'],[
-['准备与伦理','待补充','补充单位/负责人信息，完成伦理申请、数据协议和培训核验'],['队列与变量提取','待补充','执行版本固定的 SQL 队列和0-48小时特征提取，完成 QC'],['表型与统计分析','待补充','完成 PCA/K-means、稳定性、回归和敏感性分析'],['迁移评估与报告','待补充','执行 eICU 冻结分配、汇总结果、隐私审查和研究报告'],['结题与归档','待补充','归档代码、哈希、作业溯源和伦理要求的研究资料']], [3.0,3.4,10.0])
+['准备与伦理','2026年8月','归档伦理批准/知情同意豁免文件，核验数据协议和培训记录，并补充单位/负责人行政信息'],['队列与变量提取','待补充','执行版本固定的 SQL 队列和0-48小时特征提取，完成 QC'],['表型与统计分析','待补充','完成 PCA/K-means、稳定性、回归和敏感性分析'],['迁移评估与报告','待补充','执行 eICU 冻结分配、汇总结果、隐私审查和研究报告'],['结题与归档','待补充','归档代码、哈希、作业溯源和伦理要求的研究资料']], [3.0,3.4,10.0])
 
 add_heading(doc,'十四、参加人员',1)
 add_note(doc,'以下人员信息未出现在参考材料中，请由项目负责人补充后提交。')

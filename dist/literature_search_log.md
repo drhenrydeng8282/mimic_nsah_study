@@ -1,5 +1,16 @@
 # Literature search log
 
+## Targeted RECORD 6.2 validation update (2026-08-28)
+
+- Review type: targeted citation update for population-selection code validation; not a systematic or exhaustive search.
+- Database/platform: PubMed/MEDLINE and PubMed Central, with publisher/DOI records used to cross-check metadata.
+- Known-item PubMed query: `26292280[pmid] OR 33469381[pmid] OR 31118820[pmid] OR 34667877[pmid]`.
+- Coverage and filters: records indexed through 2026-08-28; no language or date restriction was added because the four records were identified from the existing rule-level evidence file and verified by stable PMID.
+- Raw known-item records: 4; included: 4; excluded: 0; deduplicated by PMID and DOI.
+- Included records: McCormick et al. 2015 (PMID 26292280), Hsieh et al. 2021 (PMID 33469381), Sonne et al. 2019 (PMID 31118820), and Roark et al. 2021 (PMID 34667877).
+- Metadata corrections: Hsieh DOI corrected to `10.2147/CLEP.S288518`; PMID 31118820 was corrected from an incorrectly attributed Øie record to Sonne et al. with DOI `10.2147/CLEP.S197251`; PMID 34667877 was corrected from an incorrectly attributed English record to Roark et al. with DOI `10.1002/lrh2.10257`.
+- Scope limit: these external studies support candidate-code use and misclassification caution but do not validate the study's complete MIMIC/eICU algorithms or the eICU free-text fallback.
+
 ## Current-guideline update (2026-08-04)
 
 To address contemporaneity of the historical Hunt-Hess, WFNS, and GCS sources, PubMed was rerun with `db=pubmed`, `retmode=json`, `retmax=100`, `datetype=pdat`, `mindate=2020/01/01`, and `maxdate=2026/08/04`. The exact query was `(("Subarachnoid Hemorrhage"[Mesh] OR "subarachnoid hemorrhage"[ti] OR "subarachnoid haemorrhage"[ti]) AND guideline[pt] AND english[lang])`. It returned 6 records in this order: PMID 42095754, 37212182, 36753576, 34794589, 32807425, and 32227294.

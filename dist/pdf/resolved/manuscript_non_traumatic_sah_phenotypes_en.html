@@ -199,6 +199,44 @@
 id="early-physiological-phenotypes-and-outcomes-in-critically-ill-adults-with-non-traumatic-subarachnoid-hemorrhage">Early
 physiological phenotypes and outcomes in critically ill adults with
 non-traumatic subarachnoid hemorrhage</h1>
+<p><strong>Authors:</strong> Bin Deng, MD¹†; Muhammad Ehsan²†; Li He,
+MD¹; Wenwen Wu, PhD³‡; Zhiyong Peng, MD, PhD¹‡</p>
+<p>¹ Department of Critical Care Medicine, Zhongnan Hospital of Wuhan
+University, 169 Donghu Road, Wuchang District, Wuhan, Hubei 430071,
+China</p>
+<p>² Department of Neurosurgery, Zhongnan Hospital of Wuhan University,
+169 Donghu Road, Wuchang District, Wuhan, Hubei 430071, China</p>
+<p>³ School of Public Health, Hubei University of Medicine, 30 Renmin
+South Road, Shiyan, Hubei 442000, China</p>
+<p>† Bin Deng and Muhammad Ehsan contributed equally and share first
+authorship.</p>
+<p>‡ Co-corresponding authors.</p>
+<p><strong>Correspondence:</strong> Zhiyong Peng, Department of Critical
+Care Medicine, Zhongnan Hospital of Wuhan University, 169 Donghu Road,
+Wuchang District, Wuhan, Hubei 430071, China; email:
+pengzy5@hotmail.com. Wenwen Wu, School of Public Health, Hubei
+University of Medicine, 30 Renmin South Road, Shiyan, Hubei 442000,
+China; email: wuwenwen108@126.com.</p>
+<p><strong>ORCID iDs:</strong> Bin Deng, <a
+href="https://orcid.org/0000-0002-6110-399X">0000-0002-6110-399X</a>;
+Muhammad Ehsan, <a
+href="https://orcid.org/0009-0007-1379-2536">0009-0007-1379-2536</a>; Li
+He, <a
+href="https://orcid.org/0000-0002-6155-5195">0000-0002-6155-5195</a>;
+Wenwen Wu, <a
+href="https://orcid.org/0000-0002-7465-6606">0000-0002-7465-6606</a>;
+Zhiyong Peng, <a
+href="https://orcid.org/0000-0002-3873-9607">0000-0002-3873-9607</a>.</p>
+<p><strong>Author contributions:</strong> Bin Deng: Conceptualization,
+Methodology, Software, Formal analysis, Data curation, Visualization,
+Writing - original draft, Project administration. Muhammad Ehsan:
+Methodology, Validation, Investigation, Writing - original draft,
+Writing - review &amp; editing. Li He: Validation, Investigation,
+Writing - review &amp; editing. Wenwen Wu: Methodology, Validation,
+Supervision, Writing - review &amp; editing. Zhiyong Peng:
+Conceptualization, Methodology, Resources, Supervision, Project
+administration, Writing - review &amp; editing.</p>
+<p><strong>Acknowledgements:</strong> None.</p>
 <h2 id="take-home-message">Take-home message</h2>
 <p>Among eligible ICU stays with non-traumatic subarachnoid hemorrhage,
 a stable working three-cluster resolution of eight 0-48 h physiological
@@ -216,15 +254,15 @@ anemia-estimate sensitivity to phenotype specification, and explore
 frozen eICU assignment.</p>
 <h3 id="methods">Methods</h3>
 <p>This post-outcome exploratory analysis included 1,186 MIMIC-IV 3.1
-ICU stays from 1,173 patients and 843 eICU-CRD 2.0 patients. Eight 0-48
-h variables underwent transformation, imputation, standardization, PCA,
-and K-means. A post-outcome-access, outcome-masked reassessment compared
-K=2-5 using internal metrics, cluster size, grouped bootstrap, and seed
-stability. K=3 was retained as a working, not uniquely optimal,
-resolution; mortality was neither an input nor a label-ordering
-variable. Logistic associations and hemoglobin-free re-derivation were
-exploratory. Deaths during ascertainment precluded landmark prediction.
-Frozen MIMIC transforms and centroids assigned eICU phenotypes.</p>
+ICU stays from 1,173 patients (United States, 2008-2022) and 843
+eICU-CRD 2.0 patients (United States, 2014-2015). Eight 0-48 h variables
+underwent transformation, imputation, standardization, PCA, and K-means.
+A post-outcome-access, outcome-masked reassessment compared K=2-5 using
+metrics, cluster size, grouped bootstrap, and seed stability. K=3 was
+retained as a working, non-unique resolution; mortality was neither an
+input nor a label-ordering variable. Logistic and hemoglobin-free
+analyses were exploratory. Deaths during ascertainment precluded
+landmark prediction. Frozen MIMIC rules assigned eICU phenotypes.</p>
 <h3 id="results">Results</h3>
 <p>P1 (n=694) was relatively preserved, P2 (n=384) had severe
 neurological dysfunction, and P3 (n=108) had neurological and
@@ -311,11 +349,9 @@ MIMIC-IV was the derivation cohort; eICU-CRD was used for exploratory
 frozen transport of the MIMIC-derived phenotype-assignment rule.
 Database access followed the required training and data-use agreements.
 The protocol and statistical analysis plan were reconstructed after
-outcome access, so all analyses are exploratory. The final
-consent-waiver language remains subject to source-database governance
-and local ethics review. Reporting was structured with reference to
-STROBE and RECORD guidance <span class="citation"
-data-cites="vonelm2007strobe benchimol2015record">[<a
+outcome access, so all analyses are exploratory. Reporting was
+structured with reference to STROBE and RECORD guidance <span
+class="citation" data-cites="vonelm2007strobe benchimol2015record">[<a
 href="#ref-vonelm2007strobe" role="doc-biblioref">16</a>, <a
 href="#ref-benchimol2015record" role="doc-biblioref">17</a>]</span>,
 with separate checklist mappings.</p>
@@ -335,8 +371,18 @@ eligible cases. In eICU, ICD-9 code 430, admission diagnosis text, or
 diagnosis table entries identified candidate NSAH, and only the first
 ICU stay per unique patient was retained. Traumatic cases were excluded,
 but no red-cell threshold was applied because eICU transfusion units
-were heterogeneous. Neither database-specific identification algorithm
-was formally validated against manual chart review.</p>
+were heterogeneous. Published validation evidence shows that the
+accuracy of ICD-9/ICD-10 SAH codes varies across settings and diagnosis
+positions, and that location-specific ICD-10-CM codes require caution
+for active aneurysmal SAH or aneurysm-location inference <span
+class="citation"
+data-cites="mccormick2015strokecodes hsieh2021hemorrhagiccodes sonne2019sahcodes roark2021sahcodes">[<a
+href="#ref-mccormick2015strokecodes" role="doc-biblioref">18</a>–<a
+href="#ref-roark2021sahcodes" role="doc-biblioref">21</a>]</span>. These
+codes therefore served as candidate-identification rules rather than a
+database-specific diagnostic reference standard. Neither
+database-specific identification algorithm was formally validated
+against manual chart review.</p>
 <h3 id="variables-and-preprocessing">Variables and preprocessing</h3>
 <p>The final feature set comprised minimum GCS motor score, minimum mean
 arterial pressure, maximum shock index, minimum oxygen saturation,
@@ -400,7 +446,9 @@ validation of phenotype boundaries.</p>
 <h3 id="outcomes-and-statistical-analysis">Outcomes and statistical
 analysis</h3>
 <p>The primary outcome was in-hospital mortality. Secondary outcomes
-included ICU mortality and length of stay. Early anemia, defined as a
+included ICU mortality and length of stay. Participants were observed
+from ICU admission until hospital discharge or in-hospital death; no
+post-discharge follow-up was available. Early anemia, defined as a
 hemoglobin nadir &lt;10 g/dL during 0-48 h, and red blood cell
 transfusion were exploratory variables. Because death or discharge could
 occur during the feature window, mortality analyses are descriptive
@@ -424,6 +472,28 @@ subgroup included nonspecific ICD-9 code 430 and was not a validated
 aSAH phenotype. Hospital dependence in eICU was assessed with a
 2,000-replicate cluster bootstrap and leave-one-hospital-out
 analysis.</p>
+<h3 id="use-of-artificial-intelligence-assisted-tools">Use of artificial
+intelligence-assisted tools</h3>
+<p>Google Gemini and OpenAI Codex were used as assistive tools during
+study and manuscript preparation. Gemini assisted with the initial
+analysis and manuscript-drafting workflow. Codex assisted with
+development and review of analytical and reproducibility code and
+documentation, execution orchestration, editorial revision,
+citation-metadata cross-checking, and formatting. All study-design,
+analytical, interpretive, and reporting decisions were made or
+explicitly approved by the authors. The authors reviewed and revised
+every AI-assisted code change, numerical result, citation,
+interpretation, and passage incorporated into this work and accept full
+responsibility for the work’s accuracy, originality, and integrity. AI
+tools were not listed as authors or used as sources of scientific
+evidence. For the governed analyses reported here, restricted
+patient-level processing remained within the authorized environment; the
+external AI-assisted workflow used non-restricted code and documentation
+and aggregate, non-patient-level results, and did not receive clinical
+notes, credentials, or the derived-sensitive transform bundle. No
+generative AI was used to create or alter submitted figures; figures
+were generated from aggregate, non-patient-level results using
+deterministic Python/Matplotlib code.</p>
 <h2 id="results-1">Results</h2>
 <h3 id="cohort-and-phenotype-structure">Cohort and phenotype
 structure</h3>
@@ -579,7 +649,7 @@ information or a causal effect. In the SAHARA trial, a liberal
 transfusion strategy did not significantly reduce unfavorable
 neurological outcome at 12 months compared with a restrictive strategy
 <span class="citation" data-cites="english2025sahara">[<a
-href="#ref-english2025sahara" role="doc-biblioref">18</a>]</span>. Our
+href="#ref-english2025sahara" role="doc-biblioref">22</a>]</span>. Our
 study does not estimate transfusion effects and should not guide
 transfusion thresholds.</p>
 <p>Frozen eICU assignment produced ordered crude mortality, and de novo
@@ -641,22 +711,27 @@ partition agreement and ordered APACHE IVa severity. The anemia estimate
 changed when hemoglobin was removed from phenotype derivation.
 Prospective, time-anchored studies are needed before clinical use; these
 data do not estimate treatment effects.</p>
-<h2 id="declarations">Declarations</h2>
-<p><strong>Funding:</strong> To be completed by authors before
-submission.</p>
-<p><strong>Conflicts of interest:</strong> To be completed by authors
-before submission.</p>
+<h2 id="statements-and-declarations">Statements and Declarations</h2>
+<p><strong>Funding:</strong> No funding was received for conducting this
+study.</p>
+<p><strong>Competing Interests:</strong> The authors have no relevant
+financial or non-financial interests to disclose.</p>
 <p><strong>Ethics approval:</strong> MIMIC-IV and eICU-CRD are
 de-identified, credentialed-access research databases <span
 class="citation" data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
 href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
 href="#ref-pollard2019eicu20" role="doc-biblioref">15</a>]</span>.
 Database access was obtained after required training and data-use
-agreements. Local ethics documentation should be completed according to
-the submitting institution and target journal requirements.</p>
-<p><strong>Consent to participate:</strong> To be confirmed against
-source database governance and local ethics requirements before
-submission.</p>
+agreements. This retrospective secondary analysis was approved by the
+Medical Ethics Committee, Zhongnan Hospital of Wuhan University
+(approval No. 2026298K; 19 August 2026). The study was conducted in
+accordance with the Declaration of Helsinki and its later amendments or
+comparable ethical standards.</p>
+<p><strong>Consent to participate:</strong> The Medical Ethics
+Committee, Zhongnan Hospital of Wuhan University, waived the requirement
+for individual informed consent because this retrospective study
+involved secondary analysis of pre-existing de-identified data and no
+direct participant contact or intervention.</p>
 <p><strong>Data availability:</strong> MIMIC-IV and eICU-CRD are
 available through PhysioNet to credentialed users who complete required
 training and data-use agreements <span class="citation"
@@ -665,20 +740,17 @@ href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
 href="#ref-pollard2019eicu20" role="doc-biblioref">15</a>]</span>.
 Derived aggregate outputs are included in the manuscript and Electronic
 Supplementary Material.</p>
-<p><strong>Code availability:</strong> Public analysis code documents
-the transform contract. Exact MIMIC-derived transform parameters are
-treated as a derived-sensitive artifact and are not included in this
-public package; the private bundle hash and execution provenance are
-recorded so an authorized user can audit or replay the frozen evaluation
-in a controlled environment. Repository URL and institutional release
-approval must be completed before submission.</p>
-<p><strong>Author contributions:</strong> To be completed by authors
-before submission.</p>
-<p><strong>Use of AI-assisted tools:</strong> Gemini was used during
-initial manuscript drafting, and Codex was used for editorial revision,
-citation checking, and formatting review. The authors must verify and
-take responsibility for all scientific content, analyses,
-interpretation, and final wording before submission.</p>
+<p><strong>Code availability:</strong> The SQL, analysis and
+figure-generation code, environment lock, and reproducibility
+documentation supporting this study are available at
+https://github.com/drhenrydeng8282/mimic_nsah_study. The repository
+contains no patient-level data, credentials, restricted query outputs,
+or hospital identifiers. The exact MIMIC-fitted transform bundle used
+for the frozen eICU evaluation is treated as a derived-sensitive
+artifact and is not publicly redistributed; its SHA-256 hash and
+execution provenance are recorded. Independently credentialed users can
+rerun the source-data workflow and generate the required transform
+within their own authorized environment using the released code.</p>
 <p><strong>Reporting guideline:</strong> STROBE and RECORD checklist
 mappings <span class="citation"
 data-cites="vonelm2007strobe benchimol2015record">[<a
@@ -828,8 +900,42 @@ Observational Routinely-collected health Data (RECORD) Statement</span>.
 PLoS Med 12:e1001885. <a
 href="https://doi.org/10.1371/journal.pmed.1001885">https://doi.org/10.1371/journal.pmed.1001885</a></div>
 </div>
-<div id="ref-english2025sahara" class="csl-entry" role="listitem">
+<div id="ref-mccormick2015strokecodes" class="csl-entry"
+role="listitem">
 <div class="csl-left-margin">18. </div><div
+class="csl-right-inline">McCormick N, Bhole V, Lacaille D, Avina-Zubieta
+JA (2015) <span class="nocase">Validity of Diagnostic Codes for Acute
+Stroke in Administrative Databases: A Systematic Review</span>. PLoS One
+10:e0135834. <a
+href="https://doi.org/10.1371/journal.pone.0135834">https://doi.org/10.1371/journal.pone.0135834</a></div>
+</div>
+<div id="ref-hsieh2021hemorrhagiccodes" class="csl-entry"
+role="listitem">
+<div class="csl-left-margin">19. </div><div
+class="csl-right-inline">Hsieh M-T, Huang K-C, Hsieh C-Y, et al (2021)
+<span class="nocase">Validation of ICD-10-CM Diagnosis Codes for
+Identification of Patients with Acute Hemorrhagic Stroke in a National
+Health Insurance Claims Database</span>. Clin Epidemiol 13:43–51. <a
+href="https://doi.org/10.2147/CLEP.S288518">https://doi.org/10.2147/CLEP.S288518</a></div>
+</div>
+<div id="ref-sonne2019sahcodes" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div
+class="csl-right-inline">Sonne A, Andersen JB, Rasmussen LS (2019) <span
+class="nocase">The positive predictive value of spontaneous subarachnoid
+hemorrhage diagnoses in the Danish National Patient Register</span>.
+Clin Epidemiol 11:323–331. <a
+href="https://doi.org/10.2147/CLEP.S197251">https://doi.org/10.2147/CLEP.S197251</a></div>
+</div>
+<div id="ref-roark2021sahcodes" class="csl-entry" role="listitem">
+<div class="csl-left-margin">21. </div><div
+class="csl-right-inline">Roark C, Wilson MP, Kubes S, et al (2021) <span
+class="nocase">Assessing the utility and accuracy of ICD10-CM
+non-traumatic subarachnoid hemorrhage codes for intracranial aneurysm
+research</span>. Learn Health Syst 5:e10257. <a
+href="https://doi.org/10.1002/lrh2.10257">https://doi.org/10.1002/lrh2.10257</a></div>
+</div>
+<div id="ref-english2025sahara" class="csl-entry" role="listitem">
+<div class="csl-left-margin">22. </div><div
 class="csl-right-inline">English SW, Delaney A, Fergusson DA, et al
 (2025) <span class="nocase">Liberal or Restrictive Transfusion Strategy
 in Aneurysmal Subarachnoid Hemorrhage</span>. N Engl J Med

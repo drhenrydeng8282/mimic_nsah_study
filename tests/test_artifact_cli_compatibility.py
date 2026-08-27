@@ -289,11 +289,16 @@ def test_dist_is_not_ignored_and_has_no_dated_directories() -> None:
         "dist/pdf/resolved/electronic_supplementary_material.html",
         "dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_cn.html",
         "dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_en.html",
+        "dist/pdf/resolved/record_checklist.html",
         "dist/pdf/resolved/strobe_checklist.html",
+        "dist/pdf/record_checklist.pdf",
         "dist/figures/fig3_outcomes_anemia_data.json",
     }
     allowed_generated_artifacts.update(
         str(path.relative_to(ROOT)) for path in (ROOT / "dist" / "figures").glob("*.eps")
+    )
+    allowed_generated_artifacts.update(
+        str(path.relative_to(ROOT)) for path in (ROOT / "dist" / "icmje").glob("*.docx")
     )
     unexpected = set(untracked.stdout.splitlines()) - allowed_generated_artifacts
     assert unexpected == set()

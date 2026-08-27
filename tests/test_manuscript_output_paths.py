@@ -4,6 +4,7 @@ import re
 import pytest
 
 from scripts.convert_manuscript_to_pdf import CSS_EN, convert, preprocess_markdown
+from scripts.convert_manuscript_to_docx import build_command
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +22,26 @@ def test_pdf_converter_uses_stable_dist_directory() -> None:
     assert "datetime" not in script
 
 
+def test_docx_converter_uses_canonical_citeproc_inputs_and_output() -> None:
+    command = build_command()
+
+    assert command[:3] == [
+        "pandoc",
+        "manuscript_non_traumatic_sah_phenotypes_cited.md",
+        "--from=markdown",
+    ]
+    for expected in (
+        "--to=docx",
+        "--citeproc",
+        "--bibliography=references.bib",
+        "--csl=journal.csl",
+        "--fail-if-warnings",
+        "--resource-path=.",
+        "--output=docx/manuscript_non_traumatic_sah_phenotypes_en.docx",
+    ):
+        assert expected in command
+
+
 def test_pdf_converter_rebuilds_bilingual_manuscript_and_supporting_files() -> None:
     script = read_text("scripts/convert_manuscript_to_pdf.py")
 
@@ -34,6 +55,7 @@ def test_pdf_converter_rebuilds_bilingual_manuscript_and_supporting_files() -> N
         "manuscript_non_traumatic_sah_phenotypes_cn.pdf",
         "electronic_supplementary_material.pdf",
         "strobe_checklist.pdf",
+        "record_checklist.pdf",
     ):
         assert expected in script
 
@@ -143,11 +165,11 @@ def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> N
     figure_paths = lambda text: re.findall(r"\]\((figures/[^)]+)\)", text)
 
     assert citation_keys(chinese) == citation_keys(english)
-    assert len(citation_keys(chinese)) == 18
+    assert len(citation_keys(chinese)) == 22
     assert figure_paths(chinese) == figure_paths(english)
 
     for expected in (
-        "1,173 例患者、1,186 次 ICU 住院",
+        "1,173 例独立患者的 1,186 次 ICU 住院",
         "K=2 至 K=5",
         "0.856",
         "冻结分配将 539 例归入 P1，222 例归入 P2，82 例归入 P3",
@@ -186,7 +208,9 @@ def test_chinese_cited_manuscript_is_aligned_with_reviewed_english_source() -> N
     ):
         assert required_boundary in chinese
 
-    assert "—" not in chinese
+    assert chinese.count("—") == 2
+    assert "2008—2022年" in chinese
+    assert "2014—2015年" in chinese
     assert "–" not in chinese
 
     assert all(f"### {heading}" in chinese for heading in ("目的", "方法", "结果", "结论"))

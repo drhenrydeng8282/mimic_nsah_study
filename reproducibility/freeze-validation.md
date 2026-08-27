@@ -63,4 +63,4 @@ The retained repeat structure is intentional. Bootstrap and cross-validation use
 
 ## Interpretation boundary
 
-This is a retrospective, post-outcome-access exploratory freeze. It is not prospective preregistration, not a 48-hour landmark prediction study, and not a causal analysis. Submission readiness remains separately blocked by author, ethics, declaration, editable-source, and final-render requirements.
+This is a retrospective, post-outcome-access exploratory freeze. It is not prospective preregistration, not a 48-hour landmark prediction study, and not a causal analysis. Institutional ethics approval, the individual informed-consent waiver, and Helsinki-compliance wording are complete in the manuscript sources; institutional clarification that the approval covers analyses initiated before 19 August 2026 remains pending. Submission readiness remains separately blocked by final all-author review, regeneration of editable/rendered files, and independent rereview. RECORD 1.2/6.2/7.1/22.1 and the local release content are complete; repository synchronization and creation of the final submission tag/release can now proceed.

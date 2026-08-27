@@ -343,6 +343,44 @@ thead th { font-size: 9pt; }
 figure figcaption { font-size: 9pt; }
 """
 
+CSS_CHECKLIST = CSS_EN + r"""
+/* Compact reporting-checklist layout to avoid an orphaned final note page. */
+@page {
+    margin: 2cm;
+}
+@page :first {
+    margin-top: 2.3cm;
+}
+body {
+    font-size: 9.2pt;
+    line-height: 1.35;
+}
+p {
+    margin-bottom: 4pt;
+}
+h1 {
+    font-size: 14pt;
+    margin-bottom: 12pt;
+}
+h2 {
+    font-size: 11.5pt;
+    margin-top: 14pt;
+    margin-bottom: 6pt;
+}
+table {
+    font-size: 7.8pt;
+    line-height: 1.15;
+    margin: 10pt 0 12pt 0;
+}
+thead th {
+    font-size: 8pt;
+    padding: 4pt 5pt;
+}
+tbody td {
+    padding: 2.5pt 5pt;
+}
+"""
+
 
 def preprocess_markdown(md_path, resource_base_dir=None):
     """Read markdown and fix image paths to absolute."""
@@ -519,7 +557,13 @@ def main() -> None:
         (
             f"{base}/strobe_checklist.md",
             f"{base}/pdf/strobe_checklist.pdf",
-            CSS_EN,
+            CSS_CHECKLIST,
+            "en",
+        ),
+        (
+            f"{base}/record_checklist.md",
+            f"{base}/pdf/record_checklist.pdf",
+            CSS_CHECKLIST,
             "en",
         ),
     ]

@@ -1,13 +1,21 @@
 # Data Governance Record
 
-## Current public-release status (2026-07-24)
+## Current public-release status (updated 2026-08-28)
 
-The repository is publicly visible, but no author/institution disclosure-approval
-record is present. Public aggregate release is therefore
-`BLOCKED_PENDING_AUTHOR_INSTITUTION_APPROVAL`. The machine-readable status is
-`reproducibility/governance-status.yaml`. The `PROCEED_LOCAL` record below governs
-the authorized restricted analysis runs, including the 2026-07-24 frozen-transport
-and hospital-level robustness rerun; it is not evidence of public release approval.
+The corresponding author confirmed on behalf of all authors that the proposed public
+manuscript, ESM, figures, and code repository contain no patient-level data, clinical
+text, credentials, or other restricted data; that the aggregate results underwent
+disclosure-risk review; and that the authors approve the current public scope. The
+public aggregate status is therefore `AUTHOR_APPROVED_PUBLIC_AGGREGATE_SCOPE`, and
+the governance decision for this non-restricted documentation update is
+`PROCEED_PUBLIC_ONLY`. This author approval does not assert institutional approval
+where a separate institutional process applies. The final repository URL was confirmed
+by the author on 2026-08-28. RECORD 1.2/6.2/7.1/22.1 and the local disclosure-cleared release
+content are complete, so synchronization and final tag/release creation can now proceed. The machine-readable status is
+`reproducibility/governance-status.yaml`.
+
+The `PROCEED_LOCAL` record below continues to govern authorized restricted analysis
+runs, including the 2026-07-24 frozen-transport and hospital-level robustness rerun.
 Restricted rows remained in the authorized environment and only aggregate outputs
 without hospital identifiers were added to public artifacts.
 
@@ -39,9 +47,10 @@ excluded_paths:
   - ".env* and credentials"
   - "patient-level exports and local data directories"
   - "notebook outputs, logs, caches, model weights, embeddings, and checkpoints"
-release_plan: "Public code and documentation are separated from restricted source data; a conservative local aggregate review is complete, while author/institution approval remains required before journal/public release; derived patient-level data and models remain restricted."
+release_plan: "Public code and documentation are separated from restricted source data; conservative aggregate review and author approval were recorded on 2026-08-18; derived patient-level data and models remain restricted. The final repository URL was confirmed on 2026-08-28. RECORD 1.2/6.2/7.1/22.1 and the local disclosure-cleared release content are complete; the author can now synchronize the repository, create the final tag/release, and record any applicable institutional release approval. Final independent review remains a separate gate."
 blockers:
-  - "Author/institutional disclosure approval is not yet recorded for journal/public release; this does not block the controlled exploratory analysis freeze."
+  - "Synchronize the confirmed repository to the disclosure-cleared submission release, create the final tag/release, and record any applicable institutional release approval."
+  - "Complete final independent review after production files are regenerated."
 next_review_date: null
 ```
 

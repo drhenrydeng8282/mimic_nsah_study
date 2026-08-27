@@ -197,6 +197,31 @@
 <body>
 <h1
 id="重症非创伤性蛛网膜下腔出血成人患者的早期生理表型与结局">重症非创伤性蛛网膜下腔出血成人患者的早期生理表型与结局</h1>
+<p><strong>作者：</strong> 邓彬（Bin Deng），MD¹†；Muhammad
+Ehsan²†；何力（Li He），MD¹；邬闻文（Wenwen Wu），PhD³‡；彭志勇（Zhiyong
+Peng），MD, PhD¹‡</p>
+<p>¹ 武汉大学中南医院重症医学科，湖北省武汉市武昌区东湖路 169
+号，430071</p>
+<p>² 武汉大学中南医院神经外科，湖北省武汉市武昌区东湖路 169
+号，430071</p>
+<p>³ 湖北医药学院公共卫生学院，湖北省十堰市人民南路 30 号，442000</p>
+<p>† 邓彬与 Muhammad Ehsan 对本研究贡献相同，并列第一作者。</p>
+<p>‡ 共同通讯作者。</p>
+<p><strong>通讯作者：</strong>
+彭志勇，武汉大学中南医院重症医学科，湖北省武汉市武昌区东湖路 169
+号，430071；电子邮箱：pengzy5@hotmail.com。邬闻文，湖北医药学院公共卫生学院，湖北省十堰市人民南路
+30 号，442000；电子邮箱：wuwenwen108@126.com。</p>
+<p><strong>ORCID iDs：</strong> 邓彬，<a
+href="https://orcid.org/0000-0002-6110-399X">0000-0002-6110-399X</a>；Muhammad
+Ehsan，<a
+href="https://orcid.org/0009-0007-1379-2536">0009-0007-1379-2536</a>；何力，<a
+href="https://orcid.org/0000-0002-6155-5195">0000-0002-6155-5195</a>；邬闻文，<a
+href="https://orcid.org/0000-0002-7465-6606">0000-0002-7465-6606</a>；彭志勇，<a
+href="https://orcid.org/0000-0002-3873-9607">0000-0002-3873-9607</a>。</p>
+<p><strong>作者贡献：</strong>
+邓彬：概念构建、方法学、软件、正式分析、数据整理、可视化、初稿撰写、项目管理。Muhammad
+Ehsan：方法学、验证、调查研究、初稿撰写、审阅与编辑。何力：验证、调查研究、审阅与编辑。邬闻文：方法学、验证、监督、审阅与编辑。彭志勇：概念构建、方法学、资源、监督、项目管理、审阅与编辑。</p>
+<p><strong>致谢：</strong> 无致谢对象。</p>
 <h2 id="核心信息">核心信息</h2>
 <p>在符合入组条件的重症非创伤性蛛网膜下腔出血 ICU 住院中，入 ICU 后前 48
 小时 8
@@ -209,14 +234,14 @@ MIMIC 分配规则应用于 eICU 后，分配组呈现相同的粗死亡率顺�
 小时神经-全身生理表型，描述这些表型与同次住院死亡率的关联，探索贫血相关估计是否随表型设定而改变，并探索性评估将冻结的表型分配规则应用于
 eICU 后的迁移表现。</p>
 <h3 id="方法">方法</h3>
-<p>本项结局访问后探索性分析纳入 MIMIC-IV 3.1 的 1,173 例患者、1,186 次
-ICU 住院，以及 eICU-CRD 2.0 的 843 例患者。对 8 个 0-48
-小时变量进行变换、插补、标准化、PCA 和 K-means
-聚类。结局访问后另行开展仅输入聚类特征的计算复核，以内部指标、最小簇、分组
+<p>本项结局访问后探索性分析纳入美国 MIMIC-IV 3.1（2008—2022年）中 1,173
+例患者的 1,186 次 ICU 住院，以及美国 eICU-CRD 2.0（2014—2015年）的 843
+例患者。对 8 个 0-48 小时变量进行变换、插补、标准化、PCA 和 K-means
+聚类。结局访问后另行开展仅输入聚类特征的计算复核，以聚类指标、最小簇、分组
 bootstrap 和多随机种子比较 K=2-5。K=3
 被保留为工作分辨率，而非唯一最优或结局盲法选择；死亡率既不是输入，也不用于标签排序。Logistic
 关联和无血红蛋白重新推导均为探索性。特征判定期间发生的死亡使本分析不属于地标预测。eICU
-患者采用冻结的 MIMIC 参数和质心分配表型。</p>
+患者采用冻结的 MIMIC 规则分配表型。</p>
 <h3 id="结果">结果</h3>
 <p>P1（n=694）生理状态相对保留，P2（n=384）以重度神经功能损害为主，P3（n=108）同时存在神经和多系统功能障碍。三组住院死亡率分别为
 6.34%、32.55% 和 61.11%。以 P1 为参照，P2 和 P3 的调整后比值比分别为
@@ -286,7 +311,7 @@ href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
 href="#ref-pollard2019eicu20"
 role="doc-biblioref">15</a>]</span>。MIMIC-IV 用于表型推导，eICU-CRD
 用于将 MIMIC 来源的表型分配规则进行探索性冻结迁移（frozen
-transport）。数据库访问遵循所需培训和数据使用协议。本研究的研究方案（protocol）和统计分析计划（SAP）在结局访问后重建，因此所有分析均为探索性。最终知情同意豁免表述仍需接受源数据库治理和本地伦理审查。本稿参照
+transport）。数据库访问遵循所需培训和数据使用协议。本研究的研究方案（protocol）和统计分析计划（SAP）在结局访问后重建，因此所有分析均为探索性。本稿参照
 STROBE 和 RECORD 指南组织报告 <span class="citation"
 data-cites="vonelm2007strobe benchimol2015record">[<a
 href="#ref-vonelm2007strobe" role="doc-biblioref">16</a>, <a
@@ -304,7 +329,14 @@ ICU 住院；同一患者可贡献多次住院，重采样按 <code>subject_id</
 全纳入敏感性分析没有增加其他符合条件的病例。eICU 通过 ICD-9 代码
 430、入院诊断文本或诊断表条目识别候选 NSAH，仅保留每位患者的首次 ICU
 住院，并排除创伤病例。由于 eICU
-输血计量单位不一致，未设置红细胞输注硬排除。两个数据库的识别算法均未经过人工病历复核的正式验证。</p>
+输血计量单位不一致，未设置红细胞输注硬排除。既往验证证据表明，ICD-9/ICD-10
+SAH 编码的准确性随研究场景和诊断编码位置而异，且利用具部位信息的
+ICD-10-CM 编码识别活动性动脉瘤性 SAH 或推断动脉瘤部位时应保持谨慎 <span
+class="citation"
+data-cites="mccormick2015strokecodes hsieh2021hemorrhagiccodes sonne2019sahcodes roark2021sahcodes">[<a
+href="#ref-mccormick2015strokecodes" role="doc-biblioref">18</a>–<a
+href="#ref-roark2021sahcodes"
+role="doc-biblioref">21</a>]</span>。因此，这些编码仅作为候选病例识别规则，而不作为数据库特异的诊断参照标准。两个数据库的识别算法均未经过人工病历复核的正式验证。</p>
 <h3 id="变量和预处理">变量和预处理</h3>
 <p>最终特征集包括最低 GCS
 运动评分、最低平均动脉压、最大休克指数、最低血氧饱和度、最大肌酐、最大国际标准化比值、最低血红蛋白和最低血小板计数。这些变量依据临床相关性和常规可获得性选择，并在结局访问后冻结。死亡率既不是聚类输入，也不用于表型标签排序。各指标汇总自入
@@ -343,9 +375,9 @@ de novo 聚类仅作为结构敏感性分析，计算分区一致性前按
 结果，汇总急性生理评分、APACHE IVa 评分及其预测
 ICU/住院死亡率；这些指标不是聚类输入，也不作为表型边界的独立验证。</p>
 <h3 id="结局和统计分析">结局和统计分析</h3>
-<p>主要结局为住院死亡率，次要结局包括 ICU
-死亡率和住院时间。早期贫血和红细胞输注为探索性变量。早期贫血定义为 0-48
-小时内血红蛋白最低值 &lt;10
+<p>主要结局为住院死亡率，次要结局包括 ICU 死亡率和住院时间。参与者自 ICU
+入院起观察至出院或住院期间死亡；本研究无出院后随访。早期贫血和红细胞输注为探索性变量。早期贫血定义为
+0-48 小时内血红蛋白最低值 &lt;10
 g/dL。由于死亡或出院可能发生在特征窗口内，死亡率分析仅描述住院期内关联，而不是以
 48 小时为地标的预后预测。</p>
 <p>已实现的探索性 Logistic 模型纳入表型、年龄、性别、入院类型、NSAH
@@ -357,6 +389,17 @@ g/dL。由于死亡或出院可能发生在特征窗口内，死亡率分析仅�
 分析。该病因证据亚组包含非动脉瘤特异的 ICD-9 代码 430，并非经验证的 aSAH
 表型。eICU 的医院内相关性通过 2,000 次医院整群 bootstrap
 和逐一删除医院分析评估。</p>
+<h3 id="ai-辅助工具的使用">AI 辅助工具的使用</h3>
+<p>本研究和稿件准备过程中使用了 Google Gemini 和 OpenAI Codex
+作为辅助工具。Gemini 辅助初始分析和稿件起草工作流；Codex
+辅助分析与复现代码和文档的开发与审查、执行编排、编辑修订、引文元数据交叉核对及格式处理。所有研究设计、分析、解释和报告决策均由作者作出或明确批准。作者审阅并修订了纳入本研究的每一项
+AI
+辅助代码改动、数值结果、引文、解释和文字，并对研究的准确性、原创性和完整性承担全部责任。AI
+工具未被列为作者，也未被用作科学证据来源。对本文报告的受治理分析，受限患者级处理始终留在授权环境内；外部
+AI
+辅助工作流仅使用非受限代码和文档以及非患者级汇总结果，未接收临床笔记、凭据或属于派生敏感工件的转换包。未使用生成式
+AI 创建或修改投稿图像；所有图像均使用确定性 Python/Matplotlib
+代码从非患者级汇总结果生成。</p>
 <h2 id="结果-1">结果</h2>
 <h3 id="队列和表型结构">队列和表型结构</h3>
 <p>MIMIC 推导队列包括 1,173 例独立患者的 1,186 次 ICU
@@ -474,7 +517,7 @@ role="doc-biblioref">9</a>]</span>。本研究组别同时纳入神经和全身�
 试验显示，与限制性策略相比，宽松输血策略未显著降低 12
 个月不良神经功能结局 <span class="citation"
 data-cites="english2025sahara">[<a href="#ref-english2025sahara"
-role="doc-biblioref">18</a>]</span>。本研究不能估计输血治疗效应，也不应指导输血阈值。</p>
+role="doc-biblioref">22</a>]</span>。本研究不能估计输血治疗效应，也不应指导输血阈值。</p>
 <p>eICU 冻结分配后，粗死亡率呈有序变化，de novo
 聚类与分配标签呈中等的患者层面分区一致性，但并不完全一致。数据库间测量、缺失和记录方式的差异可能参与这种差异，但本研究没有检验这些机制。APACHE
 IVa
@@ -509,30 +552,32 @@ NSAH 早期病程组；K=2 仍是结构可接受的替代分辨率。eICU
 冻结分配得到相同的粗死亡率顺序，de novo
 分区呈中等但不完全的一致性，APACHE IVa
 严重度也呈有序变化。去除血红蛋白后，贫血估计发生改变。临床应用前仍需开展具有明确时间锚点的前瞻性研究；本研究不能估计治疗效应。</p>
-<h2 id="声明">声明</h2>
-<p><strong>经费支持：</strong> 投稿前由作者补充。</p>
-<p><strong>利益冲突：</strong> 投稿前由作者补充。</p>
+<h2 id="声明statements-and-declarations">声明（Statements and
+Declarations）</h2>
+<p><strong>经费支持：</strong> 本研究未获得任何经费支持。</p>
+<p><strong>竞争性利益：</strong>
+作者声明不存在与本研究相关的财务或非财务利益冲突。</p>
 <p><strong>伦理批准：</strong> MIMIC-IV 和 eICU-CRD
 为去标识化、需认证访问的研究数据库 <span class="citation"
 data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
 href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
 href="#ref-pollard2019eicu20"
-role="doc-biblioref">15</a>]</span>。完成所需培训和数据使用协议后获得数据库访问权限。本地伦理文件应由投稿机构根据目标期刊要求补充。</p>
+role="doc-biblioref">15</a>]</span>。完成所需培训和数据使用协议后获得数据库访问权限。本项回顾性二次分析经武汉大学中南医院医学伦理委员会批准（批准号：2026298K；批准日期：2026年8月19日）。本研究遵循《赫尔辛基宣言》及其后续修订或相当的伦理标准。</p>
 <p><strong>参与同意：</strong>
-投稿前需对照源数据库治理和本地伦理要求确认。</p>
+武汉大学中南医院医学伦理委员会豁免了本研究获取个体知情同意的要求，因为本项回顾性研究仅对既有去标识化数据进行二次分析，不涉及直接接触或干预研究参与者。</p>
 <p><strong>数据可用性：</strong> MIMIC-IV 和 eICU-CRD
 可由完成相应培训和数据使用协议的认证用户通过 PhysioNet 获取 <span
 class="citation" data-cites="johnson2024mimiciv31 pollard2019eicu20">[<a
 href="#ref-johnson2024mimiciv31" role="doc-biblioref">13</a>, <a
 href="#ref-pollard2019eicu20"
 role="doc-biblioref">15</a>]</span>。汇总派生结果见正文和电子补充材料。</p>
-<p><strong>代码可用性：</strong> 公开分析代码记录转换契约。精确的 MIMIC
-来源转换参数属于衍生敏感工件，不纳入公共包；私有转换包的哈希和执行溯源均已记录，因此获授权用户可在受控环境中核验或复演冻结评估。投稿前仍需补充仓库
-URL 并取得机构发布批准。</p>
-<p><strong>作者贡献：</strong> 投稿前由作者补充。</p>
-<p><strong>AI 辅助工具使用：</strong> 初稿撰写阶段使用了
-Gemini，编辑修订、引文核查和格式审查阶段使用了
-Codex。投稿前，作者必须核验并对全部科学内容、分析、解释和最终文字负责。</p>
+<p><strong>代码可用性：</strong> 支持本研究的
+SQL、分析与图像生成代码、环境锁定文件和复现文档可在
+https://github.com/drhenrydeng8282/mimic_nsah_study
+获取。该仓库不包含患者级数据、凭据、受限查询输出或医院标识符。冻结 eICU
+评估所使用的精确 MIMIC 拟合转换包属于衍生敏感工件，不公开再分发；其
+SHA-256
+哈希和执行溯源已记录。独立完成认证的用户可使用所发布代码，在自己的授权环境内重新运行源数据工作流并生成所需转换。</p>
 <p><strong>报告规范：</strong> STROBE 和 RECORD 条目映射清单 <span
 class="citation" data-cites="vonelm2007strobe benchimol2015record">[<a
 href="#ref-vonelm2007strobe" role="doc-biblioref">16</a>, <a
@@ -677,8 +722,42 @@ Observational Routinely-collected health Data (RECORD) Statement</span>.
 PLoS Med 12:e1001885. <a
 href="https://doi.org/10.1371/journal.pmed.1001885">https://doi.org/10.1371/journal.pmed.1001885</a></div>
 </div>
-<div id="ref-english2025sahara" class="csl-entry" role="listitem">
+<div id="ref-mccormick2015strokecodes" class="csl-entry"
+role="listitem">
 <div class="csl-left-margin">18. </div><div
+class="csl-right-inline">McCormick N, Bhole V, Lacaille D, Avina-Zubieta
+JA (2015) <span class="nocase">Validity of Diagnostic Codes for Acute
+Stroke in Administrative Databases: A Systematic Review</span>. PLoS One
+10:e0135834. <a
+href="https://doi.org/10.1371/journal.pone.0135834">https://doi.org/10.1371/journal.pone.0135834</a></div>
+</div>
+<div id="ref-hsieh2021hemorrhagiccodes" class="csl-entry"
+role="listitem">
+<div class="csl-left-margin">19. </div><div
+class="csl-right-inline">Hsieh M-T, Huang K-C, Hsieh C-Y, et al (2021)
+<span class="nocase">Validation of ICD-10-CM Diagnosis Codes for
+Identification of Patients with Acute Hemorrhagic Stroke in a National
+Health Insurance Claims Database</span>. Clin Epidemiol 13:43–51. <a
+href="https://doi.org/10.2147/CLEP.S288518">https://doi.org/10.2147/CLEP.S288518</a></div>
+</div>
+<div id="ref-sonne2019sahcodes" class="csl-entry" role="listitem">
+<div class="csl-left-margin">20. </div><div
+class="csl-right-inline">Sonne A, Andersen JB, Rasmussen LS (2019) <span
+class="nocase">The positive predictive value of spontaneous subarachnoid
+hemorrhage diagnoses in the Danish National Patient Register</span>.
+Clin Epidemiol 11:323–331. <a
+href="https://doi.org/10.2147/CLEP.S197251">https://doi.org/10.2147/CLEP.S197251</a></div>
+</div>
+<div id="ref-roark2021sahcodes" class="csl-entry" role="listitem">
+<div class="csl-left-margin">21. </div><div
+class="csl-right-inline">Roark C, Wilson MP, Kubes S, et al (2021) <span
+class="nocase">Assessing the utility and accuracy of ICD10-CM
+non-traumatic subarachnoid hemorrhage codes for intracranial aneurysm
+research</span>. Learn Health Syst 5:e10257. <a
+href="https://doi.org/10.1002/lrh2.10257">https://doi.org/10.1002/lrh2.10257</a></div>
+</div>
+<div id="ref-english2025sahara" class="csl-entry" role="listitem">
+<div class="csl-left-margin">22. </div><div
 class="csl-right-inline">English SW, Delaney A, Fergusson DA, et al
 (2025) <span class="nocase">Liberal or Restrictive Transfusion Strategy
 in Aneurysmal Subarachnoid Hemorrhage</span>. N Engl J Med

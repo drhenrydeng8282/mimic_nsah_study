@@ -1,61 +1,65 @@
-bundle_version: "2.1"
+bundle_version: "2.7"
 stage: manuscript
 artifact_status: "NON_SUBMISSION_PENDING_UPSTREAM_GATES"
 artifacts:
   - role: reviewed_english_submission_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
-    version: "2026-08-10"
-    sha256: "ce10460b6c87bf8053aaa5184e79c3eb1f88bcd89bcd27b81984b12e85d74003"
+    version: "2026-08-28-record-completion"
+    sha256: "89a9089a2b63098ebad281db18c25440899467cae2593bd79a99bb0b5831f6d3"
   - role: aligned_chinese_reference_manuscript
     path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
-    version: "2026-08-10"
-    sha256: "f3b7ebaebbff327894dc90abb8856c9cd2cbca6b7d5ce146be97f49cd6ae766a"
+    version: "2026-08-28-record-completion"
+    sha256: "2d15476b07647030b124d8449fef65171966fd66ca7b83e54dd018f5b6c9d1b0"
   - role: electronic_supplementary_material
     path: dist/electronic_supplementary_material.md
-    version: "2026-08-10"
-    sha256: "15bb473d59abfa39993ce3dcdb5a6df282ff620443c303b3f346f5566e8a48c5"
+    version: "2026-08-28-current-submission-sequence"
+    sha256: "ce977890b3f6a2f8f0081a9a47d063e614ed02e8d82cbb9df4a26b61dbdf46f3"
   - role: bibliography
     path: dist/references.bib
-    version: "2026-08-04"
-    sha256: "098dfb1f386de8c5d25b85fe43d3b47b9db74473f09cb34ccc477d6471273466"
+    version: "2026-08-28-record-6.2-validation"
+    sha256: "060a17d74a61423bdb780fc86c650489af217327634287486912aa77e508fe2d"
   - role: citation_style
     path: dist/journal.csl
     version: "2026-07-16"
     sha256: "2f39b2c93cf7a90cb41c72a2945700c4d227ad233682d7fe843c77364a11ba82"
   - role: strobe_mapping
     path: dist/strobe_checklist.md
-    version: "2026-08-10"
-    sha256: "228ec3cc02d74f817db54239713bb7ad0541754f73afddf3d34105394f3e0382"
+    version: "2026-08-28-current-production-status"
+    sha256: "377c1fccff9b189f5935cc8ea6adcc0ddaeaf64816bc9b9e090879278f5ae633"
   - role: record_mapping
     path: dist/record_checklist.md
-    version: "2026-08-10"
-    sha256: "0bb3bbeb42642843cf7cc3ec205ab5dde6be0c1af5b7abc81fcc1bb80894d4e2"
+    version: "2026-08-28-record-completion"
+    sha256: "520e65b43606cc642996c4265a068b0725f69d64f004769a50b7b657b0d77c8b"
   - role: pdf_generation_manifest
     path: dist/pdf/generation-manifest.yaml
-    version: "2026-08-17-current-pdf-record"
-    sha256: "ce894e7f98906966c010a7264822efc18cfba1788be82fd82b87084874a9a8a2"
+    version: "2026-08-28-current-production-qa"
+    sha256: "b74f9d076178dc111f82d1e08701b9688eaf8162fc0cda14570a74c42f89ea71"
+  - role: docx_generator
+    path: scripts/convert_manuscript_to_docx.py
+    version: "2026-08-28"
+    sha256: "bd911d2ac2564195d45f46547d09fa4c9e0c90eedff03d6026e30f16b5d4effd"
   - role: editable_english_docx
     path: dist/docx/manuscript_non_traumatic_sah_phenotypes_en.docx
-    version: "2026-08-04"
-    sha256: "06192cb10201b4002b0bffaba8633febb78abb86748ce2b966ef5f6618af221f"
-    status: "stale_against_current_markdown_rebuild_before_upload"
+    version: "2026-08-28-current-production-render"
+    sha256: "f2f270de0551ebaade475e3454621b9024ccb4d9eb807db8db55868fb65ad86d"
+    status: "current_visual_pass"
   - role: english_non_submission_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
-    version: "2026-08-17"
-    sha256: "ce865827ca40829e594ccee0e3c0efe4d4ed5ad6b60284317637e44518446737"
-    status: "current_local_review_render_visual_pass_non_submission"
+    version: "2026-08-28-current-production-render"
+    sha256: "3c9c2935a2939a3f2b3d42763fd9b20634f7fad4bd42c4322f8bb1be97f30845"
+    status: "current_visual_pass"
   - role: chinese_reference_pdf
     path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
-    version: "2026-08-17"
-    sha256: "2dac4cda05ed283e89942e8ca76967784ef252f4c18d796610181cdf55bade09"
-    status: "current_local_reference_render_visual_pass"
+    version: "2026-08-28-current-production-render"
+    sha256: "a97e5669286ee7915ffaad069c84bf432fc3f73eb645a6e92f3fefc1d35f655d"
+    status: "current_visual_pass"
   - role: esm_non_submission_pdf
     path: dist/pdf/electronic_supplementary_material.pdf
-    version: "2026-08-17"
-    sha256: "2e55dd12127d9cd85233ab361c2d6e99fbff2acd02f8854b9f81d54acd30df56"
-    status: "current_local_review_render_visual_pass_non_submission"
+    version: "2026-08-28-current-production-render"
+    sha256: "fa465b3edb4f6afb9ae8bebd57dc21a16e5fd276bd2af86ab7bf8d4421e2bca8"
+    status: "current_visual_pass"
   - role: strobe_pdf
     path: dist/pdf/strobe_checklist.pdf
-    version: "2026-08-17"
-    sha256: "4e975abe1a7ae92ec2aa93d96743178a052368327fb244c57c31d9c860064133"
-    status: "current_local_review_render_visual_pass"
+    version: "2026-08-28-current-production-render"
+    sha256: "eda46a532cc7497081731b6d4663777246e8325698799d63f154eadbe545b82b"
+    status: "current_visual_pass"

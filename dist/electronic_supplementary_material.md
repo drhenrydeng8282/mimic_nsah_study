@@ -4,15 +4,17 @@ Journal: Intensive Care Medicine
 
 Article title: Early physiological phenotypes and outcomes in critically ill adults with non-traumatic subarachnoid hemorrhage
 
-Authors: [Pending author confirmation]
+Authors: Bin Deng, MD¹†; Muhammad Ehsan²†; Li He, MD¹; Wenwen Wu, PhD³‡; Zhiyong Peng, MD, PhD¹‡
 
-Affiliations: [Pending author confirmation]
+Affiliations: ¹ Department of Critical Care Medicine, Zhongnan Hospital of Wuhan University, 169 Donghu Road, Wuchang District, Wuhan, Hubei 430071, China; ² Department of Neurosurgery, Zhongnan Hospital of Wuhan University, 169 Donghu Road, Wuchang District, Wuhan, Hubei 430071, China; ³ School of Public Health, Hubei University of Medicine, 30 Renmin South Road, Shiyan, Hubei 442000, China.
 
-Corresponding author: [Pending author confirmation]
+Author notes: † Bin Deng and Muhammad Ehsan contributed equally and share first authorship. ‡ Co-corresponding authors.
 
-Email: [Pending author confirmation]
+Corresponding author: Zhiyong Peng; co-corresponding author: Wenwen Wu
 
-This is a non-submission draft until the author metadata above and the institutional ethics, funding, conflict-of-interest, contribution, repository-release, and AI-disclosure statements have been confirmed.
+Email: pengzy5&#64;hotmail.com; wuwenwen108&#64;126.com
+
+The author metadata and order, CRediT roles, institutional ethics approval and informed-consent waiver, funding and competing-interest declarations, and AI-disclosure statements have been confirmed and are recorded in the main manuscript. The author-supplied declarations state that the study received no funding and that the authors have no relevant financial or non-financial interests to disclose. RECORD 1.2/6.2/7.1/22.1 and the local release content are complete, so repository synchronization and tag/release creation can proceed. Journal upload remains pending regeneration of the submission files and independent rereview.
 
 This Electronic Supplementary Material (ESM) accompanies the Intensive Care Medicine-style main manuscript. It provides cohort algorithms, code lists, variable mappings, extended tables, sensitivity analyses, supplementary figures, and reproducibility details.
 

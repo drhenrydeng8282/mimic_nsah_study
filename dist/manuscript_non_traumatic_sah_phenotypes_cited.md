@@ -7,6 +7,26 @@ reference-section-title: References
 
 # Early physiological phenotypes and outcomes in critically ill adults with non-traumatic subarachnoid hemorrhage
 
+**Authors:** Bin Deng, MD¹†; Muhammad Ehsan²†; Li He, MD¹; Wenwen Wu, PhD³‡; Zhiyong Peng, MD, PhD¹‡
+
+¹ Department of Critical Care Medicine, Zhongnan Hospital of Wuhan University, 169 Donghu Road, Wuchang District, Wuhan, Hubei 430071, China
+
+² Department of Neurosurgery, Zhongnan Hospital of Wuhan University, 169 Donghu Road, Wuchang District, Wuhan, Hubei 430071, China
+
+³ School of Public Health, Hubei University of Medicine, 30 Renmin South Road, Shiyan, Hubei 442000, China
+
+† Bin Deng and Muhammad Ehsan contributed equally and share first authorship.
+
+‡ Co-corresponding authors.
+
+**Correspondence:** Zhiyong Peng, Department of Critical Care Medicine, Zhongnan Hospital of Wuhan University, 169 Donghu Road, Wuchang District, Wuhan, Hubei 430071, China; email: pengzy5&#64;hotmail.com. Wenwen Wu, School of Public Health, Hubei University of Medicine, 30 Renmin South Road, Shiyan, Hubei 442000, China; email: wuwenwen108&#64;126.com.
+
+**ORCID iDs:** Bin Deng, [0000-0002-6110-399X](https://orcid.org/0000-0002-6110-399X); Muhammad Ehsan, [0009-0007-1379-2536](https://orcid.org/0009-0007-1379-2536); Li He, [0000-0002-6155-5195](https://orcid.org/0000-0002-6155-5195); Wenwen Wu, [0000-0002-7465-6606](https://orcid.org/0000-0002-7465-6606); Zhiyong Peng, [0000-0002-3873-9607](https://orcid.org/0000-0002-3873-9607).
+
+**Author contributions:** Bin Deng: Conceptualization, Methodology, Software, Formal analysis, Data curation, Visualization, Writing - original draft, Project administration. Muhammad Ehsan: Methodology, Validation, Investigation, Writing - original draft, Writing - review & editing. Li He: Validation, Investigation, Writing - review & editing. Wenwen Wu: Methodology, Validation, Supervision, Writing - review & editing. Zhiyong Peng: Conceptualization, Methodology, Resources, Supervision, Project administration, Writing - review & editing.
+
+**Acknowledgements:** None.
+
 ## Take-home message
 
 Among eligible ICU stays with non-traumatic subarachnoid hemorrhage, a stable working three-cluster resolution of eight 0-48 h physiological measures yielded groups with stepwise observed hospital mortality. Frozen MIMIC assignment in eICU preserved crude mortality ordering; de novo eICU clustering showed moderate, not exact, partition agreement. The adjusted anemia-mortality association depended on whether clustering included hemoglobin.
@@ -19,7 +39,7 @@ To derive data-driven 0-48 h neuro-systemic physiological phenotypes in critical
 
 ### Methods
 
-This post-outcome exploratory analysis included 1,186 MIMIC-IV 3.1 ICU stays from 1,173 patients and 843 eICU-CRD 2.0 patients. Eight 0-48 h variables underwent transformation, imputation, standardization, PCA, and K-means. A post-outcome-access, outcome-masked reassessment compared K=2-5 using internal metrics, cluster size, grouped bootstrap, and seed stability. K=3 was retained as a working, not uniquely optimal, resolution; mortality was neither an input nor a label-ordering variable. Logistic associations and hemoglobin-free re-derivation were exploratory. Deaths during ascertainment precluded landmark prediction. Frozen MIMIC transforms and centroids assigned eICU phenotypes.
+This post-outcome exploratory analysis included 1,186 MIMIC-IV 3.1 ICU stays from 1,173 patients (United States, 2008-2022) and 843 eICU-CRD 2.0 patients (United States, 2014-2015). Eight 0-48 h variables underwent transformation, imputation, standardization, PCA, and K-means. A post-outcome-access, outcome-masked reassessment compared K=2-5 using metrics, cluster size, grouped bootstrap, and seed stability. K=3 was retained as a working, non-unique resolution; mortality was neither an input nor a label-ordering variable. Logistic and hemoglobin-free analyses were exploratory. Deaths during ascertainment precluded landmark prediction. Frozen MIMIC rules assigned eICU phenotypes.
 
 ### Results
 
@@ -43,11 +63,11 @@ Unsupervised analyses have identified clinically distinct subgroups in sepsis an
 
 ### Study design and data sources
 
-We performed a retrospective cohort study using two de-identified, credentialed-access ICU databases: MIMIC-IV version 3.1, covering admissions during 2008-2022 [@johnson2023mimiciv; @johnson2024mimiciv31], and eICU-CRD version 2.0, covering 2014-2015 [@pollard2018eicu; @pollard2019eicu20]. Both versioned resources are distributed through PhysioNet [@johnson2024mimiciv31; @pollard2019eicu20]. MIMIC-IV was the derivation cohort; eICU-CRD was used for exploratory frozen transport of the MIMIC-derived phenotype-assignment rule. Database access followed the required training and data-use agreements. The protocol and statistical analysis plan were reconstructed after outcome access, so all analyses are exploratory. The final consent-waiver language remains subject to source-database governance and local ethics review. Reporting was structured with reference to STROBE and RECORD guidance [@vonelm2007strobe; @benchimol2015record], with separate checklist mappings.
+We performed a retrospective cohort study using two de-identified, credentialed-access ICU databases: MIMIC-IV version 3.1, covering admissions during 2008-2022 [@johnson2023mimiciv; @johnson2024mimiciv31], and eICU-CRD version 2.0, covering 2014-2015 [@pollard2018eicu; @pollard2019eicu20]. Both versioned resources are distributed through PhysioNet [@johnson2024mimiciv31; @pollard2019eicu20]. MIMIC-IV was the derivation cohort; eICU-CRD was used for exploratory frozen transport of the MIMIC-derived phenotype-assignment rule. Database access followed the required training and data-use agreements. The protocol and statistical analysis plan were reconstructed after outcome access, so all analyses are exploratory. Reporting was structured with reference to STROBE and RECORD guidance [@vonelm2007strobe; @benchimol2015record], with separate checklist mappings.
 
 ### Cohort
 
-Adults admitted to an ICU with NSAH were eligible if ICU length of stay was at least 24 h and no more than two of eight core physiological variables were missing. In MIMIC, the analysis unit was one ICU stay per hospital admission; a patient could contribute more than one admission, and resampling was grouped by `subject_id`. MIMIC patients were identified using ICD-9 code 430 or ICD-10 I60.x codes. For each eligible admission, only the first ICU stay was retained. Admissions with traumatic subarachnoid hemorrhage evidence or at least 5 units of red blood cells recorded within 24 h of ICU admission were excluded. The transfusion threshold was study specific rather than a validated definition; an include-all MIMIC sensitivity analysis added no otherwise eligible cases. In eICU, ICD-9 code 430, admission diagnosis text, or diagnosis table entries identified candidate NSAH, and only the first ICU stay per unique patient was retained. Traumatic cases were excluded, but no red-cell threshold was applied because eICU transfusion units were heterogeneous. Neither database-specific identification algorithm was formally validated against manual chart review.
+Adults admitted to an ICU with NSAH were eligible if ICU length of stay was at least 24 h and no more than two of eight core physiological variables were missing. In MIMIC, the analysis unit was one ICU stay per hospital admission; a patient could contribute more than one admission, and resampling was grouped by `subject_id`. MIMIC patients were identified using ICD-9 code 430 or ICD-10 I60.x codes. For each eligible admission, only the first ICU stay was retained. Admissions with traumatic subarachnoid hemorrhage evidence or at least 5 units of red blood cells recorded within 24 h of ICU admission were excluded. The transfusion threshold was study specific rather than a validated definition; an include-all MIMIC sensitivity analysis added no otherwise eligible cases. In eICU, ICD-9 code 430, admission diagnosis text, or diagnosis table entries identified candidate NSAH, and only the first ICU stay per unique patient was retained. Traumatic cases were excluded, but no red-cell threshold was applied because eICU transfusion units were heterogeneous. Published validation evidence shows that the accuracy of ICD-9/ICD-10 SAH codes varies across settings and diagnosis positions, and that location-specific ICD-10-CM codes require caution for active aneurysmal SAH or aneurysm-location inference [@mccormick2015strokecodes; @hsieh2021hemorrhagiccodes; @sonne2019sahcodes; @roark2021sahcodes]. These codes therefore served as candidate-identification rules rather than a database-specific diagnostic reference standard. Neither database-specific identification algorithm was formally validated against manual chart review.
 
 ### Variables and preprocessing
 
@@ -61,9 +81,13 @@ The exploratory eICU assessment followed a frozen-transport design. MIMIC-derive
 
 ### Outcomes and statistical analysis
 
-The primary outcome was in-hospital mortality. Secondary outcomes included ICU mortality and length of stay. Early anemia, defined as a hemoglobin nadir <10 g/dL during 0-48 h, and red blood cell transfusion were exploratory variables. Because death or discharge could occur during the feature window, mortality analyses are descriptive associations rather than prognosis from a 48 h landmark.
+The primary outcome was in-hospital mortality. Secondary outcomes included ICU mortality and length of stay. Participants were observed from ICU admission until hospital discharge or in-hospital death; no post-discharge follow-up was available. Early anemia, defined as a hemoglobin nadir <10 g/dL during 0-48 h, and red blood cell transfusion were exploratory variables. Because death or discharge could occur during the feature window, mortality analyses are descriptive associations rather than prognosis from a 48 h landmark.
 
 The implemented exploratory logistic model included phenotype, age, sex, admission type, NSAH evidence level, aneurysm diagnosis, and early anemia. This formula was frozen after outcome access. A separate process-of-care model added same-window treatment variables and two etiology indicators that encoded the same information; it was retained for audit and not interpreted. Because minimum hemoglobin informed both phenotype assignment and anemia status, a post hoc exploratory sensitivity analysis re-derived phenotypes without hemoglobin and repeated the anemia model. Tests were two-sided and P values were unadjusted for multiplicity; interpretation emphasized estimates and confidence intervals. Regression confidence intervals used stay-level model covariance and were not clustered by `subject_id`. Other sensitivity analyses included complete-case, a higher-specificity etiologic-evidence subgroup, ICU stay >=48 h, 0-24 h, INR-free, K=4, and 200 subject-grouped bootstrap analyses. The etiologic-evidence subgroup included nonspecific ICD-9 code 430 and was not a validated aSAH phenotype. Hospital dependence in eICU was assessed with a 2,000-replicate cluster bootstrap and leave-one-hospital-out analysis.
+
+### Use of artificial intelligence-assisted tools
+
+Google Gemini and OpenAI Codex were used as assistive tools during study and manuscript preparation. Gemini assisted with the initial analysis and manuscript-drafting workflow. Codex assisted with development and review of analytical and reproducibility code and documentation, execution orchestration, editorial revision, citation-metadata cross-checking, and formatting. All study-design, analytical, interpretive, and reporting decisions were made or explicitly approved by the authors. The authors reviewed and revised every AI-assisted code change, numerical result, citation, interpretation, and passage incorporated into this work and accept full responsibility for the work's accuracy, originality, and integrity. AI tools were not listed as authors or used as sources of scientific evidence. For the governed analyses reported here, restricted patient-level processing remained within the authorized environment; the external AI-assisted workflow used non-restricted code and documentation and aggregate, non-patient-level results, and did not receive clinical notes, credentials, or the derived-sensitive transform bundle. No generative AI was used to create or alter submitted figures; figures were generated from aggregate, non-patient-level results using deterministic Python/Matplotlib code.
 
 ## Results
 
@@ -122,23 +146,19 @@ This study has limitations. The protocol and SAP were reconstructed after outcom
 
 Among ICU stays lasting at least 24 h with adequate feature availability, a stable working three-cluster resolution separated early NSAH courses with graded observed in-hospital mortality; K=2 remained an admissible alternative resolution. Frozen eICU assignment produced the same crude mortality order, with moderate but incomplete de novo partition agreement and ordered APACHE IVa severity. The anemia estimate changed when hemoglobin was removed from phenotype derivation. Prospective, time-anchored studies are needed before clinical use; these data do not estimate treatment effects.
 
-## Declarations
+## Statements and Declarations
 
-**Funding:** To be completed by authors before submission.
+**Funding:** No funding was received for conducting this study.
 
-**Conflicts of interest:** To be completed by authors before submission.
+**Competing Interests:** The authors have no relevant financial or non-financial interests to disclose.
 
-**Ethics approval:** MIMIC-IV and eICU-CRD are de-identified, credentialed-access research databases [@johnson2024mimiciv31; @pollard2019eicu20]. Database access was obtained after required training and data-use agreements. Local ethics documentation should be completed according to the submitting institution and target journal requirements.
+**Ethics approval:** MIMIC-IV and eICU-CRD are de-identified, credentialed-access research databases [@johnson2024mimiciv31; @pollard2019eicu20]. Database access was obtained after required training and data-use agreements. This retrospective secondary analysis was approved by the Medical Ethics Committee, Zhongnan Hospital of Wuhan University (approval No. 2026298K; 19 August 2026). The study was conducted in accordance with the Declaration of Helsinki and its later amendments or comparable ethical standards.
 
-**Consent to participate:** To be confirmed against source database governance and local ethics requirements before submission.
+**Consent to participate:** The Medical Ethics Committee, Zhongnan Hospital of Wuhan University, waived the requirement for individual informed consent because this retrospective study involved secondary analysis of pre-existing de-identified data and no direct participant contact or intervention.
 
 **Data availability:** MIMIC-IV and eICU-CRD are available through PhysioNet to credentialed users who complete required training and data-use agreements [@johnson2024mimiciv31; @pollard2019eicu20]. Derived aggregate outputs are included in the manuscript and Electronic Supplementary Material.
 
-**Code availability:** Public analysis code documents the transform contract. Exact MIMIC-derived transform parameters are treated as a derived-sensitive artifact and are not included in this public package; the private bundle hash and execution provenance are recorded so an authorized user can audit or replay the frozen evaluation in a controlled environment. Repository URL and institutional release approval must be completed before submission.
-
-**Author contributions:** To be completed by authors before submission.
-
-**Use of AI-assisted tools:** Gemini was used during initial manuscript drafting, and Codex was used for editorial revision, citation checking, and formatting review. The authors must verify and take responsibility for all scientific content, analyses, interpretation, and final wording before submission.
+**Code availability:** The SQL, analysis and figure-generation code, environment lock, and reproducibility documentation supporting this study are available at https://github.com/drhenrydeng8282/mimic_nsah_study. The repository contains no patient-level data, credentials, restricted query outputs, or hospital identifiers. The exact MIMIC-fitted transform bundle used for the frozen eICU evaluation is treated as a derived-sensitive artifact and is not publicly redistributed; its SHA-256 hash and execution provenance are recorded. Independently credentialed users can rerun the source-data workflow and generate the required transform within their own authorized environment using the released code.
 
 **Reporting guideline:** STROBE and RECORD checklist mappings [@vonelm2007strobe; @benchimol2015record] will be submitted as Electronic Supplementary Material.
 

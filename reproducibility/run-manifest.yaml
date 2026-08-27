@@ -79,4 +79,4 @@ known_gaps:
   - "K=2 and K=3 both meet the frozen structural rules; K=3 remains a working clinical resolution rather than a uniquely optimal solution."
   - "Manual-chart diagnostic validation was not available; misclassification remains a limitation."
   - "Final author/institution disclosure approval is required before public journal release."
-  - "Author/ethics/declaration metadata and the journal-preferred editable DOCX remain incomplete; current local-review PDFs were rebuilt on 2026-08-17."
+  - "Author metadata, CRediT roles, funding/competing-interest declarations, institutional ethics approval, individual informed-consent waiver, Helsinki-compliance wording, observation-period reporting, and RECORD 1.2/6.2/7.1/22.1 are complete in the local sources. Institutional clarification that the 19 August 2026 approval covers analyses initiated before that date remains pending. The 2026-08-18 DOCX/PDF artifacts predate the 2026-08-28 manuscript/checklist update and must be regenerated; final all-author review and independent rereview remain incomplete. Repository synchronization and final tag/release creation can now proceed."

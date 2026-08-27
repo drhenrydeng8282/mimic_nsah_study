@@ -90,13 +90,17 @@ def test_issue_register_uses_canonical_finding_fields() -> None:
         assert finding["domain"] in valid_domains, finding["id"]
 
 
-def test_public_release_approval_is_explicitly_blocked() -> None:
+def test_public_release_approval_records_scope_and_limits() -> None:
     governance = load_yaml("reproducibility/governance-status.yaml")
 
     assert governance["public_aggregate_release_status"] == (
-        "BLOCKED_PENDING_AUTHOR_INSTITUTION_APPROVAL"
+        "AUTHOR_APPROVED_PUBLIC_AGGREGATE_SCOPE"
     )
-    assert governance["approval_recorded"] is False
+    assert governance["approval_recorded"] is True
+    assert governance["approval_date"] == "2026-08-18"
+    assert "corresponding author" in governance["approval_basis"].lower()
+    assert "no patient-level data" in governance["approval_scope"].lower()
+    assert governance["institutional_approval_status"].startswith("NOT_ASSERTED")
 
 
 def test_pdf_generation_manifest_binds_outputs_to_current_sources() -> None:
@@ -121,7 +125,7 @@ def test_manuscript_scopes_available_validation_evidence() -> None:
         encoding="utf-8"
     )
 
-    assert "Frozen MIMIC transforms and centroids assigned eICU phenotypes." in english
+    assert "Frozen MIMIC rules assigned eICU phenotypes." in english
     assert "without fitting, tuning, or recalibration on eICU data" in english
     assert "stable phenotypes" not in english
     assert "overall partition stability" in english

@@ -1,5 +1,5 @@
 review_run_id: "MR-20260724T120911+0800-418f7e0"
-register_status: "k_selection_reconciled_render_and_independent_rereview_pending"
+register_status: "ethics_timeline_and_independent_rereview_pending"
 issues:
   - id: "REV-20260724-001"
     severity: blocking
@@ -77,15 +77,15 @@ issues:
     domain: governance
     artifact: reproducibility/governance-status.yaml
     location: public aggregate release approval
-    evidence: "The public repository contains aggregate outputs, while author/institution disclosure approval is not recorded."
+    evidence: "The public repository contains aggregate outputs; a dated author disclosure-approval record is now present."
     risk: "Repository visibility could be misread as documented disclosure authorization."
-    recommended_action: "Record the observed public state and keep release blocked until approval evidence is supplied by the responsible institution/authors."
+    recommended_action: "Retain the dated author approval record, verify repository synchronization, and obtain separate institutional approval only if the responsible institution requires it."
     owner: authors and institution
     verification: "A dated approval record is added and the governance gate is independently rerun."
-    status: open
-    closure_evidence: null
-    closed_by: null
-    closed_at: null
+    status: resolved
+    closure_evidence: "On 2026-08-18, the corresponding author confirmed on behalf of all authors that the current public manuscript, ESM, figures, and code-repository scope contains no restricted data, had undergone aggregate disclosure-risk review, and was approved for public release. DATA_GOVERNANCE.md and reproducibility/governance-status.yaml record the approval and its limits."
+    closed_by: corresponding author on behalf of all authors
+    closed_at: "2026-08-18"
   - id: "REV-20260724-006"
     severity: major
     gate_effect: blocks_ready
@@ -100,7 +100,7 @@ issues:
     owner: submission manager
     verification: "Generation manifest hashes match current sources/outputs and visual inspection records no rendering defect."
     status: resolved
-    closure_evidence: "All four PDFs were rebuilt from the current 2026-08-10 Markdown and figure sources on 2026-08-17. The generation manifest binds current source, resolved-intermediate, and output hashes; all 51 pages passed visual inspection, citation/text checks, and embedded-font checks."
+    closure_evidence: "The editable English DOCX and all four PDFs were rebuilt from the current 2026-08-28 sources. The generation manifest binds current source, script, resolved-intermediate, and output hashes; all 13 rendered DOCX pages and all 55 PDF pages passed visual inspection, citation/text checks, and embedded-font checks."
     closed_by: codex
     closed_at: "2026-08-17"
   - id: "REV-20260725-007"
@@ -120,3 +120,37 @@ issues:
     closure_evidence: "Plan 21d30f6a... and script 947374fc... were executed on 2026-07-25. K=2 and K=3 were admissible; K=4-5 failed frozen rules. The revised package states that outcome masking cannot restore prospective blinding and that K=2 remains an admissible alternative."
     closed_by: authorized analyst
     closed_at: "2026-07-25"
+  - id: "REV-20260817-008"
+    severity: major
+    gate_effect: blocks_ready
+    confidence: high
+    stage: manuscript_review
+    domain: reporting
+    artifact: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
+    location: Methods / Use of artificial intelligence-assisted tools
+    evidence: "ICM requires substantive LLM use to be documented in Methods when Methods exists. Repository records show Gemini-assisted initial analysis/manuscript drafting and broader Codex assistance with code, execution orchestration, reproducibility documentation, citations, editing, and formatting; the prior declaration reported only drafting/editorial uses and did not state the restricted-data or figure-generation boundaries."
+    risk: "Incomplete or inaccurate AI disclosure, an unverified categorical data-boundary claim, or ambiguity about AI-generated figures could create editorial, authorship-accountability, copyright, and PhysioNet-governance concerns."
+    recommended_action: "All-author factual confirmation was recorded through the corresponding author on 2026-08-18, and the current DOCX/PDF outputs were regenerated on 2026-08-28. Before closure, retain the full Methods disclosure, reconcile it with the submission portal and cover letter, and complete independent review."
+    owner: all authors and corresponding authors
+    verification: "Every checkbox in reproducibility/ai-use-audit.md is confirmed; the author checklist, final manuscript, submission portal, and cover letter use consistent wording; regenerated DOCX/PDF pass review."
+    status: open
+    closure_evidence: null
+    closed_by: null
+    closed_at: null
+  - id: "REV-20260828-009"
+    severity: major
+    gate_effect: blocks_ready
+    confidence: high
+    stage: submission
+    domain: governance
+    artifact: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
+    location: Statements and Declarations / Ethics approval
+    evidence: "The institutional approval is dated 19 August 2026, while repository provenance records analyses initiated before that date. ICM states that retrospective ethics approval usually cannot be obtained when approval was not granted before study commencement and leaves peer-review consideration to editorial discretion."
+    risk: "Without institutional clarification, the editor may question whether approval No. 2026298K validly covers the completed retrospective secondary analyses."
+    recommended_action: "Ask the responsible ethics office to confirm in writing that approval No. 2026298K covers the retrospective secondary analyses initiated before the approval date; retain the signed approval and any clarification for editorial verification. Do not describe the approval as prospective unless the institution confirms that status."
+    owner: corresponding author and responsible ethics office
+    verification: "A written institutional clarification is retained and the manuscript/cover letter wording, if any, matches that determination."
+    status: open
+    closure_evidence: null
+    closed_by: null
+    closed_at: null

@@ -23,6 +23,31 @@
 > alignment defect in the de novo eICU comparison; the current ARI is 0.605 rather
 > than -0.0017. Corrected APACHE IVa aggregates are also now available. Any contrary
 > statement below is retained only as historical review evidence and is not current.
+>
+> **Third post-review update, 2026-08-27:** The author-supplied institutional ethics
+> approval (Medical Ethics Committee, Zhongnan Hospital of Wuhan University; approval
+> No. 2026298K; 19 August 2026) and individual informed-consent waiver are now entered
+> in both manuscript sources. Earlier statements that ethics wording remained open are
+> historical only. The revised sources and STROBE/RECORD checklists require regeneration,
+> final author review, and fresh independent rereview; the journal-upload package remains
+> NOT READY.
+>
+> **Fourth post-review update, 2026-08-28:** Author contributions and acknowledgements
+> were moved to the title page, the Statements and Declarations headings were aligned
+> to ICM wording, Helsinki-compliance and observation-period statements were added,
+> and STROBE item 14c was closed. RECORD 1.2/6.2/7.1/22.1 are now complete in the
+> local sources, including four verified code-validation records and the final repository
+> URL. Repository synchronization and the final tag/release can proceed. Institutional
+> clarification that approval No. 2026298K covers
+> analyses initiated before 19 August 2026 remains an open ethics gate.
+>
+> **Fifth post-review update, 2026-08-28:** The current English DOCX was rebuilt
+> through `scripts/convert_manuscript_to_docx.py`, and the English, Chinese, ESM,
+> and STROBE PDFs were rebuilt through `scripts/convert_manuscript_to_pdf.py`.
+> All 13 rendered DOCX pages and all 55 PDF pages passed visual and structural QA.
+> Production regeneration is therefore complete; ethics-timeline clarification,
+> repository synchronization/tag creation, final checklist page-number mapping,
+> final all-author review, and fresh independent rereview remain open.
 
 **Scientific-content verdict:** READY
 
@@ -36,7 +61,7 @@
 
 ## Scope and decision boundary
 
-This review focused on Purpose, Methods, and Conclusion in the English and Chinese cited manuscripts, with Results, ESM, frozen analysis evidence, and code inspected where needed to test consistency. `READY` means that no open blocking or major scientific-content finding remains in the reviewed manuscript package. It does not mean the journal upload package is ready: author metadata, institutional ethics wording, declarations, disclosure approval, editable production files, and final visual inspection remain open under REV-007.
+This review focused on Purpose, Methods, and Conclusion in the English and Chinese cited manuscripts, with Results, ESM, frozen analysis evidence, and code inspected where needed to test consistency. `READY` means that no open blocking or major scientific-content finding remained in the package reviewed on 2026-07-23. It did not mean the journal upload package was ready. The author metadata, institutional ethics/consent wording, declarations, and disclosure approval cited as open at that time have subsequently been completed; the current upload blockers are identified in the dated updates above and in `submission_manifest.md`.
 
 Not assessed in this review were patient-level chart validation, a new authorized MIMIC/eICU rerun, subject-clustered regression re-estimation, hospital-clustered eICU uncertainty, cluster-specific bootstrap Jaccard summaries not present in the public aggregate package, and final DOCX/PDF typography.
 

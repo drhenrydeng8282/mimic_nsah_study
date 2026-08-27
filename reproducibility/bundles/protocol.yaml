@@ -11,5 +11,5 @@ artifacts:
     sha256: "d32cc1ebd2f62d6bb8000f185ffbe864f88023ca8a4d4d1ebb85d3f146d03354"
   - role: deviation_log
     path: reproducibility/deviation-log.md
-    version: "review-20260725"
-    sha256: "a5b80572f1e7b9e58fc7dcab43c8d04a9a2c4a48ee86e4553de5a5289109a331"
+    version: "review-20260818-nsah-audit"
+    sha256: "d5cdcbbb7c67645e241b76fb834d26c92d46f4726f4f9f8159ffc0260a739f99"

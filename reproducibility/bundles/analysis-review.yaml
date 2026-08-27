@@ -1,11 +1,11 @@
-bundle_version: "1.2"
+bundle_version: "1.5"
 stage: analysis_review
-review_status: "remediation_complete_pending_independent_rereview"
+review_status: "pending_ethics_timeline_clarification_and_independent_rereview"
 artifacts:
   - role: original_freeze_validation
     path: reproducibility/freeze-validation.md
-    version: "2026-08-10-eicu-rerun"
-    sha256: "171344958e3fe1c5da668b57199c3c725be736e6b94f34ebb2ee13aa57bebda0"
+    version: "2026-08-28-record-completion-submission-gates"
+    sha256: "760bc7383a1bbc88c8d49071445f89b067f41c7be925c426f673e4597805864d"
   - role: canonical_frozen_results
     path: reproducibility/canonical-results.yaml
     version: "2026-08-10-eicu-rerun"
@@ -17,8 +17,8 @@ artifacts:
     status: "superseded_noncanonical_current_working_tree_copy"
   - role: current_issue_register
     path: reproducibility/issue-register.yaml
-    version: "2026-08-17-pdf-issue-closed"
-    sha256: "ec9577d747c544fcbbc13a471c8aecbd1287a50e39db5b9cda9c91da37ea721d"
+    version: "2026-08-28-ethics-timeline-issue-recorded"
+    sha256: "519b7db034ae484a3ff73cf7d9dba24533c827f0cba10c03c3c0bf85e002a593"
   - role: outcome_masked_k_robustness_results
     path: reproducibility/k-robustness-results.yaml
     version: "2026-07-25"

@@ -33,7 +33,7 @@ Source: Official STROBE cohort-study checklist, verified against the STROBE webs
 | 13c | Consider use of a flow diagram | Main manuscript Fig. 1 | Addressed |
 | 14a | Give characteristics of study participants | Results; ESM Tables S8–S9 and S11 | Addressed |
 | 14b | Indicate number with missing data for each variable | ESM Table S6 | Addressed |
-| 14c | Summarize follow-up time | ESM Table S8 includes length of stay; the primary outcome is descriptive same-hospital mortality, not a landmark time-to-event estimand | Partly addressed |
+| 14c | Summarize follow-up time | Methods, Outcomes and statistical analysis: observation from ICU admission until hospital discharge or in-hospital death, with no post-discharge follow-up; ESM Table S8 reports length of stay | Addressed |
 | 15 | Report outcome event numbers or summary measures | Results; ESM Tables S8, S11, and S13–S15 | Addressed |
 | 16a | Give unadjusted and adjusted estimates with precision | Results; ESM Tables S10 and S14 | Addressed |
 | 16b | Report category boundaries for categorized continuous variables | Methods; ESM variable definitions | Addressed |
@@ -43,14 +43,14 @@ Source: Official STROBE cohort-study checklist, verified against the STROBE webs
 | 19 | Discuss limitations and direction/magnitude of potential bias | Discussion, limitations, including post-outcome specification, outcome-window overlap, multiplicity, repeated admissions, and external missingness | Addressed |
 | 20 | Give cautious overall interpretation | Discussion and Conclusion | Addressed |
 | 21 | Discuss generalisability | Discussion, limitations | Addressed |
-| 22 | Give source of funding and role of funders | Declarations | Needs author completion |
+| 22 | Give source of funding and role of funders | Declarations: no funding was received and there was no sponsor role | Addressed |
 
-## Author Completion Items
+## Completion Status
 
-- Confirm local ethics/IRB wording for analysis of de-identified public databases.
-- Complete funding statement.
-- Complete conflicts of interest.
-- Complete author contributions.
-- Confirm final code and data availability statements.
-- Render the final references with Pandoc/citeproc and visually verify numbering, DOI links, and typography.
-- Review the companion `record_checklist.md` and resolve its partial/open items.
+- [x] Institutional ethics approval and individual informed-consent waiver are recorded in both manuscript sources (Medical Ethics Committee, Zhongnan Hospital of Wuhan University; approval No. 2026298K; 19 August 2026).
+- [x] Funding, sponsor-role, competing-interest, author-contribution, and acknowledgement statements are complete; author contributions and acknowledgements are placed on the title page in accordance with ICM instructions.
+- [x] The companion `record_checklist.md` has been updated for confirmed database access and the recorded repository URL.
+- [x] The final code-repository URL is confirmed as `https://github.com/drhenrydeng8282/mimic_nsah_study`.
+- [ ] After all local manuscript/checklist items are complete and before upload, the author will synchronize the disclosure-cleared submission release to that repository and create the corresponding immutable tag/release; record any applicable institutional release approval.
+- [x] The STROBE PDF was regenerated from the 2026-08-28 manuscript/checklist source and passed visual QA.
+- [ ] Add final page-number mapping and obtain final all-author review before upload.

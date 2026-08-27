@@ -1,8 +1,9 @@
-manifest_version: "1.4"
-generated_on: "2026-08-17"
-source_revision_on: "2026-08-10"
-status: "CURRENT_LOCAL_QA_PASS_NON_SUBMISSION"
+manifest_version: "1.8"
+generated_on: "2026-08-28"
+source_revision_on: "2026-08-28"
+status: "CURRENT_BUILD_VISUAL_QA_PASS_NOT_SUBMISSION_READY"
 stale_against_current_sources: false
+build_note: "The editable English DOCX, English and Chinese manuscript PDFs, ESM PDF, STROBE PDF, RECORD PDF, and resolved HTML were regenerated from the current sources. Production QA passed; independent rereview and external author/institutional actions remain submission gates."
 target:
   journal: "Intensive Care Medicine"
   article_type: "Original Paper"
@@ -17,11 +18,20 @@ toolchain:
   markdown: "Python-Markdown 3.10.2"
   pdf_inspection: "Poppler pdfinfo/pdftoppm 26.05.0; pdfplumber 0.11.9; pypdf 6.10.0"
   render_script: scripts/convert_manuscript_to_pdf.py
-  render_script_sha256: "6268e413b233419d2688e92414fdd3c556259f5f5d49627a311e0ba61fc649ad"
+  render_script_sha256: "f7ba8836359dc535abd105c2e3972ab01c8423b943db879b0d4b0b583f892c8c"
   render_command: "uv run --offline --python 3.12.9 --with-requirements reproducibility/requirements-bigquery.lock python scripts/convert_manuscript_to_pdf.py"
+  docx_script: scripts/convert_manuscript_to_docx.py
+  docx_script_sha256: "bd911d2ac2564195d45f46547d09fa4c9e0c90eedff03d6026e30f16b5d4effd"
+  docx_command: "python scripts/convert_manuscript_to_docx.py"
+  docx_python: "Python 3.12.13 (workspace bundled runtime)"
+  docx_visual_renderer: "Bundled LibreOffice via documents/render_docx.py"
+  combined_script: scripts/generate_pdfs_and_docx.sh
+  combined_script_sha256: "4b761b32069f5e28d24248bc4803a945b212a40950bbd34a30482ddd6bbc2fe0"
+  combined_command: "./scripts/generate_pdfs_and_docx.sh"
   citation_warnings: none
+  nonblocking_runtime_warning: "uv reported unreadable metadata for an unrelated /private/tmp/seekoptrader egg-info path; the repository render completed successfully."
 data_and_governance:
-  decision: "PROCEED_LOCAL"
+  decision: "PROCEED_PUBLIC_ONLY"
   data_classes: [PUBLIC, AGGREGATE_REVIEW]
   patient_level_data_accessed: false
   bigquery_executed_for_pdf_rendering: false
@@ -45,63 +55,94 @@ figure_sources:
     sha256: "fe2bba3c53399e11e115bfcbcff2e0c6e37c5789f9fb38bf6b767fd138f60699"
 sources:
   - path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
-    sha256: "ce10460b6c87bf8053aaa5184e79c3eb1f88bcd89bcd27b81984b12e85d74003"
+    sha256: "89a9089a2b63098ebad281db18c25440899467cae2593bd79a99bb0b5831f6d3"
   - path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
-    sha256: "f3b7ebaebbff327894dc90abb8856c9cd2cbca6b7d5ce146be97f49cd6ae766a"
+    sha256: "2d15476b07647030b124d8449fef65171966fd66ca7b83e54dd018f5b6c9d1b0"
   - path: dist/electronic_supplementary_material.md
-    sha256: "15bb473d59abfa39993ce3dcdb5a6df282ff620443c303b3f346f5566e8a48c5"
+    sha256: "ce977890b3f6a2f8f0081a9a47d063e614ed02e8d82cbb9df4a26b61dbdf46f3"
   - path: dist/strobe_checklist.md
-    sha256: "228ec3cc02d74f817db54239713bb7ad0541754f73afddf3d34105394f3e0382"
+    sha256: "377c1fccff9b189f5935cc8ea6adcc0ddaeaf64816bc9b9e090879278f5ae633"
+  - path: dist/record_checklist.md
+    sha256: "520e65b43606cc642996c4265a068b0725f69d64f004769a50b7b657b0d77c8b"
   - path: dist/references.bib
-    sha256: "098dfb1f386de8c5d25b85fe43d3b47b9db74473f09cb34ccc477d6471273466"
+    sha256: "060a17d74a61423bdb780fc86c650489af217327634287486912aa77e508fe2d"
   - path: dist/journal.csl
     sha256: "2f39b2c93cf7a90cb41c72a2945700c4d227ad233682d7fe843c77364a11ba82"
+current_source_comparison:
+  checked_on: "2026-08-28"
+  all_generated_inputs_match: true
+  sources:
+    - path: dist/manuscript_non_traumatic_sah_phenotypes_cited.md
+      sha256: "89a9089a2b63098ebad281db18c25440899467cae2593bd79a99bb0b5831f6d3"
+    - path: dist/manuscript_non_traumatic_sah_phenotypes_cn_cited.md
+      sha256: "2d15476b07647030b124d8449fef65171966fd66ca7b83e54dd018f5b6c9d1b0"
+    - path: dist/electronic_supplementary_material.md
+      sha256: "ce977890b3f6a2f8f0081a9a47d063e614ed02e8d82cbb9df4a26b61dbdf46f3"
+    - path: dist/strobe_checklist.md
+      sha256: "377c1fccff9b189f5935cc8ea6adcc0ddaeaf64816bc9b9e090879278f5ae633"
+    - path: dist/record_checklist.md
+      sha256: "520e65b43606cc642996c4265a068b0725f69d64f004769a50b7b657b0d77c8b"
+    - path: dist/references.bib
+      sha256: "060a17d74a61423bdb780fc86c650489af217327634287486912aa77e508fe2d"
 resolved_intermediates:
   - path: dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_en.html
-    sha256: "0e86eec9db661063f90e9996629b2ff14b9795ba781eb144738c21ee5e410069"
+    sha256: "9e51ed096b7684eb9c4aa0d8ebc7177a141297ef7d266f69c3ec12082063c47d"
   - path: dist/pdf/resolved/manuscript_non_traumatic_sah_phenotypes_cn.html
-    sha256: "742ae759fa364236a24953a4c71f0d3203b2a8b406fdb95ff069cbb4496718da"
+    sha256: "7b80f850a5d5b2eca5a89a925e99b2f4f830476fe80189add731609bfbac4e18"
   - path: dist/pdf/resolved/electronic_supplementary_material.html
-    sha256: "593c1e19e79452331c88ba4b2ae8ed34a2fd6aa612ae43ae6d7a4a850c62869a"
+    sha256: "3956b848838b219fd7c582ccbc226fe175de70e48e21eba6a1e57077898ced66"
   - path: dist/pdf/resolved/strobe_checklist.html
-    sha256: "e94695ca5c289065cc5e33689235f9a1e230dcf713ad14f896a8bfa89af40bad"
+    sha256: "da783ef47dcf5b4ac0ac52e357b73265deebb8c3305eed6df92606ff34833d23"
+  - path: dist/pdf/resolved/record_checklist.html
+    sha256: "f438e6829ac220ce6fb9c3b6169cef5f342b3a45ac65a6381810f49f04e99a79"
 outputs:
+  - path: dist/docx/manuscript_non_traumatic_sah_phenotypes_en.docx
+    sha256: "52c72178177919016b899dbfb346b51c0b257b9c934e6d04631cdb2642665680"
+    rendered_pages: 13
+    status: "current_visual_qa_pass"
   - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_en.pdf
-    sha256: "ce865827ca40829e594ccee0e3c0efe4d4ed5ad6b60284317637e44518446737"
-    pages: 12
-    status: "current_local_review_render_non_submission"
+    sha256: "3c9c2935a2939a3f2b3d42763fd9b20634f7fad4bd42c4322f8bb1be97f30845"
+    pages: 14
+    status: "current_visual_qa_pass"
   - path: dist/pdf/manuscript_non_traumatic_sah_phenotypes_cn.pdf
-    sha256: "2dac4cda05ed283e89942e8ca76967784ef252f4c18d796610181cdf55bade09"
-    pages: 13
-    status: "current_local_reference_render"
+    sha256: "a97e5669286ee7915ffaad069c84bf432fc3f73eb645a6e92f3fefc1d35f655d"
+    pages: 15
+    status: "current_visual_qa_pass"
   - path: dist/pdf/electronic_supplementary_material.pdf
-    sha256: "2e55dd12127d9cd85233ab361c2d6e99fbff2acd02f8854b9f81d54acd30df56"
-    pages: 23
-    status: "current_local_review_render_non_submission"
+    sha256: "fa465b3edb4f6afb9ae8bebd57dc21a16e5fd276bd2af86ab7bf8d4421e2bca8"
+    pages: 24
+    status: "current_visual_qa_pass"
   - path: dist/pdf/strobe_checklist.pdf
-    sha256: "4e975abe1a7ae92ec2aa93d96743178a052368327fb244c57c31d9c860064133"
-    pages: 3
-    status: "current_local_review_render"
+    sha256: "eda46a532cc7497081731b6d4663777246e8325698799d63f154eadbe545b82b"
+    pages: 2
+    status: "current_visual_qa_pass"
+  - path: dist/pdf/record_checklist.pdf
+    sha256: "bebccf4ec51c98b208e26e87458617eaaceca6b4187ecf90779f79e2ca277315"
+    pages: 2
+    status: "current_visual_qa_pass"
 visual_qa:
-  method: "All pages rendered with Poppler at 110 dpi; all-page contact sheets plus full-resolution title, figure, wide-table, reference, ESM, and checklist pages inspected; text and font checks used pdfplumber and pypdf."
-  status: "PASS"
+  method: "All final PDF pages were rendered with Poppler at 120 dpi and inspected through all-page contact sheets plus full-resolution title, ethics/consent, figure, wide-table, reference, ESM, and checklist pages. The editable DOCX was rendered with the bundled LibreOffice workflow and all 13 pages were inspected. Structural checks used Pandoc, OOXML inspection, and pypdf."
+  status: "PASS_CURRENT_2026_08_28_BUILD"
   inspected_pages:
-    manuscript_non_traumatic_sah_phenotypes_en.pdf: "all 12 pages"
-    manuscript_non_traumatic_sah_phenotypes_cn.pdf: "all 13 pages"
-    electronic_supplementary_material.pdf: "all 23 pages"
-    strobe_checklist.pdf: "all 3 pages"
+    manuscript_non_traumatic_sah_phenotypes_en.docx: "all 13 rendered pages"
+    manuscript_non_traumatic_sah_phenotypes_en.pdf: "all 14 pages"
+    manuscript_non_traumatic_sah_phenotypes_cn.pdf: "all 15 pages"
+    electronic_supplementary_material.pdf: "all 24 pages"
+    strobe_checklist.pdf: "all 2 pages"
+    record_checklist.pdf: "all 2 pages"
   checks:
     empty_pages: none
     unresolved_citations: none
     stale_result_markers: none
     clipping_overlap_or_missing_glyphs: none_observed
+    ethics_and_consent_text_present_in_docx_and_bilingual_pdfs: true
+    tracked_changes_or_active_comments_in_docx: none
     fonts_embedded: true
     page_size: "A4"
     encrypted: false
     tagged_pdf: false
 submission_blockers:
-  - "Author/title-page and declaration fields remain incomplete."
-  - "Author/institution aggregate-disclosure approval is not recorded."
+  - "Obtain institutional clarification that approval No. 2026298K covers retrospective secondary analyses initiated before 19 August 2026."
   - "Fresh independent manuscript-review verdict is required after remediation."
-  - "The journal-preferred editable English DOCX remains stale and must be regenerated after author metadata are supplied."
-  - "The ESM PDF visibly retains pending author, affiliation, corresponding-author, and email placeholders until authors confirm them."
+  - "RECORD 1.2/6.2/7.1/22.1 and the local release content are complete; synchronize the confirmed repository, create the final immutable tag/release, and record any applicable institutional release approval."
+  - "Add final checklist page-number mapping and obtain final all-author review before upload."
